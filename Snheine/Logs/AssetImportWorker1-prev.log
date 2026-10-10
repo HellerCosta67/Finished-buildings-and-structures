@@ -1,6 +1,6 @@
 Using pre-set license
 Built from '2022.3/staging' branch; Version is '2022.3.16f1 (d2c21f0ef2f1) revision 13812255'; Using compiler version '192829333'; Build Type 'Release'
-OS: 'Windows 11  (10.0.26100) 64bit IoTEnterpriseS' Language: 'ru' Physical Memory: 32712 MB
+OS: 'Windows 10  (10.0.19042) 64bit Professional' Language: 'ru' Physical Memory: 8077 MB
 BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 1
 
 COMMAND LINE ARGUMENTS:
@@ -11,13 +11,13 @@ C:\Program Files\Unity\Hub\Editor\2022.3.16f1\Editor\Unity.exe
 -name
 AssetImportWorker1
 -projectPath
-F:/KINIS/Finished-buildings-and-structures/Snheine
+D:/Kinis/Finished-buildings-and-structures/Snheine
 -logFile
 Logs/AssetImportWorker1.log
 -srvPort
-61744
-Successfully changed project path to: F:/KINIS/Finished-buildings-and-structures/Snheine
-F:/KINIS/Finished-buildings-and-structures/Snheine
+62240
+Successfully changed project path to: D:/Kinis/Finished-buildings-and-structures/Snheine
+D:/Kinis/Finished-buildings-and-structures/Snheine
 [UnityMemory] Configuration Parameters - Can be set up in boot.config
     "memorysetup-bucket-allocator-granularity=16"
     "memorysetup-bucket-allocator-bucket-count=8"
@@ -49,65 +49,66 @@ F:/KINIS/Finished-buildings-and-structures/Snheine
     "memorysetup-temp-allocator-size-cloud-worker=32768"
     "memorysetup-temp-allocator-size-gi-baking-worker=262144"
     "memorysetup-temp-allocator-size-gfx=262144"
-Player connection [18284] Host "[IP] 192.168.50.75 [Port] 0 [Flags] 2 [Guid] 1898780187 [EditorId] 1898780187 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-277PUJ6) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined multi-casting on [225.0.0.222:54997]...
+Player connection [9252] Host "[IP] 198.18.0.1 [Port] 0 [Flags] 2 [Guid] 4183771618 [EditorId] 4183771618 [Version] 1048832 [Id] WindowsEditor(7,HOME-PC) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined multi-casting on [225.0.0.222:54997]...
 
-Player connection [18284] Host "[IP] 192.168.50.75 [Port] 0 [Flags] 2 [Guid] 1898780187 [EditorId] 1898780187 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-277PUJ6) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [9252] Host "[IP] 198.18.0.1 [Port] 0 [Flags] 2 [Guid] 4183771618 [EditorId] 4183771618 [Version] 1048832 [Id] WindowsEditor(7,HOME-PC) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined alternative multi-casting on [225.0.0.222:34997]...
 
-[Physics::Module] Initialized MultithreadedJobDispatcher with 15 workers.
-Refreshing native plugins compatible for Editor in 32.41 ms, found 15 plugins.
-Preloading 1 native plugins for Editor in 0.99 ms.
+[Physics::Module] Initialized MultithreadedJobDispatcher with 3 workers.
+Refreshing native plugins compatible for Editor in 811.38 ms, found 15 plugins.
+Preloading 1 native plugins for Editor in 72.56 ms.
 Initialize engine version: 2022.3.16f1 (d2c21f0ef2f1)
 [Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/2022.3.16f1/Editor/Data/Resources/UnitySubsystems
-[Subsystems] Discovering subsystems at path F:/KINIS/Finished-buildings-and-structures/Snheine/Assets
+[Subsystems] Discovering subsystems at path D:/Kinis/Finished-buildings-and-structures/Snheine/Assets
 GfxDevice: creating device client; threaded=0; jobified=0
 Direct3D:
-    Version:  Direct3D 11.0 [level 11.1]
-    Renderer: NVIDIA GeForce RTX 2070 SUPER (ID=0x1e84)
+    Version:  Direct3D 11.0 [level 11.0]
+    Renderer: NVIDIA GeForce GT 740M (ID=0xfdf)
     Vendor:   NVIDIA
-    VRAM:     7989 MB
-    Driver:   32.0.16.1088
+    VRAM:     2009 MB
+    Driver:   25.21.14.1681
+Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization
 Initialize mono
 Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/2022.3.16f1/Editor/Data/Managed'
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/2022.3.16f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/2022.3.16f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56292
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56888
 Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/2022.3.16f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.009296 seconds.
-- Loaded All Assemblies, in  0.453 seconds
+Registered in 0.309555 seconds.
+- Loaded All Assemblies, in 47.270 seconds
 Native extension for WindowsStandalone target not found
 Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0.322 seconds
-Domain Reload Profiling: 772ms
-	BeginReloadAssembly (121ms)
-		ExecutionOrderSort (0ms)
+- Finished resetting the current domain, in 15.126 seconds
+Domain Reload Profiling: 62386ms
+	BeginReloadAssembly (2311ms)
+		ExecutionOrderSort (5ms)
 		DisableScriptedObjects (0ms)
 		BackupInstance (0ms)
 		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (1ms)
-	RebuildCommonClasses (44ms)
-	RebuildNativeTypeToScriptingClass (13ms)
-	initialDomainReloadingComplete (69ms)
-	LoadAllAssembliesAndSetupDomain (202ms)
-		LoadAssemblies (118ms)
+		CreateAndSetChildDomain (59ms)
+	RebuildCommonClasses (589ms)
+	RebuildNativeTypeToScriptingClass (306ms)
+	initialDomainReloadingComplete (1610ms)
+	LoadAllAssembliesAndSetupDomain (42441ms)
+		LoadAssemblies (2167ms)
 		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (200ms)
-			TypeCache.Refresh (197ms)
-				TypeCache.ScanAssembly (182ms)
+		AnalyzeDomain (42431ms)
+			TypeCache.Refresh (42427ms)
+				TypeCache.ScanAssembly (42236ms)
 			ScanForSourceGeneratedMonoScriptInfo (1ms)
 			ResolveRequiredComponents (1ms)
-	FinalizeReload (322ms)
+	FinalizeReload (15129ms)
 		ReleaseScriptCaches (0ms)
 		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (244ms)
+		SetupLoadedEditorAssemblies (5864ms)
 			LogAssemblyErrors (0ms)
-			InitializePlatformSupportModulesInManaged (10ms)
-			SetLoadedEditorAssemblies (10ms)
+			InitializePlatformSupportModulesInManaged (429ms)
+			SetLoadedEditorAssemblies (76ms)
 			RefreshPlugins (0ms)
-			BeforeProcessingInitializeOnLoad (2ms)
-			ProcessInitializeOnLoadAttributes (167ms)
-			ProcessInitializeOnLoadMethodAttributes (56ms)
+			BeforeProcessingInitializeOnLoad (13ms)
+			ProcessInitializeOnLoadAttributes (4549ms)
+			ProcessInitializeOnLoadMethodAttributes (796ms)
 			AfterProcessingInitializeOnLoad (0ms)
 			EditorAssembliesLoaded (0ms)
 		ExecutionOrderSort2 (0ms)
@@ -115,8 +116,8 @@ Domain Reload Profiling: 772ms
 ========================================================================
 Worker process is ready to serve import requests
 Begin MonoManager ReloadAssembly
-- Loaded All Assemblies, in  1.052 seconds
-Refreshing native plugins compatible for Editor in 14.96 ms, found 15 plugins.
+- Loaded All Assemblies, in  7.654 seconds
+Refreshing native plugins compatible for Editor in 386.08 ms, found 15 plugins.
 Native extension for WindowsStandalone target not found
 Package Manager log level set to [2]
 [Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
@@ -144,47 +145,69 @@ Mono: successfully reloaded assembly
 [Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
 [Package Manager] UpmClient::Send -- Unable to send message (not connected to UPM process).
 [Package Manager] Cannot connect to Unity Package Manager local server
-- Finished resetting the current domain, in  1.210 seconds
-Domain Reload Profiling: 2260ms
-	BeginReloadAssembly (171ms)
+- Finished resetting the current domain, in  5.339 seconds
+Domain Reload Profiling: 12959ms
+	BeginReloadAssembly (805ms)
 		ExecutionOrderSort (0ms)
-		DisableScriptedObjects (7ms)
+		DisableScriptedObjects (28ms)
 		BackupInstance (0ms)
-		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (32ms)
-	RebuildCommonClasses (39ms)
-	RebuildNativeTypeToScriptingClass (14ms)
-	initialDomainReloadingComplete (48ms)
-	LoadAllAssembliesAndSetupDomain (778ms)
-		LoadAssemblies (484ms)
+		ReleaseScriptingObjects (4ms)
+		CreateAndSetChildDomain (90ms)
+	RebuildCommonClasses (202ms)
+	RebuildNativeTypeToScriptingClass (47ms)
+	initialDomainReloadingComplete (217ms)
+	LoadAllAssembliesAndSetupDomain (6348ms)
+		LoadAssemblies (4236ms)
 		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (384ms)
-			TypeCache.Refresh (314ms)
-				TypeCache.ScanAssembly (291ms)
-			ScanForSourceGeneratedMonoScriptInfo (47ms)
-			ResolveRequiredComponents (19ms)
-	FinalizeReload (1211ms)
+		AnalyzeDomain (2564ms)
+			TypeCache.Refresh (2333ms)
+				TypeCache.ScanAssembly (2243ms)
+			ScanForSourceGeneratedMonoScriptInfo (167ms)
+			ResolveRequiredComponents (58ms)
+	FinalizeReload (5341ms)
 		ReleaseScriptCaches (0ms)
 		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (893ms)
+		SetupLoadedEditorAssemblies (4252ms)
 			LogAssemblyErrors (0ms)
-			InitializePlatformSupportModulesInManaged (6ms)
-			SetLoadedEditorAssemblies (4ms)
+			InitializePlatformSupportModulesInManaged (45ms)
+			SetLoadedEditorAssemblies (32ms)
 			RefreshPlugins (0ms)
-			BeforeProcessingInitializeOnLoad (114ms)
-			ProcessInitializeOnLoadAttributes (604ms)
-			ProcessInitializeOnLoadMethodAttributes (156ms)
-			AfterProcessingInitializeOnLoad (8ms)
-			EditorAssembliesLoaded (0ms)
+			BeforeProcessingInitializeOnLoad (502ms)
+			ProcessInitializeOnLoadAttributes (2987ms)
+			ProcessInitializeOnLoadMethodAttributes (595ms)
+			AfterProcessingInitializeOnLoad (90ms)
+			EditorAssembliesLoaded (1ms)
 		ExecutionOrderSort2 (0ms)
-		AwakeInstancesAfterBackupRestoration (7ms)
-Launched and connected shader compiler UnityShaderCompiler.exe after 0.05 seconds
-Refreshing native plugins compatible for Editor in 17.37 ms, found 15 plugins.
-Preloading 1 native plugins for Editor in 0.08 ms.
+		AwakeInstancesAfterBackupRestoration (37ms)
+Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.26 seconds
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+D3D shader create error for vertex shader [0x80070057]
+Refreshing native plugins compatible for Editor in 105.52 ms, found 15 plugins.
+Preloading 1 native plugins for Editor in 0.72 ms.
 Unloading 7311 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 174 unused Assets / (1.6 MB). Loaded Objects now: 7750.
-Memory consumption went from 274.9 MB to 273.2 MB.
-Total: 5.891800 ms (FindLiveObjects: 0.735300 ms CreateObjectMapping: 0.191800 ms MarkObjects: 4.280000 ms  DeleteObjects: 0.683200 ms)
+Unloading 182 unused Assets / (2.1 MB). Loaded Objects now: 7748.
+Memory consumption went from 275.3 MB to 273.2 MB.
+Total: 19.519000 ms (FindLiveObjects: 1.470200 ms CreateObjectMapping: 1.341600 ms MarkObjects: 14.310200 ms  DeleteObjects: 2.394600 ms)
 
 AssetImportParameters requested are different than current active one (requested -> active):
   custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
@@ -201,81 +224,175 @@ AssetImportParameters requested are different than current active one (requested
   custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
 ========================================================================
 Received Import Request.
-  Time since last request: 169304.376497 seconds.
-  path: Assets/Prefabs/Ready/многоэтажка.prefab
-  artifactKey: Guid(38caad3a58eba9446b863b4f294ab8af) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Prefabs/Ready/многоэтажка.prefab using Guid(38caad3a58eba9446b863b4f294ab8af) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '27f0cb25984a5951af0c882c3334bacf') in 0.441218 seconds
+  Time since last request: 431309.777407 seconds.
+  path: Assets/Settings/Project Configuration/Android Preset.asset
+  artifactKey: Guid(53a413327819a984d8ab1618c9e90a10) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Settings/Project Configuration/Android Preset.asset using Guid(53a413327819a984d8ab1618c9e90a10) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '925423235770d36c7b24bc12ad474ca7') in 0.043808 seconds
 Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 317
+Number of asset objects unloaded after import = 0
 ========================================================================
 Received Import Request.
-  Time since last request: 0.000058 seconds.
-  path: Assets/Prefabs/Ready/Morozhenoe.prefab
-  artifactKey: Guid(4683a67beba3615488b91193e303e807) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Prefabs/Ready/Morozhenoe.prefab using Guid(4683a67beba3615488b91193e303e807) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '0e618568b159c55f13c3d3390bf4eebc') in 0.018073 seconds
+  Time since last request: 0.000063 seconds.
+  path: Assets/Settings/Project Configuration/SampleScene.scenetemplate
+  artifactKey: Guid(e88974e7ea90fb046bb078f12073588b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Settings/Project Configuration/SampleScene.scenetemplate using Guid(e88974e7ea90fb046bb078f12073588b) Importer(815301076,1909f56bfc062723c751e8b465ee728b) Calls to "AssetDatabase.SaveAssets" are restricted during asset importing. 
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.SceneTemplate.SceneTemplateAsset:UpdateDependencies ()
+UnityEditor.SceneTemplate.SceneTemplateAssetInspectorWindow:UpdateSceneTemplateAsset ()
+UnityEditor.SceneTemplate.SceneTemplateAssetInspectorWindow:OnEnable ()
+UnityEditor.Editor:CreateEditorWithContext (UnityEngine.Object[],UnityEngine.Object,System.Type)
+UnityEditor.Editor:CreateEditor (UnityEngine.Object,System.Type)
+UnityEditor.Editor:CreateEditor (UnityEngine.Object)
+UnityEditor.AssetPreviewUpdater:CreatePreview (UnityEngine.Object,UnityEngine.Object[],string,int,int)
+UnityEditor.AssetPreviewUpdater:CreatePreviewForAsset (UnityEngine.Object,UnityEngine.Object[],string)
+
+[C:\build\output\unity\unity\Modules\AssetDatabase\Editor\Public\AssetDatabasePreventExecution.cpp line 39]
+
+UnityException: Calls to "AssetDatabase.SaveAssets" are restricted during asset importing. 
+  at (wrapper managed-to-native) UnityEditor.AssetDatabase.SaveAssets()
+  at UnityEditor.SceneTemplate.SceneTemplateAsset.UpdateDependencies () [0x00109] in <7ff34ce4a64648209d86953211430511>:0 
+  at UnityEditor.SceneTemplate.SceneTemplateAssetInspectorWindow.UpdateSceneTemplateAsset () [0x00012] in <7ff34ce4a64648209d86953211430511>:0 
+  at UnityEditor.SceneTemplate.SceneTemplateAssetInspectorWindow.OnEnable () [0x00011] in <7ff34ce4a64648209d86953211430511>:0 
+UnityEditor.Editor:CreateEditorWithContextInternal(Object[], Object, Type)
+UnityEditor.Editor:CreateEditorWithContext(Object[], Object, Type)
+UnityEditor.Editor:CreateEditor(Object, Type)
+UnityEditor.Editor:CreateEditor(Object)
+UnityEditor.AssetPreviewUpdater:CreatePreview(Object, Object[], String, Int32, Int32)
+UnityEditor.AssetPreviewUpdater:CreatePreviewForAsset(Object, Object[], String)
+
+ -> (artifact id: 'de7329d5ae99a76bbbe5d820458b2a94') in 14.737674 seconds
 Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 181
+Number of asset objects unloaded after import = 6159
 ========================================================================
 Received Import Request.
-  Time since last request: 0.000021 seconds.
-  path: Assets/Prefabs/Ready/Каланча.prefab
-  artifactKey: Guid(be789a4aa085295438e1740dad1e5535) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Prefabs/Ready/Каланча.prefab using Guid(be789a4aa085295438e1740dad1e5535) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'aae81be0947a9cbb0380cc7b87957771') in 0.058369 seconds
+  Time since last request: 137.252984 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/Архив.PNG
+  artifactKey: Guid(9a40ce2e3adec044f9f7e1d658bfcedb) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/Архив.PNG using Guid(9a40ce2e3adec044f9f7e1d658bfcedb) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'eb999b57e10dbc96f17edaca1be3a5f3') in 0.091889 seconds
 Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 850
+Number of asset objects unloaded after import = 2
 ========================================================================
 Received Import Request.
-  Time since last request: 0.000024 seconds.
-  path: Assets/Prefabs/Ready/иаис.prefab
-  artifactKey: Guid(ec84901e4bca2f340af560a21917e459) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Prefabs/Ready/иаис.prefab using Guid(ec84901e4bca2f340af560a21917e459) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'cbfc9507804a003b2fa3a85fd989d518') in 0.070922 seconds
+  Time since last request: 0.001367 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/Каланча.PNG
+  artifactKey: Guid(b2d4c3192d8ae5c45aa8a9e14c940a86) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/Каланча.PNG using Guid(b2d4c3192d8ae5c45aa8a9e14c940a86) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '876b8130bb75a6f5d3056fc461b839ee') in 0.090244 seconds
 Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 324
+Number of asset objects unloaded after import = 2
 ========================================================================
 Received Import Request.
-  Time since last request: 0.000026 seconds.
-  path: Assets/Prefabs/Ready/Untitled.prefab
-  artifactKey: Guid(7164d5b4d5860b24bbbb7b76702ee9e7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Prefabs/Ready/Untitled.prefab using Guid(7164d5b4d5860b24bbbb7b76702ee9e7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '04fcda6918098065a17d43c758e48386') in 0.014427 seconds
+  Time since last request: 0.011292 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/Завод.PNG
+  artifactKey: Guid(b3612072d9348b64aa5e03db65bcdea4) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/Завод.PNG using Guid(b3612072d9348b64aa5e03db65bcdea4) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'd05619daba8336922a5c18cb3f958089') in 0.095575 seconds
 Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 65
+Number of asset objects unloaded after import = 2
 ========================================================================
 Received Import Request.
-  Time since last request: 0.000022 seconds.
-  path: Assets/Prefabs/Ready/GorDuma.prefab
-  artifactKey: Guid(94a2628cedf96c64e80a5849bfc57118) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Prefabs/Ready/GorDuma.prefab using Guid(94a2628cedf96c64e80a5849bfc57118) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '1af77135d6b5d8139f69661316c58b9d') in 0.035773 seconds
+  Time since last request: 0.000728 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/Детский сад.PNG
+  artifactKey: Guid(72267ee9acbf28045a42cb58d0581c73) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/Детский сад.PNG using Guid(72267ee9acbf28045a42cb58d0581c73) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '94c5785bdf15c5a75796c51cd71f0716') in 0.075994 seconds
 Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 641
+Number of asset objects unloaded after import = 2
 ========================================================================
 Received Import Request.
-  Time since last request: 0.000075 seconds.
-  path: Assets/Prefabs/Ready/СУД.prefab
-  artifactKey: Guid(a901256c10d1ec340bdc25a8688fee5f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Prefabs/Ready/СУД.prefab using Guid(a901256c10d1ec340bdc25a8688fee5f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '042abf54168720da0552e030329d4ec0') in 0.346454 seconds
+  Time since last request: 0.002539 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/ЗАГС.PNG
+  artifactKey: Guid(bfa2661658b1a5f468837b2d143d8a2d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/ЗАГС.PNG using Guid(bfa2661658b1a5f468837b2d143d8a2d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'dbf75e0cb5b3bf163c8eb08a6cef6f48') in 0.075497 seconds
 Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 16819
+Number of asset objects unloaded after import = 2
 ========================================================================
 Received Import Request.
-  Time since last request: 0.000033 seconds.
-  path: Assets/Prefabs/Ready/Театр.prefab
-  artifactKey: Guid(178f41d67fb8ff64fb3d1fcb10873ce4) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Prefabs/Ready/Театр.prefab using Guid(178f41d67fb8ff64fb3d1fcb10873ce4) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '90e15e9b8ee6747a10c470e1cfbcc17a') in 0.119650 seconds
+  Time since last request: 0.000439 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/Дом профсоюзов.PNG
+  artifactKey: Guid(de1f9a2d730623f4f84337116a285864) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/Дом профсоюзов.PNG using Guid(de1f9a2d730623f4f84337116a285864) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '62bdd19171e3d027485aef5e3d6dc101') in 0.058997 seconds
 Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 5959
+Number of asset objects unloaded after import = 2
 ========================================================================
 Received Import Request.
-  Time since last request: 0.000036 seconds.
-  path: Assets/Prefabs/Ready/stadion.prefab
-  artifactKey: Guid(d15004ed838f5934582fd5a0f99bea2c) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Prefabs/Ready/stadion.prefab using Guid(d15004ed838f5934582fd5a0f99bea2c) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'a29bf853a80570ada80e14727d48ff21') in 0.022187 seconds
+  Time since last request: 0.000047 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/Суд.PNG
+  artifactKey: Guid(3d39be188bdde5a42b4fb07fcf741eee) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/Суд.PNG using Guid(3d39be188bdde5a42b4fb07fcf741eee) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '96cb3e1f1b376894594718fd8941c718') in 0.108358 seconds
 Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 132
+Number of asset objects unloaded after import = 2
 ========================================================================
 Received Import Request.
-  Time since last request: 0.000017 seconds.
-  path: Assets/Prefabs/Ready/ДетскийЦентр.prefab
-  artifactKey: Guid(1f4914a20b31ce94eafe779b2ae3a88c) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Prefabs/Ready/ДетскийЦентр.prefab using Guid(1f4914a20b31ce94eafe779b2ae3a88c) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '965cc306c715f83bc998269bcf0470c7') in 0.081262 seconds
+  Time since last request: 0.000490 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/Школа.PNG
+  artifactKey: Guid(44f302be0dd25d349a736368b31c540b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/Школа.PNG using Guid(44f302be0dd25d349a736368b31c540b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '1b214a886815030aa8e717065c3105a9') in 0.799378 seconds
 Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 648
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.060122 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/Пожарная часть.PNG
+  artifactKey: Guid(5bdc4e783e0969548baf28cf80ff6912) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/Пожарная часть.PNG using Guid(5bdc4e783e0969548baf28cf80ff6912) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '7e6e75196aaf086766d0639a2f5da9cb') in 0.165165 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000407 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/Славица.PNG
+  artifactKey: Guid(bf45722db2812c749b784dcd3988f4da) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/Славица.PNG using Guid(bf45722db2812c749b784dcd3988f4da) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '6ccd88adc8137260f1f8cacb8a6fcd76') in 0.059001 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000046 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/Музей.PNG
+  artifactKey: Guid(0e00c891c96d9f34392e11fcd94049a6) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/Музей.PNG using Guid(0e00c891c96d9f34392e11fcd94049a6) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '9be08d3840506eebb395768481f44577') in 0.057657 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000044 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/Центробанк.PNG
+  artifactKey: Guid(fdbfac708bd71784486460b4e9106945) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/Центробанк.PNG using Guid(fdbfac708bd71784486460b4e9106945) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'f6fce8b8825a379b3887ac0828f8334c') in 0.110790 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000042 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/ИАИС.PNG
+  artifactKey: Guid(eefd58ffcb1041d49a8e55f3f48ec0e2) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/ИАИС.PNG using Guid(eefd58ffcb1041d49a8e55f3f48ec0e2) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '622c53ce64839622a06dc323f2f2a740') in 0.064158 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000277 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/Городская дума.PNG
+  artifactKey: Guid(cd0478b6d6ab3a442b1d68ee0a13807f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/Городская дума.PNG using Guid(cd0478b6d6ab3a442b1d68ee0a13807f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '1be5cbb5d44249010e5d98691d02c44c') in 0.075503 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000169 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/Многоэтажка.PNG
+  artifactKey: Guid(d849413826a62af488e952fc045fd981) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/Многоэтажка.PNG using Guid(d849413826a62af488e952fc045fd981) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '8d06087e086cec11fd8bb948778bcf6b') in 0.052863 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000105 seconds.
+  path: Assets/TextMesh Pro/Sprites/Модели меню/Библиотека.PNG
+  artifactKey: Guid(b06a34267c93cd245a063f037df29216) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/TextMesh Pro/Sprites/Модели меню/Библиотека.PNG using Guid(b06a34267c93cd245a063f037df29216) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'dfb5a9208f8172d35b555d4033a91bfe') in 0.085264 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+Editor requested this worker to shutdown with reason: Scaling down because of idle timeout
+TcpMessagingSession - receive error: operation aborted. errorcode: 995, details: �������� �����/������ ���� �������� ��-�� ���������� ������ ������ ��� �� ������� ����������.
+AssetImportWorker is now disconnected from the server
+Process exiting
+Exiting without the bug reporter. Application will terminate with return code 0

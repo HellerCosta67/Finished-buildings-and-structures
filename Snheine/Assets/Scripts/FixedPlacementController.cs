@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class FixedPlacementController : MonoBehaviour
@@ -26,8 +27,16 @@ public class FixedPlacementController : MonoBehaviour
     public int buildingLayer = 0;
     public float buildingMass = 10f;
 
+    [Header("Вращение здания")]
+    public float rotationSpeed = 90f;
+    [Range(0f, 1f)]
+    public float rotationDeadZone = 0.15f;
+
     private List<GameObject> spawnedModels = new List<GameObject>();
+
     private GameObject currentGrabbedModel = null;
+    private Rigidbody currentGrabbedRigidbody = null;
+
     private Vector3 originalCanvasScale;
     private Quaternion originalCanvasRotation;
 
@@ -35,58 +44,98 @@ public class FixedPlacementController : MonoBehaviour
     {
         if (spawnPoint == null)
             Debug.LogError("[FixedPlacementController] spawnPoint не назначен!");
+
         if (registry == null)
             Debug.LogError("[FixedPlacementController] registry не назначен!");
 
         int terrainLayer = GetLayerFromMask(groundLayer);
+
         if (terrainLayer >= 0)
         {
-            Physics.IgnoreLayerCollision(buildingLayer, terrainLayer, false);
-            Debug.Log($"[FixedPlacementController] Разрешены столкновения между слоем {buildingLayer} (здания) и {terrainLayer} (террейн)");
+            Physics.IgnoreLayerCollision(
+                buildingLayer,
+                terrainLayer,
+                false
+            );
         }
-        Physics.IgnoreLayerCollision(buildingLayer, buildingLayer, false);
+
+        Physics.IgnoreLayerCollision(
+            buildingLayer,
+            buildingLayer,
+            false
+        );
 
         if (buildingMenuCanvas != null)
         {
-            originalCanvasScale = buildingMenuCanvas.transform.localScale;
-            originalCanvasRotation = buildingMenuCanvas.transform.rotation;
+            originalCanvasScale =
+                buildingMenuCanvas.transform.localScale;
+
+            originalCanvasRotation =
+                buildingMenuCanvas.transform.rotation;
+
             buildingMenuCanvas.SetActive(false);
-            Canvas canvas = buildingMenuCanvas.GetComponent<Canvas>();
+
+            Canvas canvas =
+                buildingMenuCanvas.GetComponent<Canvas>();
+
             if (canvas != null)
                 canvas.renderMode = RenderMode.WorldSpace;
         }
     }
 
-    private int GetLayerFromMask(LayerMask mask)
-    {
-        for (int i = 0; i < 32; i++)
-            if ((mask & (1 << i)) != 0)
-                return i;
-        return -1;
-    }
-
     void Update()
     {
-        // Принудительный сброс вращения по X/Z (оставляем только Y) 
-        // и обновление фундамента больше не делаем здесь – теперь фундамент перестраивается только при отпускании.
-        if (currentGrabbedModel != null)
+        if (Input.GetButtonDown(deleteButton) ||
+            Input.GetKeyDown(KeyCode.JoystickButton2))
         {
-            Vector3 euler = currentGrabbedModel.transform.rotation.eulerAngles;
-            currentGrabbedModel.transform.rotation = Quaternion.Euler(0f, euler.y, 0f);
+            DeleteGrabbedModel();
         }
 
-        if (Input.GetButtonDown(deleteButton) || Input.GetKeyDown(KeyCode.JoystickButton2))
-            DeleteGrabbedModel();
-
-        if (Input.GetButtonDown(menuToggleButton) || Input.GetKeyDown(KeyCode.JoystickButton3))
+        if (Input.GetButtonDown(menuToggleButton) ||
+            Input.GetKeyDown(KeyCode.JoystickButton3))
+        {
             ToggleMenu();
+        }
+
+        RotateGrabbedModel();
+    }
+
+    private void RotateGrabbedModel()
+    {
+        if (currentGrabbedModel == null)
+            return;
+
+        float input = Input.GetAxis("Horizontal");
+
+        if (Mathf.Abs(input) < rotationDeadZone)
+            return;
+
+        float rotationAmount =
+            input * rotationSpeed * Time.deltaTime;
+
+        currentGrabbedModel.transform.Rotate(
+            0f,
+            rotationAmount,
+            0f,
+            Space.World
+        );
+
+        if (currentGrabbedRigidbody != null)
+        {
+            currentGrabbedRigidbody.angularVelocity =
+                Vector3.zero;
+        }
     }
 
     private void ToggleMenu()
     {
-        if (buildingMenuCanvas == null) return;
+        if (buildingMenuCanvas == null)
+            return;
+
         if (buildingMenuCanvas.activeSelf)
+        {
             buildingMenuCanvas.SetActive(false);
+        }
         else
         {
             PositionMenuBeforeCamera();
@@ -104,142 +153,292 @@ public class FixedPlacementController : MonoBehaviour
                 return;
         }
 
-        Vector3 forward = canvasPositionTarget.forward;
-        forward.y = 0;
-        forward.Normalize();
-        Vector3 position = canvasPositionTarget.position + forward * menuDistance + menuOffset;
-        buildingMenuCanvas.transform.position = position;
+        Vector3 forward =
+            canvasPositionTarget.forward;
 
-        buildingMenuCanvas.transform.localScale = originalCanvasScale;
-        Vector3 lookDirection = canvasPositionTarget.position - position;
-        lookDirection.y = 0;
-        if (lookDirection.magnitude > 0.01f)
+        forward.y = 0f;
+
+        if (forward.sqrMagnitude > 0.001f)
+            forward.Normalize();
+
+        Vector3 position =
+            canvasPositionTarget.position +
+            forward * menuDistance +
+            menuOffset;
+
+        buildingMenuCanvas.transform.position =
+            position;
+
+        buildingMenuCanvas.transform.localScale =
+            originalCanvasScale;
+
+        Vector3 lookDirection =
+            canvasPositionTarget.position - position;
+
+        lookDirection.y = 0f;
+
+        if (lookDirection.sqrMagnitude > 0.0001f)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(lookDirection, Vector3.up);
-            buildingMenuCanvas.transform.rotation = targetRotation * Quaternion.Euler(0, 180, 0);
+            Quaternion targetRotation =
+                Quaternion.LookRotation(
+                    lookDirection,
+                    Vector3.up
+                );
+
+            buildingMenuCanvas.transform.rotation =
+                targetRotation *
+                Quaternion.Euler(0f, 180f, 0f);
         }
         else
         {
-            buildingMenuCanvas.transform.rotation = originalCanvasRotation;
+            buildingMenuCanvas.transform.rotation =
+                originalCanvasRotation;
         }
     }
 
-    public void CloseMenu() => buildingMenuCanvas?.SetActive(false);
+    public void CloseMenu()
+    {
+        if (buildingMenuCanvas != null)
+            buildingMenuCanvas.SetActive(false);
+    }
 
     private void DeleteGrabbedModel()
     {
-        if (currentGrabbedModel == null) return;
+        if (currentGrabbedModel == null)
+            return;
+
         spawnedModels.Remove(currentGrabbedModel);
+
         Destroy(currentGrabbedModel);
+
         currentGrabbedModel = null;
-        Debug.Log("[FixedPlacementController] Захваченная модель удалена.");
+        currentGrabbedRigidbody = null;
     }
 
     public void SpawnModelAtFixedPoint(int index)
     {
-        GameObject prefab = registry.GetPrefab(index);
+        GameObject prefab =
+            registry.GetPrefab(index);
+
         if (prefab == null)
         {
-            Debug.LogWarning($"[FixedPlacementController] Нет префаба для индекса {index}");
+            Debug.LogWarning(
+                "[FixedPlacementController] Нет префаба для индекса " +
+                index
+            );
+
             return;
         }
 
-        GameObject newModel = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
+        GameObject newModel =
+            Instantiate(
+                prefab,
+                spawnPoint.position,
+                Quaternion.identity
+            );
+
         spawnedModels.Add(newModel);
 
-        // --- 1. Коллайдеры ---
-        Collider[] colliders = newModel.GetComponentsInChildren<Collider>(true);
+        Collider[] colliders =
+            newModel.GetComponentsInChildren<Collider>(true);
+
         bool hasCollider = false;
-        foreach (var col in colliders)
+
+        foreach (Collider col in colliders)
         {
             col.enabled = true;
             col.isTrigger = false;
             hasCollider = true;
         }
+
         if (!hasCollider)
         {
-            Bounds bounds = GetBounds(newModel);
-            BoxCollider bc = newModel.AddComponent<BoxCollider>();
-            bc.size = bounds.size;
-            bc.center = bounds.center;
-            bc.isTrigger = false;
+            Bounds bounds =
+                GetBounds(newModel);
+
+            BoxCollider boxCollider =
+                newModel.AddComponent<BoxCollider>();
+
+            boxCollider.size = bounds.size;
+            boxCollider.center = bounds.center;
+            boxCollider.isTrigger = false;
         }
 
-        // --- 2. Слой ---
-        newModel.layer = buildingLayer;
-        foreach (Transform child in newModel.GetComponentsInChildren<Transform>())
-            child.gameObject.layer = buildingLayer;
+        newModel.layer =
+            buildingLayer;
 
-        // --- 3. Rigidbody ---
-        Rigidbody rb = newModel.GetComponent<Rigidbody>();
-        if (rb == null) rb = newModel.AddComponent<Rigidbody>();
-        rb.mass = buildingMass;
-        rb.useGravity = false;
-        rb.isKinematic = true;
-        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
-        rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-        rb.interpolation = RigidbodyInterpolation.Interpolate;
+        foreach (
+            Transform child
+            in newModel.GetComponentsInChildren<Transform>(true)
+        )
+        {
+            child.gameObject.layer =
+                buildingLayer;
+        }
 
-        // --- 4. XRGrabInteractable ---
-        XRGrabInteractable grab = newModel.GetComponent<XRGrabInteractable>();
-        if (grab == null) grab = newModel.AddComponent<XRGrabInteractable>();
-        grab.movementType = XRBaseInteractable.MovementType.VelocityTracking;
-        grab.trackRotation = true;
+        Rigidbody rb =
+            newModel.GetComponent<Rigidbody>();
+
+        if (rb == null)
+            rb = newModel.AddComponent<Rigidbody>();
+
+        rb.mass =
+            buildingMass;
+
+        rb.useGravity =
+            false;
+
+        rb.isKinematic =
+            true;
+
+        rb.constraints =
+            RigidbodyConstraints.FreezeRotationX |
+            RigidbodyConstraints.FreezeRotationZ;
+
+        rb.collisionDetectionMode =
+            CollisionDetectionMode.ContinuousDynamic;
+
+        rb.interpolation =
+            RigidbodyInterpolation.Interpolate;
+
+        XRGrabInteractable grab =
+            newModel.GetComponent<XRGrabInteractable>();
+
+        if (grab == null)
+            grab =
+                newModel.AddComponent<XRGrabInteractable>();
+
+        /*
+         * Вращение от положения руки отключено.
+         * Здание сохраняет свой исходный поворот.
+         */
+        grab.trackRotation = false;
+
+        /*
+         * Положение здания продолжает следовать за рукой.
+         */
+        grab.trackPosition = true;
+
+        grab.movementType =
+            XRBaseInteractable.MovementType.VelocityTracking;
+
+        grab.throwOnDetach =
+            false;
 
         grab.selectEntered.RemoveAllListeners();
         grab.selectExited.RemoveAllListeners();
 
         grab.selectEntered.AddListener((args) =>
         {
-            rb.isKinematic = false;
-            currentGrabbedModel = newModel;
+            currentGrabbedModel =
+                newModel;
 
-            // Отключаем коллайдер фундамента, чтобы физика не тормозила перемещение
-            FoundationGenerator fg = newModel.GetComponent<FoundationGenerator>();
+            currentGrabbedRigidbody =
+                rb;
+
+            /*
+             * Сохраняем текущий Y.
+             * X и Z принудительно обнуляем.
+             */
+            Vector3 euler =
+                newModel.transform.rotation.eulerAngles;
+
+            newModel.transform.rotation =
+                Quaternion.Euler(
+                    0f,
+                    euler.y,
+                    0f
+                );
+
+            rb.isKinematic =
+                false;
+
+            rb.angularVelocity =
+                Vector3.zero;
+
+            FoundationGenerator fg =
+                newModel.GetComponent<FoundationGenerator>();
+
             if (fg != null)
                 fg.SetColliderEnabled(false);
-
-            Debug.Log("[FixedPlacementController] Захват: модель взята, коллайдер фундамента отключён");
         });
 
         grab.selectExited.AddListener((args) =>
         {
-            rb.isKinematic = true;
-            rb.velocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-            Vector3 euler = newModel.transform.rotation.eulerAngles;
-            newModel.transform.rotation = Quaternion.Euler(0f, euler.y, 0f);
-            currentGrabbedModel = null;
+            rb.velocity =
+                Vector3.zero;
 
-            // Включаем коллайдер и перестраиваем фундамент под новым положением модели
-            FoundationGenerator fg = newModel.GetComponent<FoundationGenerator>();
+            rb.angularVelocity =
+                Vector3.zero;
+
+            rb.isKinematic =
+                true;
+
+            Vector3 euler =
+                newModel.transform.rotation.eulerAngles;
+
+            newModel.transform.rotation =
+                Quaternion.Euler(
+                    0f,
+                    euler.y,
+                    0f
+                );
+
+            currentGrabbedModel = null;
+            currentGrabbedRigidbody = null;
+
+            FoundationGenerator fg =
+                newModel.GetComponent<FoundationGenerator>();
+
             if (fg != null)
             {
                 fg.SetColliderEnabled(true);
                 fg.RebuildFoundation();
             }
-
-            Debug.Log("[FixedPlacementController] Отпускание: объект зафиксирован, фундамент перестроен");
         });
 
-        // --- 5. Фундамент ---
-        FoundationGenerator fgComponent = newModel.GetComponent<FoundationGenerator>();
+        FoundationGenerator fgComponent =
+            newModel.GetComponent<FoundationGenerator>();
+
         if (fgComponent == null)
         {
-            fgComponent = newModel.AddComponent<FoundationGenerator>();
+            fgComponent =
+                newModel.AddComponent<FoundationGenerator>();
+
             if (foundationTemplate != null)
             {
-                fgComponent.foundationMaterial = foundationTemplate.foundationMaterial;
-                fgComponent.resolution = foundationTemplate.resolution;
-                fgComponent.heightOffset = foundationTemplate.heightOffset;
-                fgComponent.maxDepth = foundationTemplate.maxDepth;
-                fgComponent.overlapOffset = foundationTemplate.overlapOffset;
-                fgComponent.createCollider = foundationTemplate.createCollider;
-                fgComponent.convexCollider = foundationTemplate.convexCollider;
-                fgComponent.boundsShrink = foundationTemplate.boundsShrink;
-                fgComponent.flipNormals = foundationTemplate.flipNormals;
-                fgComponent.groundLayer = foundationTemplate.groundLayer;
-                fgComponent.useTerrainIfAvailable = foundationTemplate.useTerrainIfAvailable;
+                fgComponent.foundationMaterial =
+                    foundationTemplate.foundationMaterial;
+
+                fgComponent.resolution =
+                    foundationTemplate.resolution;
+
+                fgComponent.heightOffset =
+                    foundationTemplate.heightOffset;
+
+                fgComponent.maxDepth =
+                    foundationTemplate.maxDepth;
+
+                fgComponent.overlapOffset =
+                    foundationTemplate.overlapOffset;
+
+                fgComponent.createCollider =
+                    foundationTemplate.createCollider;
+
+                fgComponent.convexCollider =
+                    foundationTemplate.convexCollider;
+
+                fgComponent.boundsShrink =
+                    foundationTemplate.boundsShrink;
+
+                fgComponent.flipNormals =
+                    foundationTemplate.flipNormals;
+
+                fgComponent.groundLayer =
+                    foundationTemplate.groundLayer;
+
+                fgComponent.useTerrainIfAvailable =
+                    foundationTemplate.useTerrainIfAvailable;
             }
             else
             {
@@ -250,28 +449,58 @@ public class FixedPlacementController : MonoBehaviour
                 fgComponent.convexCollider = true;
             }
         }
-        // Первоначальное создание фундамента (коллайдер активен)
+
         fgComponent.GenerateFoundation(newModel);
 
-        Debug.Log($"[FixedPlacementController] Модель {newModel.name} создана. Всего моделей: {spawnedModels.Count}");
         CloseMenu();
     }
 
     private Bounds GetBounds(GameObject obj)
     {
-        Renderer[] renderers = obj.GetComponentsInChildren<Renderer>();
-        if (renderers.Length == 0) return new Bounds(Vector3.zero, Vector3.one);
-        Bounds bounds = renderers[0].bounds;
-        foreach (var r in renderers)
+        Renderer[] renderers =
+            obj.GetComponentsInChildren<Renderer>();
+
+        if (renderers.Length == 0)
+        {
+            return new Bounds(
+                Vector3.zero,
+                Vector3.one
+            );
+        }
+
+        Bounds bounds =
+            renderers[0].bounds;
+
+        foreach (Renderer r in renderers)
+        {
             bounds.Encapsulate(r.bounds);
+        }
+
         return bounds;
     }
 
     public void ClearAllModels()
     {
-        foreach (var model in spawnedModels)
-            if (model != null) Destroy(model);
+        foreach (GameObject model in spawnedModels)
+        {
+            if (model != null)
+                Destroy(model);
+        }
+
         spawnedModels.Clear();
+
         currentGrabbedModel = null;
+        currentGrabbedRigidbody = null;
+    }
+
+    private int GetLayerFromMask(LayerMask mask)
+    {
+        for (int i = 0; i < 32; i++)
+        {
+            if ((mask & (1 << i)) != 0)
+                return i;
+        }
+
+        return -1;
     }
 }

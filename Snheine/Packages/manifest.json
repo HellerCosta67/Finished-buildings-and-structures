@@ -8,7 +8,6 @@
     "com.unity.learn.iet-framework": "4.0.4",
     "com.unity.postprocessing": "3.2.2",
     "com.unity.render-pipelines.universal": "14.0.9",
-    "com.unity.robotics.vhacd": "https://github.com/Unity-Technologies/VHACD.git?path=/com.unity.robotics.vhacd",
     "com.unity.shadergraph": "14.0.9",
     "com.unity.textmeshpro": "3.0.9",
     "com.unity.timeline": "1.7.7",

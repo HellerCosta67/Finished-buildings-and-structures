@@ -68,12 +68,15 @@
     <Compile Include="Assets\VRTemplateAssets\Scripts\XRKnob.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\BooleanToggleVisualsController.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\RayAttachModifier.cs" />
+    <Compile Include="Assets\Scripts\ModularBuildingConfig.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\Callout.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\XRPokeFollowAffordanceFill.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\CalloutGazeController.cs" />
     <Compile Include="Assets\Scripts\SyncButtonNames.cs" />
+    <Compile Include="Assets\Scripts\BuildingEditorUI.cs" />
     <Compile Include="Assets\Scripts\FoundationGenerator.cs" />
     <Compile Include="Assets\Scripts\CombineMeshesEditor.cs" />
+    <Compile Include="Assets\Scripts\BuildingEditorManager.cs" />
     <Compile Include="Assets\Scripts\FixedPlacementController.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\BezierCurve.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\LaunchProjectile.cs" />

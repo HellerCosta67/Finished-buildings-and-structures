@@ -4098,6 +4098,7 @@ MonoBehaviour:
   buildingMass: 10
   rotationSpeed: 90
   rotationDeadZone: 0.15
+  buildingEditor: {fileID: 1184979070}
 --- !u!4 &264709566
 Transform:
   m_ObjectHideFlags: 0
@@ -4197,7 +4198,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 265512897}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 264709565}
+        m_TargetAssemblyTypeName: FixedPlacementController, Assembly-CSharp
+        m_MethodName: EditSelectedModel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &265512897
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6232,7 +6245,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 25
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6795,7 +6808,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingPrefabs:
-  - {fileID: 748684270087227715, guid: b2d0064d137ffb1439a2ac39e93abdf6, type: 3}
+  - {fileID: 2438571486139885274, guid: 3f7de6535d7472b4796b7ad62bf98943, type: 3}
   - {fileID: 4555029287316622785, guid: b6c48cbbb64b68f44ac2ee130755954f, type: 3}
   - {fileID: 143749002836292077, guid: 94a2628cedf96c64e80a5849bfc57118, type: 3}
   - {fileID: 1416984699164622565, guid: d2e9769e5ed276a4fa4de9423598f641, type: 3}
@@ -7134,7 +7147,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 550679483}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 264709565}
+        m_TargetAssemblyTypeName: FixedPlacementController, Assembly-CSharp
+        m_MethodName: PlaceLastSavedModel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &550679483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11260,7 +11285,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1062479515
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11280,7 +11305,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 750, y: 475}
+  m_AnchoredPosition: {x: 2711, y: 500}
   m_SizeDelta: {x: 700, y: 700}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1062479516
@@ -11379,7 +11404,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!223 &1062479521
 Canvas:
   m_ObjectHideFlags: 0
@@ -13388,6 +13413,121 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1181147383}
   m_CullTransparentMesh: 1
+--- !u!1 &1184979069
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1184979071}
+  - component: {fileID: 1184979070}
+  m_Layer: 0
+  m_Name: BuildingEditorManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1184979070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1184979069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bff07d0b9ee44eb4081e8f3a21eef18b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  registry: {fileID: 511203237}
+  previewPoint: {fileID: 936212679}
+  onEditOpened:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1916379338}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  onEditSaved:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1916379338}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1062479514}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  onEditCancelled:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1916379338}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1680414952}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+--- !u!4 &1184979071
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1184979069}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 39.953526, y: 13.713748, z: 36.803707}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1193636199
 GameObject:
   m_ObjectHideFlags: 0
@@ -20382,6 +20522,7 @@ GameObject:
   - component: {fileID: 1916379340}
   - component: {fileID: 1916379339}
   - component: {fileID: 1916379345}
+  - component: {fileID: 1916379346}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -20539,6 +20680,28 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RaycastTriggerInteraction: 1
+--- !u!114 &1916379346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1916379338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f75067326beadd4b85cbf1215992e7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  editor: {fileID: 1184979070}
+  floorLabel: {fileID: 449386616}
+  floorPlus: {fileID: 688128227}
+  floorMinus: {fileID: 242946749}
+  materialLabel: {fileID: 0}
+  materialPreview: {fileID: 0}
+  materialNext: {fileID: 0}
+  materialPrev: {fileID: 0}
+  saveButton: {fileID: 1693337402}
+  cancelButton: {fileID: 234415117}
 --- !u!1 &1945322141
 GameObject:
   m_ObjectHideFlags: 0
@@ -23686,3 +23849,4 @@ SceneRoots:
   - {fileID: 264709566}
   - {fileID: 846778243}
   - {fileID: 40015526}
+  - {fileID: 1184979071}

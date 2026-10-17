@@ -13212,6 +13212,7 @@ GameObject:
   - component: {fileID: 1181147387}
   - component: {fileID: 1181147386}
   - component: {fileID: 1181147385}
+  - component: {fileID: 1181147390}
   m_Layer: 5
   m_Name: Button (2)
   m_TagString: Untagged
@@ -13413,6 +13414,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1181147383}
   m_CullTransparentMesh: 1
+--- !u!114 &1181147390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1181147383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b79f18a1ad74fc46bc44a2c7091cd2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialIndex: 0
+  selectionHighlight: {fileID: 0}
+  buttonImage: {fileID: 0}
 --- !u!1 &1184979069
 GameObject:
   m_ObjectHideFlags: 0
@@ -19727,6 +19743,7 @@ GameObject:
   - component: {fileID: 1813364057}
   - component: {fileID: 1813364056}
   - component: {fileID: 1813364055}
+  - component: {fileID: 1813364060}
   m_Layer: 5
   m_Name: Button (1)
   m_TagString: Untagged
@@ -19928,6 +19945,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1813364053}
   m_CullTransparentMesh: 1
+--- !u!114 &1813364060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1813364053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b79f18a1ad74fc46bc44a2c7091cd2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialIndex: 0
+  selectionHighlight: {fileID: 0}
+  buttonImage: {fileID: 0}
 --- !u!1 &1824321628
 GameObject:
   m_ObjectHideFlags: 0
@@ -20693,13 +20725,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   editor: {fileID: 1184979070}
+  nameInput: {fileID: 0}
   floorLabel: {fileID: 449386616}
   floorPlus: {fileID: 688128227}
   floorMinus: {fileID: 242946749}
-  materialLabel: {fileID: 0}
-  materialPreview: {fileID: 0}
-  materialNext: {fileID: 0}
-  materialPrev: {fileID: 0}
+  finishButtons:
+  - {fileID: 1813364060}
+  - {fileID: 1181147390}
   saveButton: {fileID: 1693337402}
   cancelButton: {fileID: 234415117}
 --- !u!1 &1945322141

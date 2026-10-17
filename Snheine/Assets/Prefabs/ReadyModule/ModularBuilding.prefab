@@ -59,8 +59,15 @@ MonoBehaviour:
   floorHeight: 3
   firstAdditionalFloorPosition: {x: 0, y: 3, z: 0}
   initialFloorCount: 1
-  availableFinishes: []
-  finishRenderers: []
+  availableFinishes:
+  - {fileID: 2100000, guid: d3858074d832c9a4ea60cc64da098583, type: 2}
+  - {fileID: 2100000, guid: 57c8d8f855c373f43ace9d8986860513, type: 2}
+  finishRenderers:
+  - {fileID: 1963685534457640353}
+  - {fileID: 1550233536588518730}
+  - {fileID: 2093563990442436315}
+  - {fileID: 5798707210281236303}
+  - {fileID: 1550233536588518730}
   finishMaterialSlot: -1
   initialFinishIndex: 0
   roofOneFloorPosition: {x: 0, y: 0, z: 0}
@@ -274,6 +281,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2155638412022696882}
   m_SourcePrefab: {fileID: 100100000, guid: ab513d5b74f8e4445b972e23c9a0ca8e, type: 3}
+--- !u!23 &5798707210281236303 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8272622308438674153, guid: ab513d5b74f8e4445b972e23c9a0ca8e, type: 3}
+  m_PrefabInstance: {fileID: 2501581732365122982}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5834005240305560650 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8233120596579619308, guid: ab513d5b74f8e4445b972e23c9a0ca8e, type: 3}
@@ -393,6 +405,11 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 85ba30994ba063c499b86a042036d2dc, type: 2}
+--- !u!23 &1963685534457640353 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6413975307153446865, guid: a93a327ddae22f74ebf81308014cbec3, type: 3}
+  m_PrefabInstance: {fileID: 4774779987555885680}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2004031679723384484 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6452722754136509652, guid: a93a327ddae22f74ebf81308014cbec3, type: 3}
@@ -555,6 +572,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8233120596579619308, guid: ab513d5b74f8e4445b972e23c9a0ca8e, type: 3}
   m_PrefabInstance: {fileID: 7443829066881572771}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1550233536588518730 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8272622308438674153, guid: ab513d5b74f8e4445b972e23c9a0ca8e, type: 3}
+  m_PrefabInstance: {fileID: 7443829066881572771}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2181976683740976373 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8721848651252812630, guid: ab513d5b74f8e4445b972e23c9a0ca8e, type: 3}
@@ -669,6 +691,11 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 5a81d4ce4b1acc444a3ac3ab4b20359b, type: 2}
+--- !u!23 &2093563990442436315 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8272622308438674153, guid: ab513d5b74f8e4445b972e23c9a0ca8e, type: 3}
+  m_PrefabInstance: {fileID: 8053447081725750322}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2126399397519424990 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8233120596579619308, guid: ab513d5b74f8e4445b972e23c9a0ca8e, type: 3}

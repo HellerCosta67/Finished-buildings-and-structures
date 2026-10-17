@@ -1,24 +1,25 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class BuildingEditorUI : MonoBehaviour
 {
-    [Header("Менеджер")]
+    [Header("РњРµРЅРµРґР¶РµСЂ")]
     public BuildingEditorManager editor;
 
-    [Header("Этажи")]
+    [Header("РќР°Р·РІР°РЅРёРµ")]
+    public TMP_InputField nameInput;
+
+    [Header("Р­С‚Р°Р¶Рё")]
     public TMP_Text floorLabel;
     public Button floorPlus;
     public Button floorMinus;
 
-    [Header("Отделка")]
-    public TMP_Text materialLabel;
-    public Image materialPreview;      // Image на канвасе — покажет выбранный материал
-    public Button materialNext;
-    public Button materialPrev;
+    [Header("РћС‚РґРµР»РєР° (РњР°СЃСЃРёРІ РєРЅРѕРїРѕРє)")]
+    public FinishButton[] finishButtons;
 
-    [Header("Кнопки")]
+    [Header("РћСЃРЅРѕРІРЅС‹Рµ РєРЅРѕРїРєРё")]
     public Button saveButton;
     public Button cancelButton;
 
@@ -29,58 +30,68 @@ public class BuildingEditorUI : MonoBehaviour
 
     void OnEnable()
     {
-        if (editor != null)
-            editor.onEditOpened.AddListener(RefreshUI);
+        if (editor != null) editor.onEditOpened.AddListener(RefreshUI);
 
+        // Р”Р»СЏ РєРЅРѕРїРѕРє СЌС‚Р°Р¶РµР№ Рё РѕС‚РјРµРЅС‹ РѕСЃС‚Р°РІР»СЏРµРј РїСЂСЏРјРѕР№ РІС‹Р·РѕРІ
         Wire(floorPlus, () => { editor.IncrementFloors(); RefreshUI(); });
         Wire(floorMinus, () => { editor.DecrementFloors(); RefreshUI(); });
-        Wire(materialNext, () => { editor.NextFinish(); RefreshUI(); });
-        Wire(materialPrev, () => { editor.PrevFinish(); RefreshUI(); });
-        Wire(saveButton, () => editor.SaveEdit());
         Wire(cancelButton, () => editor.CancelEdit());
+
+        // Р”Р»СЏ РєРЅРѕРїРєРё СЃРѕС…СЂР°РЅРµРЅРёСЏ РёСЃРїРѕР»СЊР·СѓРµРј РєРѕСЂСѓС‚РёРЅСѓ СЃ Р·Р°РґРµСЂР¶РєРѕР№
+        Wire(saveButton, () => StartCoroutine(SaveWithDelay()));
     }
 
     void OnDisable()
     {
-        if (editor != null)
-            editor.onEditOpened.RemoveListener(RefreshUI);
+        if (editor != null) editor.onEditOpened.RemoveListener(RefreshUI);
     }
 
-    /// <summary>
-    /// Обновляет тексты, превью и доступность кнопок по текущему состоянию черновика.
-    /// </summary>
     public void RefreshUI()
     {
         if (editor == null || editor.CurrentConfig == null) return;
         var cfg = editor.CurrentConfig;
 
-        // ---- Этажи ----
+        // --- РќР°Р·РІР°РЅРёРµ ---
+        if (nameInput != null)
+            nameInput.text = cfg.gameObject.name.Replace("_Draft", "").Replace("_Template", "");
+
+        // --- Р­С‚Р°Р¶Рё ---
         if (floorLabel != null)
             floorLabel.text = $"{cfg.CurrentFloorCount} / {cfg.MaxFloorCount}";
 
         if (floorPlus) floorPlus.interactable = cfg.CanIncreaseFloors;
         if (floorMinus) floorMinus.interactable = cfg.CanDecreaseFloors;
 
-        // ---- Отделка ----
-        int count = cfg.FinishCount;
-        if (count > 0)
+        // --- РћС‚РґРµР»РєР° ---
+        int currentIdx = cfg.CurrentFinishIndex;
+        int availableCount = cfg.FinishCount;
+
+        for (int i = 0; i < finishButtons.Length; i++)
         {
-            int idx = Mathf.Clamp(cfg.CurrentFinishIndex, 0, count - 1);
-            Material m = cfg.availableFinishes[idx];
+            var btn = finishButtons[i];
+            if (btn == null) continue;
 
-            if (materialLabel)
-                materialLabel.text = (m != null) ? m.name : "-";
+            if (i >= availableCount)
+            {
+                btn.gameObject.SetActive(false);
+                continue;
+            }
 
-            if (materialPreview)
-                materialPreview.material = m;
+            btn.gameObject.SetActive(true);
+            btn.Setup(i, this);
+
+            Material mat = cfg.availableFinishes[i];
+            btn.SetPreviewColor(mat);
+            btn.SetSelected(i == currentIdx);
         }
-        else
-        {
-            if (materialLabel) materialLabel.text = "-";
-        }
+    }
 
-        if (materialNext) materialNext.interactable = count > 1;
-        if (materialPrev) materialPrev.interactable = count > 1;
+    public void SelectFinishByIndex(int index)
+    {
+        if (editor == null || editor.CurrentConfig == null) return;
+
+        editor.CurrentConfig.ApplyFinish(index);
+        RefreshUI();
     }
 
     private void Wire(Button b, UnityEngine.Events.UnityAction a)
@@ -88,5 +99,19 @@ public class BuildingEditorUI : MonoBehaviour
         if (b == null) return;
         b.onClick.RemoveAllListeners();
         b.onClick.AddListener(a);
+    }
+
+    // =========================================================
+    // РљРѕСЂСѓС‚РёРЅР° РґР»СЏ Р±РµР·РѕРїР°СЃРЅРѕРіРѕ СЃРѕС…СЂР°РЅРµРЅРёСЏ РІ VR
+    // =========================================================
+    private IEnumerator SaveWithDelay()
+    {
+        // Р–РґРµРј 2 РєР°РґСЂР°, С‡С‚РѕР±С‹ РєРѕРЅС‚СЂРѕР»Р»РµСЂ СѓСЃРїРµР» "РѕС‚РїСѓСЃС‚РёС‚СЊ" РєРЅРѕРїРєСѓ 
+        // Рё VR-СЃРёСЃС‚РµРјР° РїРµСЂРµСЃС‚Р°Р»Р° РёСЃРєР°С‚СЊ С†РµР»СЊ
+        yield return null;
+        yield return null;
+
+        if (editor != null)
+            editor.SaveEdit();
     }
 }

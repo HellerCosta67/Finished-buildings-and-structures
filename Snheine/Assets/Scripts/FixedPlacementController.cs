@@ -36,6 +36,8 @@ public class FixedPlacementController : MonoBehaviour
 
     private GameObject currentGrabbedModel = null;
     private Rigidbody currentGrabbedRigidbody = null;
+    // Индекс здания, выбранного в основном Canvas
+    private int selectedPrefabIndex = -1;
 
     private Vector3 originalCanvasScale;
     private Quaternion originalCanvasRotation;
@@ -453,6 +455,61 @@ public class FixedPlacementController : MonoBehaviour
         fgComponent.GenerateFoundation(newModel);
 
         CloseMenu();
+    }
+
+    /// <summary>
+    /// Вызывается при нажатии на кнопку здания
+    /// в основном Canvas.
+    /// Только запоминает выбранное здание.
+    /// </summary>
+    public void SelectModelForPlacement(int index)
+    {
+        if (registry == null)
+        {
+            Debug.LogError("[FixedPlacementController] Registry не назначен!");
+            return;
+        }
+
+        if (spawnPoint == null)
+        {
+            Debug.LogError("[FixedPlacementController] SpawnPoint не назначен!");
+            return;
+        }
+
+        GameObject prefab = registry.GetPrefab(index);
+
+        if (prefab == null)
+        {
+            Debug.LogWarning(
+                "[FixedPlacementController] Нет префаба для индекса " + index
+            );
+            return;
+        }
+
+        selectedPrefabIndex = index;
+
+        Debug.Log("Выбрано здание: " + prefab.name);
+    }
+
+    /// <summary>
+    /// Вызывается кнопкой «Разместить»
+    /// в дополнительном Canvas.
+    /// </summary>
+    public void PlaceSelectedModel()
+    {
+        if (selectedPrefabIndex < 0)
+        {
+            Debug.LogWarning("Сначала выберите здание!");
+            return;
+        }
+
+        int index = selectedPrefabIndex;
+
+        // Сбрасываем выбор, чтобы исключить повторный спавн
+        selectedPrefabIndex = -1;
+
+        // Используем существующую логику создания здания
+        SpawnModelAtFixedPoint(index);
     }
 
     private Bounds GetBounds(GameObject obj)

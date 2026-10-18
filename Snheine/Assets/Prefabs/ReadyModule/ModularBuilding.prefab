@@ -60,7 +60,7 @@ MonoBehaviour:
   firstAdditionalFloorPosition: {x: 0, y: 3, z: 0}
   initialFloorCount: 1
   availableFinishes:
-  - {fileID: 2100000, guid: d3858074d832c9a4ea60cc64da098583, type: 2}
+  - {fileID: 2100000, guid: 32ebb986c53896d4c854f411b604a34b, type: 2}
   - {fileID: 2100000, guid: 57c8d8f855c373f43ace9d8986860513, type: 2}
   finishRenderers:
   - {fileID: 1963685534457640353}

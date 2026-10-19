@@ -15,9 +15,9 @@ D:/Program/Finished-buildings-and-structures/Snheine
 -logFile
 Logs/AssetImportWorker0.log
 -srvPort
-57642
-Successfully changed project path to: D:/Program/Finished-buildings-and-structures/Snheine
-D:/Program/Finished-buildings-and-structures/Snheine
+52411
+Successfully changed project path to: F:/Projects/Finished-buildings-and-structures/Snheine
+F:/Projects/Finished-buildings-and-structures/Snheine
 [UnityMemory] Configuration Parameters - Can be set up in boot.config
     "memorysetup-bucket-allocator-granularity=16"
     "memorysetup-bucket-allocator-bucket-count=8"
@@ -49,13 +49,13 @@ D:/Program/Finished-buildings-and-structures/Snheine
     "memorysetup-temp-allocator-size-cloud-worker=32768"
     "memorysetup-temp-allocator-size-gi-baking-worker=262144"
     "memorysetup-temp-allocator-size-gfx=262144"
-Player connection [16168] Host "[IP] 192.168.0.109 [Port] 0 [Flags] 2 [Guid] 3348757086 [EditorId] 3348757086 [Version] 1048832 [Id] WindowsEditor(7,HOME-PC) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined multi-casting on [225.0.0.222:54997]...
+Player connection [15796] Host "[IP] 192.168.0.33 [Port] 0 [Flags] 2 [Guid] 3269194958 [EditorId] 3269194958 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3F2BG01) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined multi-casting on [225.0.0.222:54997]...
 
-Player connection [16168] Host "[IP] 192.168.0.109 [Port] 0 [Flags] 2 [Guid] 3348757086 [EditorId] 3348757086 [Version] 1048832 [Id] WindowsEditor(7,HOME-PC) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [15796] Host "[IP] 192.168.0.33 [Port] 0 [Flags] 2 [Guid] 3269194958 [EditorId] 3269194958 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3F2BG01) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined alternative multi-casting on [225.0.0.222:34997]...
 
-[Physics::Module] Initialized MultithreadedJobDispatcher with 19 workers.
-Refreshing native plugins compatible for Editor in 11.51 ms, found 14 plugins.
-Preloading 1 native plugins for Editor in 0.36 ms.
+[Physics::Module] Initialized MultithreadedJobDispatcher with 7 workers.
+Refreshing native plugins compatible for Editor in 28.20 ms, found 14 plugins.
+Preloading 1 native plugins for Editor in 0.73 ms.
 Initialize engine version: 2022.3.16f1 (d2c21f0ef2f1)
 [Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/2022.3.16f1/Editor/Data/Resources/UnitySubsystems
 [Subsystems] Discovering subsystems at path D:/Program/Finished-buildings-and-structures/Snheine/Assets
@@ -70,44 +70,44 @@ Initialize mono
 Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/2022.3.16f1/Editor/Data/Managed'
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/2022.3.16f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/2022.3.16f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56272
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56060
 Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/2022.3.16f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.004079 seconds.
-- Loaded All Assemblies, in  0.235 seconds
+Registered in 0.007664 seconds.
+- Loaded All Assemblies, in  0.348 seconds
 Native extension for WindowsStandalone target not found
 Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0.200 seconds
-Domain Reload Profiling: 434ms
-	BeginReloadAssembly (71ms)
+- Finished resetting the current domain, in  0.307 seconds
+Domain Reload Profiling: 653ms
+	BeginReloadAssembly (111ms)
 		ExecutionOrderSort (0ms)
 		DisableScriptedObjects (0ms)
 		BackupInstance (0ms)
 		ReleaseScriptingObjects (0ms)
 		CreateAndSetChildDomain (1ms)
-	RebuildCommonClasses (22ms)
-	RebuildNativeTypeToScriptingClass (7ms)
-	initialDomainReloadingComplete (38ms)
-	LoadAllAssembliesAndSetupDomain (97ms)
-		LoadAssemblies (70ms)
+	RebuildCommonClasses (28ms)
+	RebuildNativeTypeToScriptingClass (8ms)
+	initialDomainReloadingComplete (54ms)
+	LoadAllAssembliesAndSetupDomain (144ms)
+		LoadAssemblies (110ms)
 		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (96ms)
-			TypeCache.Refresh (95ms)
-				TypeCache.ScanAssembly (86ms)
+		AnalyzeDomain (142ms)
+			TypeCache.Refresh (141ms)
+				TypeCache.ScanAssembly (129ms)
 			ScanForSourceGeneratedMonoScriptInfo (0ms)
-			ResolveRequiredComponents (0ms)
-	FinalizeReload (200ms)
+			ResolveRequiredComponents (1ms)
+	FinalizeReload (307ms)
 		ReleaseScriptCaches (0ms)
 		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (157ms)
+		SetupLoadedEditorAssemblies (246ms)
 			LogAssemblyErrors (0ms)
-			InitializePlatformSupportModulesInManaged (12ms)
+			InitializePlatformSupportModulesInManaged (10ms)
 			SetLoadedEditorAssemblies (8ms)
 			RefreshPlugins (0ms)
-			BeforeProcessingInitializeOnLoad (1ms)
-			ProcessInitializeOnLoadAttributes (104ms)
-			ProcessInitializeOnLoadMethodAttributes (32ms)
+			BeforeProcessingInitializeOnLoad (3ms)
+			ProcessInitializeOnLoadAttributes (170ms)
+			ProcessInitializeOnLoadMethodAttributes (55ms)
 			AfterProcessingInitializeOnLoad (0ms)
 			EditorAssembliesLoaded (0ms)
 		ExecutionOrderSort2 (0ms)
@@ -115,8 +115,8 @@ Domain Reload Profiling: 434ms
 ========================================================================
 Worker process is ready to serve import requests
 Begin MonoManager ReloadAssembly
-- Loaded All Assemblies, in  0.605 seconds
-Refreshing native plugins compatible for Editor in 7.11 ms, found 14 plugins.
+- Loaded All Assemblies, in  0.967 seconds
+Refreshing native plugins compatible for Editor in 13.62 ms, found 14 plugins.
 Native extension for WindowsStandalone target not found
 Package Manager log level set to [2]
 [Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
@@ -144,47 +144,47 @@ Mono: successfully reloaded assembly
 [Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
 [Package Manager] UpmClient::Send -- Unable to send message (not connected to UPM process).
 [Package Manager] Cannot connect to Unity Package Manager local server
-- Finished resetting the current domain, in  0.678 seconds
-Domain Reload Profiling: 1282ms
-	BeginReloadAssembly (115ms)
+- Finished resetting the current domain, in  0.958 seconds
+Domain Reload Profiling: 1923ms
+	BeginReloadAssembly (165ms)
 		ExecutionOrderSort (0ms)
-		DisableScriptedObjects (7ms)
+		DisableScriptedObjects (6ms)
 		BackupInstance (0ms)
 		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (16ms)
-	RebuildCommonClasses (22ms)
-	RebuildNativeTypeToScriptingClass (7ms)
-	initialDomainReloadingComplete (29ms)
-	LoadAllAssembliesAndSetupDomain (432ms)
-		LoadAssemblies (269ms)
+		CreateAndSetChildDomain (20ms)
+	RebuildCommonClasses (41ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (53ms)
+	LoadAllAssembliesAndSetupDomain (694ms)
+		LoadAssemblies (427ms)
 		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (224ms)
-			TypeCache.Refresh (189ms)
-				TypeCache.ScanAssembly (174ms)
-			ScanForSourceGeneratedMonoScriptInfo (25ms)
-			ResolveRequiredComponents (9ms)
-	FinalizeReload (678ms)
+		AnalyzeDomain (367ms)
+			TypeCache.Refresh (310ms)
+				TypeCache.ScanAssembly (292ms)
+			ScanForSourceGeneratedMonoScriptInfo (40ms)
+			ResolveRequiredComponents (14ms)
+	FinalizeReload (958ms)
 		ReleaseScriptCaches (0ms)
 		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (515ms)
+		SetupLoadedEditorAssemblies (732ms)
 			LogAssemblyErrors (0ms)
-			InitializePlatformSupportModulesInManaged (4ms)
-			SetLoadedEditorAssemblies (3ms)
+			InitializePlatformSupportModulesInManaged (7ms)
+			SetLoadedEditorAssemblies (6ms)
 			RefreshPlugins (0ms)
-			BeforeProcessingInitializeOnLoad (62ms)
-			ProcessInitializeOnLoadAttributes (349ms)
-			ProcessInitializeOnLoadMethodAttributes (88ms)
+			BeforeProcessingInitializeOnLoad (98ms)
+			ProcessInitializeOnLoadAttributes (474ms)
+			ProcessInitializeOnLoadMethodAttributes (138ms)
 			AfterProcessingInitializeOnLoad (9ms)
 			EditorAssembliesLoaded (0ms)
 		ExecutionOrderSort2 (0ms)
-		AwakeInstancesAfterBackupRestoration (6ms)
-Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
-Refreshing native plugins compatible for Editor in 7.11 ms, found 14 plugins.
-Preloading 1 native plugins for Editor in 0.03 ms.
-Unloading 7306 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 193 unused Assets / (3.2 MB). Loaded Objects now: 7732.
-Memory consumption went from 276.6 MB to 273.4 MB.
-Total: 3.910200 ms (FindLiveObjects: 0.424200 ms CreateObjectMapping: 0.241900 ms MarkObjects: 2.396900 ms  DeleteObjects: 0.846500 ms)
+		AwakeInstancesAfterBackupRestoration (11ms)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.05 seconds
+Refreshing native plugins compatible for Editor in 12.70 ms, found 14 plugins.
+Preloading 1 native plugins for Editor in 0.07 ms.
+Unloading 7309 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 169 unused Assets / (1.6 MB). Loaded Objects now: 7754.
+Memory consumption went from 274.6 MB to 273.0 MB.
+Total: 3.921500 ms (FindLiveObjects: 0.491100 ms CreateObjectMapping: 0.286600 ms MarkObjects: 2.743800 ms  DeleteObjects: 0.399100 ms)
 
 AssetImportParameters requested are different than current active one (requested -> active):
   custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
@@ -200,138 +200,106 @@ AssetImportParameters requested are different than current active one (requested
   custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
   custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
 ========================================================================
-Received Import Request.
-  Time since last request: 8951.664993 seconds.
-  path: Assets/CombinedMeshes/мфц_ColliderMesh.asset
-  artifactKey: Guid(466bdfa2b2c65f44fab4c94218a9deff) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/CombinedMeshes/мфц_ColliderMesh.asset using Guid(466bdfa2b2c65f44fab4c94218a9deff) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '918bfb4eeca77d607560d96739ff6475') in 0.121950 seconds
+Received Prepare
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.467 seconds
+Refreshing native plugins compatible for Editor in 11.30 ms, found 14 plugins.
+Native extension for WindowsStandalone target not found
+[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] UpmClient::Send -- Unable to send message (not connected to UPM process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation. ---> System.NullReferenceException: Object reference not set to an instance of an object
+  at Unity.XR.Oculus.OculusLoader.AssetPathToAbsolutePath (System.String assetPath) [0x0003d] in .\Library\PackageCache\com.unity.xr.oculus@4.1.2\Runtime\OculusLoader.cs:287 
+  at Unity.XR.Oculus.OculusLoader.EditorLoadOVRPlugin () [0x00084] in .\Library\PackageCache\com.unity.xr.oculus@4.1.2\Runtime\OculusLoader.cs:272 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <17d9ce77f27a4bd2afb5ba32c9bea976>:0 
+   --- End of inner exception stack trace ---
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <17d9ce77f27a4bd2afb5ba32c9bea976>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <17d9ce77f27a4bd2afb5ba32c9bea976>:0 
+  at UnityEditor.EditorAssemblies.ProcessInitializeOnLoadMethodAttributes () [0x000a5] in <78fe3e0b66cf40fc8dbec96aa3584483>:0 
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogError (object)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadMethodAttributes ()
+
+Mono: successfully reloaded assembly
+[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] UpmClient::Send -- Unable to send message (not connected to UPM process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+- Finished resetting the current domain, in  1.372 seconds
+Domain Reload Profiling: 1837ms
+	BeginReloadAssembly (164ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (3ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (40ms)
+	RebuildCommonClasses (26ms)
+	RebuildNativeTypeToScriptingClass (8ms)
+	initialDomainReloadingComplete (24ms)
+	LoadAllAssembliesAndSetupDomain (243ms)
+		LoadAssemblies (301ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (25ms)
+			TypeCache.Refresh (9ms)
+				TypeCache.ScanAssembly (0ms)
+			ScanForSourceGeneratedMonoScriptInfo (0ms)
+			ResolveRequiredComponents (13ms)
+	FinalizeReload (1372ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (660ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (8ms)
+			SetLoadedEditorAssemblies (6ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (92ms)
+			ProcessInitializeOnLoadAttributes (451ms)
+			ProcessInitializeOnLoadMethodAttributes (98ms)
+			AfterProcessingInitializeOnLoad (5ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (8ms)
+Refreshing native plugins compatible for Editor in 9.32 ms, found 14 plugins.
+Preloading 1 native plugins for Editor in 0.06 ms.
+Unloading 7137 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 124 unused Assets / (1.9 MB). Loaded Objects now: 7761.
+Memory consumption went from 242.0 MB to 240.1 MB.
+Total: 3.683200 ms (FindLiveObjects: 0.328800 ms CreateObjectMapping: 0.201700 ms MarkObjects: 2.631800 ms  DeleteObjects: 0.519700 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:SearchIndexIgnoredProperties: e643bd26f0fe6173181afceb89e7c659 -> 
+  custom:AudioImporter_EditorPlatform: d09bf68614088b80899f8185d706f6e7 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:video-codec-MediaFoundation-h265: 746d11721c4dcdbdad8f713fa42b33f4 -> 
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:CustomObjectIndexerAttribute: 39606d92bcf39ac9cd6fca1116091104 -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
 Number of updated asset objects reloaded before import = 0
 Number of asset objects unloaded after import = 2
 ========================================================================
 Received Import Request.
-  Time since last request: 0.000024 seconds.
-  path: Assets/CombinedMeshes/иаис_ColliderMesh.asset
-  artifactKey: Guid(2b17c75acd874b646b17ca3a31618955) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/CombinedMeshes/иаис_ColliderMesh.asset using Guid(2b17c75acd874b646b17ca3a31618955) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'e84a19a4750b4084278d786b9bcaa487') in 0.040236 seconds
+  Time since last request: 0.000027 seconds.
+  path: Assets/CombinedMeshes/ДетскийЦентр_ColliderMesh.asset
+  artifactKey: Guid(fc295365f8457fa4e98209b4d8de6af8) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/CombinedMeshes/ДетскийЦентр_ColliderMesh.asset using Guid(fc295365f8457fa4e98209b4d8de6af8) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '513fc3b95bfe980872c8302314fd0ecb') in 0.030169 seconds
 Number of updated asset objects reloaded before import = 0
 Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000024 seconds.
-  path: Assets/CombinedMeshes/chemodan__vokzal_ColliderMesh.asset
-  artifactKey: Guid(7320132724049144c9fddf7369fdaf1a) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/CombinedMeshes/chemodan__vokzal_ColliderMesh.asset using Guid(7320132724049144c9fddf7369fdaf1a) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'aa5a9536d6b1d18ceedf5e093d16cb9d') in 0.017867 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000020 seconds.
-  path: Assets/CombinedMeshes/Arhiv_ColliderMesh.asset
-  artifactKey: Guid(a7b8ee60d9a21d543b32495dfb985576) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/CombinedMeshes/Arhiv_ColliderMesh.asset using Guid(a7b8ee60d9a21d543b32495dfb985576) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '0c5fbae8558cfb9d9daa8723d6f7c9cc') in 0.005159 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000016 seconds.
-  path: Assets/CombinedMeshes/unitaz_ColliderMesh.asset
-  artifactKey: Guid(b760eaf11f3d1094a9532cd108f18852) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/CombinedMeshes/unitaz_ColliderMesh.asset using Guid(b760eaf11f3d1094a9532cd108f18852) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '5a5273b701613b75c4ed20b6d84cf3c9') in 0.015856 seconds
 Number of updated asset objects reloaded before import = 0
 Number of asset objects unloaded after import = 2
 ========================================================================
 Received Import Request.
   Time since last request: 0.000017 seconds.
-  path: Assets/CombinedMeshes/СУД_ColliderMesh.asset
-  artifactKey: Guid(bb74bd26f0828a44495e17017ddddb42) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/CombinedMeshes/СУД_ColliderMesh.asset using Guid(bb74bd26f0828a44495e17017ddddb42) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '17346576a6104e8aafb972d00b49f273') in 0.028274 seconds
+  path: Assets/CombinedMeshes/PivZavod_ColliderMesh.asset
+  artifactKey: Guid(1b654b6439275724595df07a20d19c22) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/CombinedMeshes/PivZavod_ColliderMesh.asset using Guid(1b654b6439275724595df07a20d19c22) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'eea755c054214b9fc35027df304e1202') in 0.065732 seconds
 Number of updated asset objects reloaded before import = 0
 Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000022 seconds.
-  path: Assets/CombinedMeshes/Каланча_ColliderMesh.asset
-  artifactKey: Guid(445885382f1846241a4d1e149768c67b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/CombinedMeshes/Каланча_ColliderMesh.asset using Guid(445885382f1846241a4d1e149768c67b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '1bc914d1fa8b61bb70256182b04769f3') in 0.013392 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000023 seconds.
-  path: Assets/CombinedMeshes/многоэтажка_ColliderMesh.asset
-  artifactKey: Guid(5eed6f31447b40744a73114146fe9f80) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/CombinedMeshes/многоэтажка_ColliderMesh.asset using Guid(5eed6f31447b40744a73114146fe9f80) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '708697141919981cf0071fca47b7470d') in 0.090928 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000018 seconds.
-  path: Assets/CombinedMeshes/НЕлестница_ColliderMesh.asset
-  artifactKey: Guid(d9f7a6f563e927f4fb839d406a8c8c8f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/CombinedMeshes/НЕлестница_ColliderMesh.asset using Guid(d9f7a6f563e927f4fb839d406a8c8c8f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'a8ea2dcf79d2d4ddb50d1572f10db7a0') in 0.020647 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000018 seconds.
-  path: Assets/CombinedMeshes/Shkola_ColliderMesh.asset
-  artifactKey: Guid(e51d76e4774ca674ab2b5c175fc18e80) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/CombinedMeshes/Shkola_ColliderMesh.asset using Guid(e51d76e4774ca674ab2b5c175fc18e80) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'c71aac1a7ab0d49f50ea61ada5114d36') in 0.030255 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 0.000019 seconds.
-  path: Assets/CombinedMeshes/ModelHospital_ColliderMesh.asset
-  artifactKey: Guid(a4a5813b57207424cabe174b03948e73) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/CombinedMeshes/ModelHospital_ColliderMesh.asset using Guid(a4a5813b57207424cabe174b03948e73) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '8c377ab2807e45f7ec50eba46891ea63') in 0.005392 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 2
-========================================================================
-Received Import Request.
-  Time since last request: 990.086686 seconds.
-  path: Assets/TextMesh Pro/Resources/Fonts & Materials/GoldropspersonaluseRegular-9Ynn5 SDF.asset
-  artifactKey: Guid(c6ca4869cf9ac874da9a6f0bd3d2bd77) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/GoldropspersonaluseRegular-9Ynn5 SDF.asset using Guid(c6ca4869cf9ac874da9a6f0bd3d2bd77) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '20b57da2ce1dec7af546fee1d6dccbad') in 0.216494 seconds
-Number of updated asset objects reloaded before import = 60
-Number of asset objects unloaded after import = 7
-========================================================================
-Received Import Request.
-  Time since last request: 318.040908 seconds.
-  path: Assets/TextMesh Pro/Resources/Fonts & Materials/Znikomit SDF.asset
-  artifactKey: Guid(a90b9dc07cf70d841a5c0a9349afb9f3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/Znikomit SDF.asset using Guid(a90b9dc07cf70d841a5c0a9349afb9f3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '5238b589e4b178b0d932cca7625b74bb') in 0.023756 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 7
-========================================================================
-Received Import Request.
-  Time since last request: 201.501448 seconds.
-  path: Assets/TextMesh Pro/Resources/Fonts & Materials/Ubuntu Mono SDF.asset
-  artifactKey: Guid(a787001376d751f409e37cc7a5ef4323) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/Ubuntu Mono SDF.asset using Guid(a787001376d751f409e37cc7a5ef4323) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '727fa4299d66b58103cfbd3439b19653') in 0.027433 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 7
-========================================================================
-Received Import Request.
-  Time since last request: 151.987772 seconds.
-  path: Assets/TextMesh Pro/Resources/Fonts & Materials/Ubuntu Mono SDF.asset
-  artifactKey: Guid(a787001376d751f409e37cc7a5ef4323) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/Ubuntu Mono SDF.asset using Guid(a787001376d751f409e37cc7a5ef4323) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '58f16ea5274e9691ea63437787f5ba8c') in 0.024653 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 7
-========================================================================
-Received Import Request.
-  Time since last request: 96.075706 seconds.
-  path: Assets/TextMesh Pro/Resources/Fonts & Materials/Znikomit SDF.asset
-  artifactKey: Guid(a90b9dc07cf70d841a5c0a9349afb9f3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/Znikomit SDF.asset using Guid(a90b9dc07cf70d841a5c0a9349afb9f3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '419be2934b2ab313c3a7732101b92be2') in 0.021674 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 7
-========================================================================
-Received Import Request.
-  Time since last request: 98.175030 seconds.
-  path: Assets/TextMesh Pro/Resources/Fonts & Materials/Znikomit SDF.asset
-  artifactKey: Guid(a90b9dc07cf70d841a5c0a9349afb9f3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/Znikomit SDF.asset using Guid(a90b9dc07cf70d841a5c0a9349afb9f3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '47e1ea8d56e12641dd02f94bbe809df5') in 0.058449 seconds
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 8

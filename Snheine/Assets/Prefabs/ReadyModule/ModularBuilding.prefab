@@ -61,13 +61,15 @@ MonoBehaviour:
   initialFloorCount: 1
   availableFinishes:
   - {fileID: 2100000, guid: 32ebb986c53896d4c854f411b604a34b, type: 2}
-  - {fileID: 2100000, guid: 57c8d8f855c373f43ace9d8986860513, type: 2}
+  - {fileID: 2100000, guid: d3f0cbc1c9f46044f9e82bd349345a70, type: 2}
+  - {fileID: 2100000, guid: 69d023257a53b8e4aa529dfa492c0a12, type: 2}
+  - {fileID: 2100000, guid: f9cee716c2830184ebf5dcc4acf3dfbb, type: 2}
   finishRenderers:
   - {fileID: 1963685534457640353}
   - {fileID: 1550233536588518730}
   - {fileID: 2093563990442436315}
   - {fileID: 5798707210281236303}
-  - {fileID: 1550233536588518730}
+  - {fileID: 7457842463890106508}
   finishMaterialSlot: -1
   initialFinishIndex: 0
   roofOneFloorPosition: {x: 0, y: 0, z: 0}
@@ -189,6 +191,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 6331383656475401914}
   m_SourcePrefab: {fileID: 100100000, guid: ab513d5b74f8e4445b972e23c9a0ca8e, type: 3}
+--- !u!23 &7457842463890106508 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8272622308438674153, guid: ab513d5b74f8e4445b972e23c9a0ca8e, type: 3}
+  m_PrefabInstance: {fileID: 1563265969567818341}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7489553878357078921 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8233120596579619308, guid: ab513d5b74f8e4445b972e23c9a0ca8e, type: 3}
@@ -330,6 +337,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BaseFloor
       objectReference: {fileID: 0}
+    - target: {fileID: 6413975307153446865, guid: a93a327ddae22f74ebf81308014cbec3, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: 6a736486ebe12524082ce6ddd6b085dd, type: 3}
     - target: {fileID: 6452722754136509652, guid: a93a327ddae22f74ebf81308014cbec3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -555,6 +566,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8272622308438674153, guid: ab513d5b74f8e4445b972e23c9a0ca8e, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: 6a736486ebe12524082ce6ddd6b085dd, type: 3}
     - target: {fileID: 8721848651252812630, guid: ab513d5b74f8e4445b972e23c9a0ca8e, type: 3}
       propertyPath: m_Name
       value: Floor_1
@@ -652,6 +667,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8272622308438674153, guid: ab513d5b74f8e4445b972e23c9a0ca8e, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: 6a736486ebe12524082ce6ddd6b085dd, type: 3}
     - target: {fileID: 8721848651252812630, guid: ab513d5b74f8e4445b972e23c9a0ca8e, type: 3}
       propertyPath: m_Name
       value: Floor_2

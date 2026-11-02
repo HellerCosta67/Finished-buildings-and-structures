@@ -55,6 +55,7 @@
     <UnityVersion>2022.3.16f1</UnityVersion>
   </PropertyGroup>
   <ItemGroup>
+    <Analyzer Include="C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\Extensions\Microsoft\Visual Studio Tools for Unity\Analyzers\Microsoft.Unity.Analyzers.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\2022.3.16f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\2022.3.16f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
   </ItemGroup>
@@ -65,25 +66,24 @@
     <Compile Include="Assets\VRTemplateAssets\Scripts\VideoTimeScrubControl.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\VideoPlayerRenderTexture.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\Rotator.cs" />
-    <Compile Include="Assets\Scripts\BuildingSelectionUI.cs" />
+    <Compile Include="Assets\Tests\PlayMode\SyncButtonNamesTests.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\XRKnob.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\BooleanToggleVisualsController.cs" />
+    <Compile Include="Assets\Tests\Common\ReflectionHelper.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\RayAttachModifier.cs" />
-    <Compile Include="Assets\Scripts\ModularBuildingConfig.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\Callout.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\XRPokeFollowAffordanceFill.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\CalloutGazeController.cs" />
-    <Compile Include="Assets\Scripts\FinishButton.cs" />
-    <Compile Include="Assets\Scripts\SyncButtonNames.cs" />
-    <Compile Include="Assets\Scripts\BuildingEditorUI.cs" />
-    <Compile Include="Assets\Scripts\FoundationGenerator.cs" />
-    <Compile Include="Assets\Scripts\CombineMeshesEditor.cs" />
-    <Compile Include="Assets\Scripts\BuildingEditorManager.cs" />
-    <Compile Include="Assets\Scripts\FixedPlacementController.cs" />
+    <Compile Include="Assets\Tests\PlayMode\FixedPlacementControllerTests.cs" />
+    <Compile Include="Assets\Tests\PlayMode\ModularBuildingConfigTests.cs" />
+    <Compile Include="Assets\Tests\PlayMode\FoundationGeneratorTests.cs" />
+    <Compile Include="Assets\Tests\PlayMode\BuildingSelectionUITests.cs" />
+    <Compile Include="Assets\Tests\PlayMode\FinishButtonTests.cs" />
+    <Compile Include="Assets\Tests\PlayMode\BuildingEditorManagerTests.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\BezierCurve.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\LaunchProjectile.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\StepManager.cs" />
-    <Compile Include="Assets\Scripts\ModelRegistry.cs" />
+    <Compile Include="Assets\Tests\EditMode\ModelRegistryTests.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\AnchorVisuals.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -1256,6 +1256,10 @@
     <ProjectReference Include="Unity.XR.Interaction.Toolkit.Samples.Hands.Editor.csproj">
       <Project>{24C5CE9D-FA1F-37EA-CE4F-E900FDB28C05}</Project>
       <Name>Unity.XR.Interaction.Toolkit.Samples.Hands.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="MyProject.csproj">
+      <Project>{5700199E-50E4-5976-D442-6BA335B0065E}</Project>
+      <Name>MyProject</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

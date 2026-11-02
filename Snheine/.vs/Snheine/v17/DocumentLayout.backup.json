@@ -1,33 +1,77 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\",
+  "WorkspaceRootPath": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\BuildingSelectionUI.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Scripts\\BuildingSelectionUI.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\FixedPlacementControllerTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Tests\\PlayMode\\FixedPlacementControllerTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\FoundationGeneratorTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Tests\\PlayMode\\FoundationGeneratorTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\BuildingSelectionUITests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Tests\\PlayMode\\BuildingSelectionUITests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\SyncButtonNamesTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Tests\\PlayMode\\SyncButtonNamesTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\FinishButtonTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Tests\\PlayMode\\FinishButtonTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\BuildingEditorManagerTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Tests\\PlayMode\\BuildingEditorManagerTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\ModularBuildingConfigTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Tests\\PlayMode\\ModularBuildingConfigTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\EditMode\\ModelRegistryTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Tests\\EditMode\\ModelRegistryTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\Common\\ReflectionHelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Tests\\Common\\ReflectionHelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Library\\PackageCache\\com.unity.render-pipelines.universal@14.0.9\\Runtime\\UniversalRenderPipeline.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Library\\PackageCache\\com.unity.render-pipelines.universal@14.0.9\\Runtime\\UniversalRenderPipeline.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\EditMode\\TestsEd\\Tests.asmdef||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Tests\\EditMode\\TestsEd\\Tests.asmdef||{3B902123-F8A7-4915-9F01-361F908088D0}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\Projects\\Snheine\\Assets\\Scripts\\MergeTerrainsByPosition.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\CombineMeshesEditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Scripts\\CombineMeshesEditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5700199E-50E4-5976-D442-6BA335B0065E}|MyProject.csproj|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\BuildingSelectionUI.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5700199E-50E4-5976-D442-6BA335B0065E}|MyProject.csproj|solutionrelative:Assets\\Scripts\\BuildingSelectionUI.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\FixedPlacementController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Scripts\\FixedPlacementController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5700199E-50E4-5976-D442-6BA335B0065E}|MyProject.csproj|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\SyncButtonNames.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5700199E-50E4-5976-D442-6BA335B0065E}|MyProject.csproj|solutionrelative:Assets\\Scripts\\SyncButtonNames.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\ModelRegistry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Scripts\\ModelRegistry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5700199E-50E4-5976-D442-6BA335B0065E}|MyProject.csproj|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\ModelRegistry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5700199E-50E4-5976-D442-6BA335B0065E}|MyProject.csproj|solutionrelative:Assets\\Scripts\\ModelRegistry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\SyncButtonNames.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Scripts\\SyncButtonNames.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5700199E-50E4-5976-D442-6BA335B0065E}|MyProject.csproj|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\FoundationGenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5700199E-50E4-5976-D442-6BA335B0065E}|MyProject.csproj|solutionrelative:Assets\\Scripts\\FoundationGenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\FoundationGenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Scripts\\FoundationGenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5700199E-50E4-5976-D442-6BA335B0065E}|MyProject.csproj|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\FixedPlacementController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5700199E-50E4-5976-D442-6BA335B0065E}|MyProject.csproj|solutionrelative:Assets\\Scripts\\FixedPlacementController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5700199E-50E4-5976-D442-6BA335B0065E}|MyProject.csproj|D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\CombineMeshesEditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5700199E-50E4-5976-D442-6BA335B0065E}|MyProject.csproj|solutionrelative:Assets\\Scripts\\CombineMeshesEditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -37,32 +81,169 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
-            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "BuildingSelectionUI.cs",
-              "DocumentMoniker": "F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\BuildingSelectionUI.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\BuildingSelectionUI.cs",
-              "ToolTip": "F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\BuildingSelectionUI.cs",
-              "RelativeToolTip": "Assets\\Scripts\\BuildingSelectionUI.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAkwEcAAAAAAAAAAAAAAA==",
+              "Title": "FixedPlacementControllerTests.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\FixedPlacementControllerTests.cs",
+              "RelativeDocumentMoniker": "Assets\\Tests\\PlayMode\\FixedPlacementControllerTests.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\FixedPlacementControllerTests.cs",
+              "RelativeToolTip": "Assets\\Tests\\PlayMode\\FixedPlacementControllerTests.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAAADcAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-26T16:10:39.951Z",
+              "WhenOpened": "2026-11-02T15:51:44.558Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FoundationGeneratorTests.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\FoundationGeneratorTests.cs",
+              "RelativeDocumentMoniker": "Assets\\Tests\\PlayMode\\FoundationGeneratorTests.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\FoundationGeneratorTests.cs",
+              "RelativeToolTip": "Assets\\Tests\\PlayMode\\FoundationGeneratorTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-02T15:50:53.567Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BuildingSelectionUITests.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\BuildingSelectionUITests.cs",
+              "RelativeDocumentMoniker": "Assets\\Tests\\PlayMode\\BuildingSelectionUITests.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\BuildingSelectionUITests.cs",
+              "RelativeToolTip": "Assets\\Tests\\PlayMode\\BuildingSelectionUITests.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAAADoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-02T15:50:29.578Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SyncButtonNamesTests.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\SyncButtonNamesTests.cs",
+              "RelativeDocumentMoniker": "Assets\\Tests\\PlayMode\\SyncButtonNamesTests.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\SyncButtonNamesTests.cs",
+              "RelativeToolTip": "Assets\\Tests\\PlayMode\\SyncButtonNamesTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-02T15:50:14.491Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FinishButtonTests.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\FinishButtonTests.cs",
+              "RelativeDocumentMoniker": "Assets\\Tests\\PlayMode\\FinishButtonTests.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\FinishButtonTests.cs",
+              "RelativeToolTip": "Assets\\Tests\\PlayMode\\FinishButtonTests.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAADIAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-02T15:50:01.473Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
+              "Title": "BuildingEditorManagerTests.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\BuildingEditorManagerTests.cs",
+              "RelativeDocumentMoniker": "Assets\\Tests\\PlayMode\\BuildingEditorManagerTests.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\BuildingEditorManagerTests.cs",
+              "RelativeToolTip": "Assets\\Tests\\PlayMode\\BuildingEditorManagerTests.cs",
+              "ViewState": "AgIAAIkAAAAAAAAAAAAAANMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-02T15:49:26.48Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ModularBuildingConfigTests.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\ModularBuildingConfigTests.cs",
+              "RelativeDocumentMoniker": "Assets\\Tests\\PlayMode\\ModularBuildingConfigTests.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\PlayMode\\ModularBuildingConfigTests.cs",
+              "RelativeToolTip": "Assets\\Tests\\PlayMode\\ModularBuildingConfigTests.cs",
+              "ViewState": "AgIAALAAAAAAAAAAAAAAAPoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-02T15:48:54.675Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ModelRegistryTests.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\EditMode\\ModelRegistryTests.cs",
+              "RelativeDocumentMoniker": "Assets\\Tests\\EditMode\\ModelRegistryTests.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\EditMode\\ModelRegistryTests.cs",
+              "RelativeToolTip": "Assets\\Tests\\EditMode\\ModelRegistryTests.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAAADYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-02T15:47:24.739Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ReflectionHelper.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\Common\\ReflectionHelper.cs",
+              "RelativeDocumentMoniker": "Assets\\Tests\\Common\\ReflectionHelper.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\Common\\ReflectionHelper.cs",
+              "RelativeToolTip": "Assets\\Tests\\Common\\ReflectionHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-02T15:46:20.033Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Tests.asmdef",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\EditMode\\TestsEd\\Tests.asmdef",
+              "RelativeDocumentMoniker": "Assets\\Tests\\EditMode\\TestsEd\\Tests.asmdef",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Tests\\EditMode\\TestsEd\\Tests.asmdef",
+              "RelativeToolTip": "Assets\\Tests\\EditMode\\TestsEd\\Tests.asmdef",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001874|",
+              "WhenOpened": "2026-11-02T15:23:00.001Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "UniversalRenderPipeline.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Library\\PackageCache\\com.unity.render-pipelines.universal@14.0.9\\Runtime\\UniversalRenderPipeline.cs",
+              "RelativeDocumentMoniker": "Library\\PackageCache\\com.unity.render-pipelines.universal@14.0.9\\Runtime\\UniversalRenderPipeline.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Library\\PackageCache\\com.unity.render-pipelines.universal@14.0.9\\Runtime\\UniversalRenderPipeline.cs",
+              "RelativeToolTip": "Library\\PackageCache\\com.unity.render-pipelines.universal@14.0.9\\Runtime\\UniversalRenderPipeline.cs",
+              "ViewState": "AgIAAIQCAAAAAAAAAAAWwJoCAACBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-27T19:36:11.257Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "BuildingSelectionUI.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\BuildingSelectionUI.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\BuildingSelectionUI.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\BuildingSelectionUI.cs",
+              "RelativeToolTip": "Assets\\Scripts\\BuildingSelectionUI.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAkwEcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-26T16:10:39.951Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
               "Title": "SyncButtonNames.cs",
-              "DocumentMoniker": "F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\SyncButtonNames.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\SyncButtonNames.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\SyncButtonNames.cs",
-              "ToolTip": "F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\SyncButtonNames.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\SyncButtonNames.cs",
               "RelativeToolTip": "Assets\\Scripts\\SyncButtonNames.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -70,11 +251,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 14,
               "Title": "ModelRegistry.cs",
-              "DocumentMoniker": "F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\ModelRegistry.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\ModelRegistry.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ModelRegistry.cs",
-              "ToolTip": "F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\ModelRegistry.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\ModelRegistry.cs",
               "RelativeToolTip": "Assets\\Scripts\\ModelRegistry.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -82,11 +263,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 15,
               "Title": "FoundationGenerator.cs",
-              "DocumentMoniker": "F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\FoundationGenerator.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\FoundationGenerator.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\FoundationGenerator.cs",
-              "ToolTip": "F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\FoundationGenerator.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\FoundationGenerator.cs",
               "RelativeToolTip": "Assets\\Scripts\\FoundationGenerator.cs",
               "ViewState": "AgIAAK8BAAAAAAAAAAAUwNABAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -94,11 +275,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 16,
               "Title": "FixedPlacementController.cs",
-              "DocumentMoniker": "F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\FixedPlacementController.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\FixedPlacementController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\FixedPlacementController.cs",
-              "ToolTip": "F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\FixedPlacementController.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\FixedPlacementController.cs",
               "RelativeToolTip": "Assets\\Scripts\\FixedPlacementController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAJgBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -106,11 +287,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 17,
               "Title": "CombineMeshesEditor.cs",
-              "DocumentMoniker": "F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\CombineMeshesEditor.cs",
+              "DocumentMoniker": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\CombineMeshesEditor.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\CombineMeshesEditor.cs",
-              "ToolTip": "F:\\KINIS\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\CombineMeshesEditor.cs",
+              "ToolTip": "D:\\Program\\Finished-buildings-and-structures\\Snheine\\Assets\\Scripts\\CombineMeshesEditor.cs",
               "RelativeToolTip": "Assets\\Scripts\\CombineMeshesEditor.cs",
               "ViewState": "AgIAAM4AAAAAAAAAAAAAAM4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -118,12 +299,10 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 11,
               "Title": "MergeTerrainsByPosition.cs",
               "DocumentMoniker": "F:\\Projects\\Snheine\\Assets\\Scripts\\MergeTerrainsByPosition.cs",
-              "RelativeDocumentMoniker": "..\\..\\..\\Projects\\Snheine\\Assets\\Scripts\\MergeTerrainsByPosition.cs",
               "ToolTip": "F:\\Projects\\Snheine\\Assets\\Scripts\\MergeTerrainsByPosition.cs",
-              "RelativeToolTip": "..\\..\\..\\Projects\\Snheine\\Assets\\Scripts\\MergeTerrainsByPosition.cs",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-26T16:53:27.196Z"
             }

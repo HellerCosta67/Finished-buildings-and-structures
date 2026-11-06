@@ -1,3 +1,4 @@
+
 using System.Collections;
 using NUnit.Framework;
 using TMPro;
@@ -8,14 +9,10 @@ using UnityEngine.UI;
 public class BuildingSelectionUITests
 {
     [UnityTest]
-    public IEnumerator SelectBuilding_PassesNameAndActivatesCanvas()
+    public IEnumerator SelectBuilding_PassesName()
     {
-        var canvas = new GameObject("ActionCanvas");
-        canvas.SetActive(false);
-
         var uiGo = new GameObject("UI");
         var ui = uiGo.AddComponent<BuildingSelectionUI>();
-        ui.actionCanvas = canvas;
 
         var nameGo = new GameObject("Name");
         var nameTmp = nameGo.AddComponent<TextMeshProUGUI>();
@@ -31,14 +28,14 @@ public class BuildingSelectionUITests
         var btnTmp = textGo.AddComponent<TextMeshProUGUI>();
         btnTmp.text = "My Building";
 
+        LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex(".*"));
+
         yield return null;
 
         ui.SelectBuilding(buttonGo);
 
         Assert.AreEqual("My Building", nameTmp.text);
-        Assert.IsTrue(canvas.activeSelf);
 
-        Object.DestroyImmediate(canvas);
         Object.DestroyImmediate(uiGo);
         Object.DestroyImmediate(nameGo);
         Object.DestroyImmediate(targetImgGo);
@@ -60,12 +57,8 @@ public class BuildingSelectionUITests
     [UnityTest]
     public IEnumerator SelectBuilding_NoSprite_DisablesImage()
     {
-        var canvas = new GameObject("Canvas");
-        canvas.SetActive(false);
-
         var uiGo = new GameObject("UI");
         var ui = uiGo.AddComponent<BuildingSelectionUI>();
-        ui.actionCanvas = canvas;
 
         var nameGo = new GameObject("Name");
         ui.selectedBuildingName = nameGo.AddComponent<TextMeshProUGUI>();
@@ -75,7 +68,7 @@ public class BuildingSelectionUITests
         ui.selectedBuildingImage = img;
 
         var buttonGo = new GameObject("Btn");
-        var childImgGo = new GameObject("ChildImg"); // Image без спрайта
+        var childImgGo = new GameObject("ChildImg");
         childImgGo.transform.SetParent(buttonGo.transform);
         childImgGo.AddComponent<Image>();
 
@@ -86,7 +79,6 @@ public class BuildingSelectionUITests
 
         Assert.IsFalse(img.enabled);
 
-        Object.DestroyImmediate(canvas);
         Object.DestroyImmediate(uiGo);
         Object.DestroyImmediate(nameGo);
         Object.DestroyImmediate(imgGo);

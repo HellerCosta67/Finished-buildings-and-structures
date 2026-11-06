@@ -66,24 +66,15 @@
     <Compile Include="Assets\VRTemplateAssets\Scripts\VideoTimeScrubControl.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\VideoPlayerRenderTexture.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\Rotator.cs" />
-    <Compile Include="Assets\Tests\PlayMode\SyncButtonNamesTests.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\XRKnob.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\BooleanToggleVisualsController.cs" />
-    <Compile Include="Assets\Tests\Common\ReflectionHelper.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\RayAttachModifier.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\Callout.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\XRPokeFollowAffordanceFill.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\CalloutGazeController.cs" />
-    <Compile Include="Assets\Tests\PlayMode\FixedPlacementControllerTests.cs" />
-    <Compile Include="Assets\Tests\PlayMode\ModularBuildingConfigTests.cs" />
-    <Compile Include="Assets\Tests\PlayMode\FoundationGeneratorTests.cs" />
-    <Compile Include="Assets\Tests\PlayMode\BuildingSelectionUITests.cs" />
-    <Compile Include="Assets\Tests\PlayMode\FinishButtonTests.cs" />
-    <Compile Include="Assets\Tests\PlayMode\BuildingEditorManagerTests.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\BezierCurve.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\LaunchProjectile.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\StepManager.cs" />
-    <Compile Include="Assets\Tests\EditMode\ModelRegistryTests.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\AnchorVisuals.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -1236,6 +1227,10 @@
     <ProjectReference Include="Unity.XR.Interaction.Toolkit.Samples.DeviceSimulator.csproj">
       <Project>{C7AAAE83-DE02-C77B-9288-2C7000D0F941}</Project>
       <Name>Unity.XR.Interaction.Toolkit.Samples.DeviceSimulator</Name>
+    </ProjectReference>
+    <ProjectReference Include="NewAssembly.csproj">
+      <Project>{B079DFB8-67EE-4600-CAE4-6B273334C667}</Project>
+      <Name>NewAssembly</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.XR.Interaction.Toolkit.Samples.Hands.csproj">
       <Project>{8FF1BA84-6735-5ADA-7807-EA459CCF540D}</Project>

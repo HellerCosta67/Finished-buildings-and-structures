@@ -1,13 +1,15 @@
+п»ї
 using UnityEngine;
 using UnityEngine.Events;
 
 public class BuildingEditorManager : MonoBehaviour
 {
-    [Header("Ссылки")]
+    [Header("РЎСЃС‹Р»РєРё")]
     public ModelRegistry registry;
     public Transform previewPoint;
+    public BuildingPreviewRotator previewRotator;
 
-    [Header("События (для открытия канвасов)")]
+    [Header("РЎРѕР±С‹С‚РёСЏ (РґР»СЏ СЃРІСЏР·Рё РёРЅС‚РµСЂС„РµР№СЃР°)")]
     public UnityEvent onEditOpened;
     public UnityEvent onEditSaved;
     public UnityEvent onEditCancelled;
@@ -17,7 +19,6 @@ public class BuildingEditorManager : MonoBehaviour
     private ModularBuildingConfig currentConfig;
     private bool sessionActive;
 
-    // Контейнер для сохранённых шаблонов — далеко внизу сцены и выключен.
     private Transform templatesRoot;
 
     public int LastSavedIndex { get; private set; } = -1;
@@ -31,14 +32,14 @@ public class BuildingEditorManager : MonoBehaviour
 
         if (registry == null)
         {
-            Debug.LogError("[BuildingEditor] registry не назначен");
+            Debug.LogError("[BuildingEditor] registry РЅРµ РЅР°Р·РЅР°С‡РµРЅ");
             return false;
         }
 
         GameObject prefab = registry.GetPrefab(prefabIndex);
         if (prefab == null)
         {
-            Debug.LogError("[BuildingEditor] нет префаба под индексом " + prefabIndex);
+            Debug.LogError("[BuildingEditor] РќРµС‚ РїСЂРµС„Р°Р±Р° РґР»СЏ РёРЅРґРµРєСЃР° " + prefabIndex);
             return false;
         }
 
@@ -47,11 +48,14 @@ public class BuildingEditorManager : MonoBehaviour
         currentDraft.name = prefab.name + "_Draft";
         currentDraft.SetActive(true);
 
+        if (previewRotator != null)
+            previewRotator.Setup(currentDraft);
+
         currentConfig = currentDraft.GetComponent<ModularBuildingConfig>();
         if (currentConfig == null)
         {
-            Debug.LogError("[BuildingEditor] у префаба " + prefab.name +
-                           " нет компонента ModularBuildingConfig");
+            Debug.LogError("[BuildingEditor] РЈ РїСЂРµС„Р°Р±Р° " + prefab.name +
+                           " РЅРµС‚ РєРѕРјРїРѕРЅРµРЅС‚Р° ModularBuildingConfig");
             Destroy(currentDraft);
             currentDraft = null;
             return false;
@@ -88,14 +92,12 @@ public class BuildingEditorManager : MonoBehaviour
     {
         if (!sessionActive || currentDraft == null || currentConfig == null)
         {
-            Debug.LogWarning("[BuildingEditor] нет активной сессии редактирования");
+            Debug.LogWarning("[BuildingEditor] РќРµС‚ Р°РєС‚РёРІРЅРѕР№ СЃРµСЃСЃРёРё СЂРµРґР°РєС‚РёСЂРѕРІР°РЅРёСЏ");
             return;
         }
 
-        // 1. Фиксируем числа в конфиге (для следующего Instantiate).
         currentConfig.PrepareAsCatalogTemplate();
 
-        // 2. Создаём невидимую копию для реестра.
         GameObject template = Instantiate(currentDraft);
         template.name = currentDraft.name.Replace("_Draft", "") + "_Template";
         template.transform.SetParent(GetOrCreateTemplatesRoot(), false);
@@ -104,7 +106,6 @@ public class BuildingEditorManager : MonoBehaviour
         template.transform.localScale = Vector3.one;
         template.SetActive(false);
 
-        // 3. Кладём копию в реестр.
         if (currentIndex >= 0 && currentIndex < registry.buildingPrefabs.Count)
             registry.buildingPrefabs[currentIndex] = template;
         else
@@ -112,11 +113,10 @@ public class BuildingEditorManager : MonoBehaviour
 
         LastSavedIndex = currentIndex;
 
-        Debug.Log($"[BuildingEditor] сохранено #{currentIndex}: " +
-                  $"этажей={currentConfig.CurrentFloorCount}, " +
-                  $"отделка={currentConfig.CurrentFinishIndex}");
+        Debug.Log($"[BuildingEditor] РЎРѕС…СЂР°РЅРµРЅРѕ #{currentIndex}: " +
+                  $"СЌС‚Р°Р¶РµР№={currentConfig.CurrentFloorCount}, " +
+                  $"РѕС‚РґРµР»РєР°={currentConfig.CurrentFinishIndex}");
 
-        // 4. Уничтожаем видимый черновик.
         Destroy(currentDraft);
 
         currentDraft = null;
@@ -140,10 +140,6 @@ public class BuildingEditorManager : MonoBehaviour
         if (was) onEditCancelled?.Invoke();
     }
 
-    /// <summary>
-    /// Возвращает (или создаёт) скрытый корень для сохранённых шаблонов.
-    /// Живёт далеко внизу сцены, чтобы не мешать визуально.
-    /// </summary>
     private Transform GetOrCreateTemplatesRoot()
     {
         if (templatesRoot != null) return templatesRoot;

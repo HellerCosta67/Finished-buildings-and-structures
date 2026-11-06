@@ -6,7 +6,6 @@ using UnityEngine.UI;
 public class BuildingSelectionUI : MonoBehaviour
 {
     [Header("Canvas действий")]
-    public GameObject actionCanvas;
     public TextMeshProUGUI selectedBuildingName;
     public Image selectedBuildingImage;
 
@@ -63,9 +62,5 @@ public class BuildingSelectionUI : MonoBehaviour
                 );
             }
         }
-
-        // Показываем второй Canvas, не скрывая первый
-        if (actionCanvas != null)
-            actionCanvas.SetActive(true);
     }
 }

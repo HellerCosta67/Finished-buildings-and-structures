@@ -70,6 +70,7 @@
     <Compile Include="Assets\Scripts\BuildingEditorManager.cs" />
     <Compile Include="Assets\Scripts\FixedPlacementController.cs" />
     <Compile Include="Assets\Scripts\ModelRegistry.cs" />
+    <Compile Include="Assets\Scripts\VRCanvasManager.cs" />
     <Compile Include="Assets\Scripts\BuildingPreviewRotator.cs" />
   </ItemGroup>
   <ItemGroup>

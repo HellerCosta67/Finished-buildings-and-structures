@@ -25,27 +25,15 @@ public class FixedPlacementControllerTests
     public IEnumerator SelectModelForPlacement_NoRegistry_LogsError()
     {
         _ctrl.registry = null;
-        _ctrl.spawnPoint = _go.transform;
+        // Строка _ctrl.spawnPoint = _go.transform; удалена, так как spawnPoint больше нет
 
         LogAssert.Expect(LogType.Error, new System.Text.RegularExpressions.Regex(".*"));
         _ctrl.SelectModelForPlacement(0);
         yield return null;
     }
 
-    [UnityTest]
-    public IEnumerator SelectModelForPlacement_NoSpawnPoint_LogsError()
-    {
-        var regGo = new GameObject("Reg");
-        var registry = regGo.AddComponent<ModelRegistry>();
-        _ctrl.registry = registry;
-        _ctrl.spawnPoint = null;
-
-        LogAssert.Expect(LogType.Error, new System.Text.RegularExpressions.Regex(".*"));
-        _ctrl.SelectModelForPlacement(0);
-        yield return null;
-
-        Object.DestroyImmediate(regGo);
-    }
+    // ТЕСТ SelectModelForPlacement_NoSpawnPoint_LogsError ПОЛНОСТЬЮ УДАЛЕН, 
+    // так как spawnPoint больше не используется в скрипте.
 
     [UnityTest]
     public IEnumerator PlaceSelectedModel_NoSelection_WarnsAndDoesNothing()

@@ -2,12 +2,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class FixedPlacementController : MonoBehaviour
 {
     [Header("Настройки")]
     public ModelRegistry registry;
-    public Transform spawnPoint;
 
     [Header("Фундамент (шаблон)")]
     public FoundationGenerator foundationTemplate;
@@ -25,16 +25,19 @@ public class FixedPlacementController : MonoBehaviour
     [Header("Физика и слои")]
     public LayerMask groundLayer = ~0;
     public int buildingLayer = 0;
-    public float buildingMass = 10f;
+    // buildingMass удален, так как он не используется
 
     [Header("Вращение здания")]
     public float rotationSpeed = 90f;
     [Range(0f, 1f)]
     public float rotationDeadZone = 0.15f;
 
-    // ---- ДОБАВЛЕНО: ссылка на редактор ----
     [Header("Редактор зданий")]
     public BuildingEditorManager buildingEditor;
+
+    [Header("Принудительный захват в руку")]
+    public XRInteractionManager interactionManager;
+    public NearFarInteractor handInteractor;
 
     private List<GameObject> spawnedModels = new List<GameObject>();
 
@@ -47,17 +50,10 @@ public class FixedPlacementController : MonoBehaviour
 
     void Start()
     {
-        if (spawnPoint == null)
-            Debug.LogError("[FixedPlacementController] spawnPoint не назначен!");
-
-        if (registry == null)
-            Debug.LogError("[FixedPlacementController] registry не назначен!");
+        if (registry == null) Debug.LogError("[FixedPlacementController] registry не назначен!");
 
         int terrainLayer = GetLayerFromMask(groundLayer);
-
-        if (terrainLayer >= 0)
-            Physics.IgnoreLayerCollision(buildingLayer, terrainLayer, false);
-
+        if (terrainLayer >= 0) Physics.IgnoreLayerCollision(buildingLayer, terrainLayer, false);
         Physics.IgnoreLayerCollision(buildingLayer, buildingLayer, false);
 
         if (buildingMenuCanvas != null)
@@ -67,49 +63,40 @@ public class FixedPlacementController : MonoBehaviour
             buildingMenuCanvas.SetActive(false);
 
             Canvas canvas = buildingMenuCanvas.GetComponent<Canvas>();
-            if (canvas != null)
-                canvas.renderMode = RenderMode.WorldSpace;
+            if (canvas != null) canvas.renderMode = RenderMode.WorldSpace;
         }
     }
 
     void Update()
     {
-        if (Input.GetButtonDown(deleteButton) ||
-            Input.GetKeyDown(KeyCode.JoystickButton2))
-        {
+        if (Input.GetButtonDown(deleteButton) || Input.GetKeyDown(KeyCode.JoystickButton2))
             DeleteGrabbedModel();
-        }
 
-        if (Input.GetButtonDown(menuToggleButton) ||
-            Input.GetKeyDown(KeyCode.JoystickButton3))
-        {
+        if (Input.GetButtonDown(menuToggleButton) || Input.GetKeyDown(KeyCode.JoystickButton3))
             ToggleMenu();
-        }
 
         RotateGrabbedModel();
     }
 
     private void RotateGrabbedModel()
     {
-        if (currentGrabbedModel == null) return;
+        if (currentGrabbedModel == null || currentGrabbedRigidbody == null) return;
 
         float input = Input.GetAxis("Horizontal");
         if (Mathf.Abs(input) < rotationDeadZone) return;
 
         float rotationAmount = input * rotationSpeed * Time.deltaTime;
 
-        currentGrabbedModel.transform.Rotate(0f, rotationAmount, 0f, Space.World);
-
-        if (currentGrabbedRigidbody != null)
-            currentGrabbedRigidbody.angularVelocity = Vector3.zero;
+        // Вращаем через Rigidbody, так как теперь заморожены все оси. 
+        // Это предотвращает "спиннер" при столкновении с землей.
+        Quaternion deltaRotation = Quaternion.Euler(0f, rotationAmount, 0f);
+        currentGrabbedRigidbody.MoveRotation(currentGrabbedRigidbody.rotation * deltaRotation);
     }
 
     private void ToggleMenu()
     {
         if (buildingMenuCanvas == null) return;
-
-        if (buildingMenuCanvas.activeSelf)
-            buildingMenuCanvas.SetActive(false);
+        if (buildingMenuCanvas.activeSelf) buildingMenuCanvas.SetActive(false);
         else
         {
             PositionMenuBeforeCamera();
@@ -129,10 +116,7 @@ public class FixedPlacementController : MonoBehaviour
         forward.y = 0f;
         if (forward.sqrMagnitude > 0.001f) forward.Normalize();
 
-        Vector3 position = canvasPositionTarget.position +
-                           forward * menuDistance +
-                           menuOffset;
-
+        Vector3 position = canvasPositionTarget.position + forward * menuDistance + menuOffset;
         buildingMenuCanvas.transform.position = position;
         buildingMenuCanvas.transform.localScale = originalCanvasScale;
 
@@ -141,21 +125,15 @@ public class FixedPlacementController : MonoBehaviour
 
         if (lookDirection.sqrMagnitude > 0.0001f)
         {
-            Quaternion targetRotation =
-                Quaternion.LookRotation(lookDirection, Vector3.up);
-            buildingMenuCanvas.transform.rotation =
-                targetRotation * Quaternion.Euler(0f, 180f, 0f);
+            Quaternion targetRotation = Quaternion.LookRotation(lookDirection, Vector3.up);
+            buildingMenuCanvas.transform.rotation = targetRotation * Quaternion.Euler(0f, 180f, 0f);
         }
-        else
-        {
-            buildingMenuCanvas.transform.rotation = originalCanvasRotation;
-        }
+        else buildingMenuCanvas.transform.rotation = originalCanvasRotation;
     }
 
     public void CloseMenu()
     {
-        if (buildingMenuCanvas != null)
-            buildingMenuCanvas.SetActive(false);
+        if (buildingMenuCanvas != null) buildingMenuCanvas.SetActive(false);
     }
 
     private void DeleteGrabbedModel()
@@ -172,63 +150,68 @@ public class FixedPlacementController : MonoBehaviour
     public void SpawnModelAtFixedPoint(int index)
     {
         GameObject prefab = registry.GetPrefab(index);
-
         if (prefab == null)
         {
-            Debug.LogWarning(
-                "[FixedPlacementController] Нет префаба для индекса " + index);
+            Debug.LogWarning("[FixedPlacementController] Нет префаба для индекса " + index);
             return;
         }
 
-        GameObject newModel = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
+        Vector3 spawnPosition = handInteractor != null ? handInteractor.transform.position : transform.position;
+        Quaternion spawnRotation = Quaternion.identity;
 
-        // ДОБАВЛЕНО: сохранённый черновик может быть неактивным.
+        GameObject newModel = Instantiate(prefab, spawnPosition, spawnRotation);
         newModel.SetActive(true);
-
         spawnedModels.Add(newModel);
 
+        // --- Настройка коллайдеров ---
         Collider[] colliders = newModel.GetComponentsInChildren<Collider>(true);
         bool hasCollider = false;
-
         foreach (Collider col in colliders)
         {
             col.enabled = true;
             col.isTrigger = false;
             hasCollider = true;
         }
-
         if (!hasCollider)
         {
             Bounds bounds = GetBounds(newModel);
             BoxCollider boxCollider = newModel.AddComponent<BoxCollider>();
-            boxCollider.size = bounds.size;
-            boxCollider.center = bounds.center;
+            boxCollider.size = newModel.transform.InverseTransformVector(bounds.size);
+            boxCollider.center = newModel.transform.InverseTransformPoint(bounds.center);
             boxCollider.isTrigger = false;
         }
 
         newModel.layer = buildingLayer;
-
         foreach (Transform child in newModel.GetComponentsInChildren<Transform>(true))
             child.gameObject.layer = buildingLayer;
 
+        // --- Настройка Rigidbody ---
         Rigidbody rb = newModel.GetComponent<Rigidbody>();
         if (rb == null) rb = newModel.AddComponent<Rigidbody>();
 
-        rb.mass = buildingMass;
         rb.useGravity = false;
         rb.isKinematic = true;
-        rb.constraints = RigidbodyConstraints.FreezeRotationX |
-                         RigidbodyConstraints.FreezeRotationZ;
+
+        // ВАЖНО: Замораживаем ВСЕ вращения. Теперь физика не сможет крутить здание.
+        rb.constraints = RigidbodyConstraints.FreezeRotation;
+
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
 
+        // --- Настройка Grab ---
         XRGrabInteractable grab = newModel.GetComponent<XRGrabInteractable>();
         if (grab == null) grab = newModel.AddComponent<XRGrabInteractable>();
 
-        grab.trackRotation = false;
+        grab.trackRotation = false; // Оставляем false, скрипт крутит сам
         grab.trackPosition = true;
         grab.movementType = XRBaseInteractable.MovementType.VelocityTracking;
         grab.throwOnDetach = false;
+
+        // Смещение точки захвата
+        GameObject attachObj = new GameObject("GrabAttachPoint");
+        attachObj.transform.SetParent(newModel.transform);
+        attachObj.transform.localPosition = new Vector3(0, 0, -40f);
+        grab.attachTransform = attachObj.transform;
 
         grab.selectEntered.RemoveAllListeners();
         grab.selectExited.RemoveAllListeners();
@@ -238,11 +221,7 @@ public class FixedPlacementController : MonoBehaviour
             currentGrabbedModel = newModel;
             currentGrabbedRigidbody = rb;
 
-            Vector3 euler = newModel.transform.rotation.eulerAngles;
-            newModel.transform.rotation = Quaternion.Euler(0f, euler.y, 0f);
-
-            rb.isKinematic = false;
-            rb.angularVelocity = Vector3.zero;
+            rb.isKinematic = false; // Включаем физику для столкновений
 
             FoundationGenerator fg = newModel.GetComponent<FoundationGenerator>();
             if (fg != null) fg.SetColliderEnabled(false);
@@ -252,10 +231,7 @@ public class FixedPlacementController : MonoBehaviour
         {
             rb.velocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
-            rb.isKinematic = true;
-
-            Vector3 euler = newModel.transform.rotation.eulerAngles;
-            newModel.transform.rotation = Quaternion.Euler(0f, euler.y, 0f);
+            rb.isKinematic = true; // Отключаем физику для фиксации в воздухе/на земле
 
             currentGrabbedModel = null;
             currentGrabbedRigidbody = null;
@@ -268,11 +244,11 @@ public class FixedPlacementController : MonoBehaviour
             }
         });
 
+        // --- Настройка фундамента ---
         FoundationGenerator fgComponent = newModel.GetComponent<FoundationGenerator>();
         if (fgComponent == null)
         {
             fgComponent = newModel.AddComponent<FoundationGenerator>();
-
             if (foundationTemplate != null)
             {
                 fgComponent.foundationMaterial = foundationTemplate.foundationMaterial;
@@ -299,30 +275,30 @@ public class FixedPlacementController : MonoBehaviour
 
         fgComponent.GenerateFoundation(newModel);
 
+        // --- Принудительный захват в руку ---
+        if (interactionManager != null && handInteractor != null)
+        {
+            if (handInteractor.interactablesSelected.Count > 0)
+            {
+                var currentSelection = handInteractor.interactablesSelected[0];
+                interactionManager.SelectExit((IXRSelectInteractor)handInteractor, currentSelection);
+            }
+            interactionManager.SelectEnter((IXRSelectInteractor)handInteractor, (IXRSelectInteractable)grab);
+        }
+        else
+        {
+            Debug.LogError("[FixedPlacementController] Не назначены interactionManager или handInteractor!");
+        }
+
         CloseMenu();
     }
 
     public void SelectModelForPlacement(int index)
     {
-        if (registry == null)
-        {
-            Debug.LogError("[FixedPlacementController] Registry не назначен!");
-            return;
-        }
-
-        if (spawnPoint == null)
-        {
-            Debug.LogError("[FixedPlacementController] SpawnPoint не назначен!");
-            return;
-        }
+        if (registry == null) { Debug.LogError("Registry не назначен!"); return; }
 
         GameObject prefab = registry.GetPrefab(index);
-        if (prefab == null)
-        {
-            Debug.LogWarning(
-                "[FixedPlacementController] Нет префаба для индекса " + index);
-            return;
-        }
+        if (prefab == null) return;
 
         selectedPrefabIndex = index;
         Debug.Log("Выбрано здание: " + prefab.name);
@@ -330,63 +306,32 @@ public class FixedPlacementController : MonoBehaviour
 
     public void PlaceSelectedModel()
     {
-        if (selectedPrefabIndex < 0)
-        {
-            Debug.LogWarning("Сначала выберите здание!");
-            return;
-        }
-
+        if (selectedPrefabIndex < 0) { Debug.LogWarning("Сначала выберите здание!"); return; }
         int index = selectedPrefabIndex;
         selectedPrefabIndex = -1;
         SpawnModelAtFixedPoint(index);
     }
 
-    // ===================================================================
-    // ДОБАВЛЕНО: кнопка «Редактировать» на 2-м канвасе
-    // ===================================================================
     public void EditSelectedModel()
     {
-        if (selectedPrefabIndex < 0)
-        {
-            Debug.LogWarning("[FixedPlacementController] Сначала выберите здание!");
-            return;
-        }
-
-        if (buildingEditor == null)
-        {
-            Debug.LogError("[FixedPlacementController] buildingEditor не назначен!");
-            return;
-        }
-
-        // Скрываем 2-й канвас — 3-й откроется через onEditOpened.
-
+        if (selectedPrefabIndex < 0) return;
+        if (buildingEditor == null) return;
         buildingEditor.BeginEdit(selectedPrefabIndex);
     }
 
-    // ===================================================================
-    // ДОБАВЛЕНО: кнопка «Разместить» на 4-м канвасе
-    // ===================================================================
     public void PlaceLastSavedModel()
     {
-        if (buildingEditor == null || buildingEditor.LastSavedIndex < 0)
-        {
-            Debug.LogWarning("[FixedPlacementController] Нет сохранённого здания для размещения.");
-            return;
-        }
-
+        if (buildingEditor == null || buildingEditor.LastSavedIndex < 0) return;
         SpawnModelAtFixedPoint(buildingEditor.LastSavedIndex);
     }
 
     private Bounds GetBounds(GameObject obj)
     {
         Renderer[] renderers = obj.GetComponentsInChildren<Renderer>();
-        if (renderers.Length == 0)
-            return new Bounds(Vector3.zero, Vector3.one);
+        if (renderers.Length == 0) return new Bounds(Vector3.zero, Vector3.one);
 
         Bounds bounds = renderers[0].bounds;
-        foreach (Renderer r in renderers)
-            bounds.Encapsulate(r.bounds);
-
+        foreach (Renderer r in renderers) bounds.Encapsulate(r.bounds);
         return bounds;
     }
 
@@ -394,7 +339,6 @@ public class FixedPlacementController : MonoBehaviour
     {
         foreach (GameObject model in spawnedModels)
             if (model != null) Destroy(model);
-
         spawnedModels.Clear();
         currentGrabbedModel = null;
         currentGrabbedRigidbody = null;

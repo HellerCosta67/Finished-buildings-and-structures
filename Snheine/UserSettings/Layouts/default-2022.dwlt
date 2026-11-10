@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1366
     height: 685
   m_ShowMode: 4
-  m_Title: Hierarchy
+  m_Title: Game
   m_RootView: {fileID: 6}
   m_MinSize: {x: 875, y: 300}
   m_MaxSize: {x: 10000, y: 10000}
@@ -74,7 +74,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 100}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 115
+  controlID: 101
 --- !u!114 &4
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -94,8 +94,8 @@ MonoBehaviour:
     y: 0
     width: 252
     height: 430
-  m_MinSize: {x: 200, y: 200}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 201, y: 221}
+  m_MaxSize: {x: 4001, y: 4021}
   m_ActualView: {fileID: 14}
   m_Panes:
   - {fileID: 14}
@@ -223,7 +223,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 100}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 116
+  controlID: 43
 --- !u!114 &10
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -368,7 +368,7 @@ MonoBehaviour:
     m_SkipHidden: 1
     m_SearchArea: 1
     m_Folders:
-    - Assets/Prefabs/ReadyModule
+    - Assets/Models/Ready
     m_Globs: []
     m_OriginalText: 
     m_ImportLogFlags: 0
@@ -376,16 +376,16 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 61
   m_LastFolders:
-  - Assets/Prefabs/ReadyModule
+  - Assets/Models/Ready
   m_LastFoldersGridSize: 61
   m_LastProjectPath: D:\Kinis\Finished-buildings-and-structures\Snheine
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 247}
-    m_SelectedIDs: 282b0200
-    m_LastClickedID: 142120
-    m_ExpandedIDs: 00000000ca2a0200cc2a0200ce2a0200d02a0200d22a0200d42a0200d62a0200d82a0200da2a0200dc2a0200de2a0200e02a0200e22a0200e42a0200e62a0200e82a0200ea2a0200ec2a0200ee2a0200f02a0200f22a0200f42a0200f62a02001e2b02002a2b0200422b0200802d0200822d0200822e02008c2e02008e2e020000ca9a3b
+    scrollPos: {x: 0, y: 175}
+    m_SelectedIDs: ea270200
+    m_LastClickedID: 141290
+    m_ExpandedIDs: 00000000582602005a2602005c2602005e26020060260200622602006426020066260200682602006a2602006c2602006e26020070260200722602007426020076260200782602007a2602007c2602007e26020080260200822602008426020086260200882602008a2602008c2602008e26020090260200922602009426020000ca9a3b
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -413,7 +413,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 00000000ca2a0200cc2a0200ce2a0200d02a0200d22a0200d42a0200d62a0200d82a0200da2a0200dc2a0200de2a0200e02a0200e22a0200e42a0200e62a0200e82a0200ea2a0200ec2a0200ee2a0200f02a0200f22a0200f42a0200f62a0200
+    m_ExpandedIDs: 00000000582602005a2602005c2602005e26020060260200622602006426020066260200682602006a2602006c2602006e26020070260200722602007426020076260200782602007a2602007c2602007e26020080260200822602008426020086260200882602008a2602008c2602008e260200902602009226020094260200
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -465,7 +465,7 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
     m_NewAssetIndexInList: -1
-    m_ScrollPosition: {x: 0, y: 0}
+    m_ScrollPosition: {x: 0, y: 120}
     m_GridSize: 61
   m_SkipHiddenPackages: 1
   m_DirectoriesAreaWidth: 207
@@ -505,10 +505,10 @@ MonoBehaviour:
     m_OverlaysVisible: 1
   m_SceneHierarchy:
     m_TreeViewState:
-      scrollPos: {x: 0, y: 204}
+      scrollPos: {x: 0, y: 0}
       m_SelectedIDs: 
       m_LastClickedID: 0
-      m_ExpandedIDs: a267ffffb267ffff6ac5ffff0cc6ffff76c8ffffa2c8ffff68caffffd8faffff402602005627020044280200
+      m_ExpandedIDs: fafaffff68830000
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -890,7 +890,7 @@ MonoBehaviour:
   m_Position:
     m_Target: {x: 6.9999, y: 2.6798, z: 6.8398333}
     speed: 2
-    m_Value: {x: 10.869226, y: 26.06411, z: 36.814682}
+    m_Value: {x: 6.9999, y: 2.6798, z: 6.8398333}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -936,13 +936,13 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-    m_Target: {x: -0.09286457, y: 0.007763599, z: 0.00071684254, w: 0.99566543}
+    m_Target: {x: 0.080641724, y: -0.7181198, z: 0.08440499, w: 0.6860895}
     speed: 2
-    m_Value: {x: -0.09286299, y: 0.007763467, z: 0.0007168303, w: 0.99564844}
+    m_Value: {x: 0.080640025, y: -0.71810466, z: 0.08440321, w: 0.68607503}
   m_Size:
-    m_Target: 0.5223196
+    m_Target: 26.094353
     speed: 2
-    m_Value: 0.49982738
+    m_Value: 24.970673
   m_Ortho:
     m_Target: 0
     speed: 2

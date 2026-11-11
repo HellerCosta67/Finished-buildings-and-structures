@@ -210,7 +210,7 @@ public class FixedPlacementController : MonoBehaviour
         // Смещение точки захвата
         GameObject attachObj = new GameObject("GrabAttachPoint");
         attachObj.transform.SetParent(newModel.transform);
-        attachObj.transform.localPosition = new Vector3(0, 0, -40f);
+        attachObj.transform.localPosition = new Vector3(0, 0, -20f);
         grab.attachTransform = attachObj.transform;
 
         grab.selectEntered.RemoveAllListeners();

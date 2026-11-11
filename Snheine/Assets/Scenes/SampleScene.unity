@@ -9628,6 +9628,66 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 250.6, y: 50, z: 0.3}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &883444905
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 883444907}
+  - component: {fileID: 883444906}
+  m_Layer: 0
+  m_Name: VRCanvasManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &883444906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883444905}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1889f3d568cc48845b5314e05021a922, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerCamera: {fileID: 546143644}
+  canvases:
+  - canvas: {fileID: 944040058}
+    distance: 2
+    offset: {x: 0, y: 0, z: 0}
+  - canvas: {fileID: 1680414952}
+    distance: 2
+    offset: {x: 0, y: -0.574, z: 0}
+  - canvas: {fileID: 1916379338}
+    distance: 2
+    offset: {x: 0, y: 0, z: 0}
+  - canvas: {fileID: 1062479514}
+    distance: 2
+    offset: {x: 0, y: 0, z: 0}
+  keepCanvasUpright: 1
+  forceWorldSpace: 1
+--- !u!4 &883444907
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883444905}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.7282178, y: 20.663048, z: -46.180046}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &888438305
 GameObject:
   m_ObjectHideFlags: 0
@@ -24993,3 +25053,4 @@ SceneRoots:
   - {fileID: 1608460364}
   - {fileID: 1769438898}
   - {fileID: 727679696}
+  - {fileID: 883444907}

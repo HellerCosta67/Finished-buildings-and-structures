@@ -43,8 +43,30 @@ public class BuildingEditorManager : MonoBehaviour
             return false;
         }
 
-        Transform pt = previewPoint != null ? previewPoint : transform;
-        currentDraft = Instantiate(prefab, pt.position, pt.rotation);
+        // --- ТОЛЬКО СПАВН В ПАПКУ BuildingPreviewPoint ---
+        Transform parent = null;
+        Canvas[] allCanvases = FindObjectsOfType<Canvas>(true); // true = ищем даже выключенные
+        foreach (Canvas c in allCanvases)
+        {
+            if (c.name == "Canvas_redakt")
+            {
+                Transform point = c.transform.Find("BuildingPreviewPoint");
+                if (point != null) parent = point;
+                else parent = c.transform;
+                break;
+            }
+        }
+
+        if (parent != null)
+        {
+            currentDraft = Instantiate(prefab, parent, false); // false = спавн сразу в папку
+        }
+        else
+        {
+            Transform pt = previewPoint != null ? previewPoint : transform;
+            currentDraft = Instantiate(prefab, pt.position, pt.rotation);
+        }
+
         currentDraft.name = prefab.name + "_Draft";
         currentDraft.SetActive(true);
 

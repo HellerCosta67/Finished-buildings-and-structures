@@ -26,6 +26,7 @@ public class TutorialHighlighter : MonoBehaviour
     [SerializeField] private float panelSpacing = 30f;
 
     private RectTransform currentTarget;
+    private Vector2 customPanelPosition;
 
     private void Awake()
     {
@@ -50,18 +51,20 @@ public class TutorialHighlighter : MonoBehaviour
     }
 
     // Получение кнопки для подсветки
-    public void Show(RectTransform target)
+    public void Show(RectTransform target, Vector2 panelPosition)
     {
         if (target == null)
         {
             Debug.LogWarning(
                 "[TutorialHighlighter] Не назначена кнопка для подсветки."
             );
+
             Hide();
             return;
         }
 
         currentTarget = target;
+        customPanelPosition = panelPosition;
 
         if (highlightFrame != null)
             highlightFrame.gameObject.SetActive(true);
@@ -218,8 +221,7 @@ public class TutorialHighlighter : MonoBehaviour
             )
         );
 
-        // Перемещаем окно с текстом
-        PositionTutorialPanel(center, min, bounds);
+        
     }
 
     // Установка положения и размера панели
@@ -239,56 +241,4 @@ public class TutorialHighlighter : MonoBehaviour
         rect.sizeDelta = size;
     }
 
-    // Автоматическое расположение окна подсказки
-    private void PositionTutorialPanel(
-        Vector2 targetCenter,
-        Vector2 targetMin,
-        Rect bounds)
-    {
-        if (tutorialPanel == null)
-            return;
-
-        float panelWidth = tutorialPanel.rect.width;
-        float panelHeight = tutorialPanel.rect.height;
-
-        float x = targetCenter.x;
-        float y;
-
-        float spaceBelow =
-            targetMin.y - bounds.yMin;
-
-        float spaceAbove =
-            bounds.yMax - (targetCenter.y);
-
-        if (spaceBelow >= panelHeight + panelSpacing)
-        {
-            y = targetMin.y - panelSpacing - panelHeight * 0.5f;
-        }
-        else if (spaceAbove >= panelHeight + panelSpacing)
-        {
-            y = targetCenter.y + panelSpacing + panelHeight * 0.5f;
-        }
-        else
-        {
-            y = bounds.center.y;
-        }
-
-        x = Mathf.Clamp(
-            x,
-            bounds.xMin + panelWidth * 0.5f,
-            bounds.xMax - panelWidth * 0.5f
-        );
-
-        y = Mathf.Clamp(
-            y,
-            bounds.yMin + panelHeight * 0.5f,
-            bounds.yMax - panelHeight * 0.5f
-        );
-
-        tutorialPanel.anchorMin = new Vector2(0.5f, 0.5f);
-        tutorialPanel.anchorMax = new Vector2(0.5f, 0.5f);
-        tutorialPanel.pivot = new Vector2(0.5f, 0.5f);
-
-        tutorialPanel.anchoredPosition = new Vector2(x, y);
-    }
 }

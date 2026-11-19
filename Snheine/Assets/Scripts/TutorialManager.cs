@@ -16,6 +16,9 @@ public class TutorialManager : MonoBehaviour
         [TextArea(3, 6)]
         public string description;
 
+        [Header("Положение окна подсказки")]
+        public Vector2 panelPosition;
+
         [Header("Кнопка для подсветки")]
         public RectTransform target;
     }
@@ -26,7 +29,6 @@ public class TutorialManager : MonoBehaviour
         [Header("Рабочий Canvas")]
         public GameObject canvas;
 
-        [Header("Название последовательности")]
         public string sequenceName;
 
         [Header("Подсказки")]
@@ -70,17 +72,21 @@ public class TutorialManager : MonoBehaviour
 
     public RectTransform CurrentTarget { get; private set; }
 
-    public bool IsTutorialActive => tutorialStarted && !tutorialSkipped;
+    public bool IsTutorialActive =>
+        tutorialStarted && !tutorialSkipped;
+
+    private RectTransform TutorialPanelRect =>
+        tutorialPanel != null
+            ? tutorialPanel.GetComponent<RectTransform>()
+            : null;
 
     private void Awake()
     {
         InitializeStates();
 
-        // При каждом запуске показываем приветственное окно.
         if (welcomePanel != null)
             welcomePanel.SetActive(true);
 
-        // Обучающие подсказки пока скрыты.
         if (tutorialOverlay != null)
             tutorialOverlay.SetActive(false);
 
@@ -104,8 +110,10 @@ public class TutorialManager : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             if (sequences[i] != null && sequences[i].canvas != null)
+            {
                 previousCanvasStates[i] =
                     sequences[i].canvas.activeInHierarchy;
+            }
         }
     }
 
@@ -116,15 +124,9 @@ public class TutorialManager : MonoBehaviour
 
         CheckOpenedCanvases();
 
-        // Если пользователь закрыл Canvas,
-        // пока отображалась подсказка, завершаем его обучение.
         if (showingStep && !IsCurrentCanvasActive())
-        {
             FinishCurrentSequence();
-        }
 
-        // Запускаем следующую последовательность,
-        // если предыдущая завершена.
         if (!showingStep && sequenceQueue.Count > 0)
         {
             int nextSequence = sequenceQueue.Dequeue();
@@ -134,7 +136,6 @@ public class TutorialManager : MonoBehaviour
         }
     }
 
-    // Начало обучения
     public void StartTutorial()
     {
         if (tutorialStarted || tutorialSkipped)
@@ -148,20 +149,18 @@ public class TutorialManager : MonoBehaviour
         if (tutorialOverlay != null)
             tutorialOverlay.SetActive(false);
 
-        // Запоминаем текущее состояние Canvas.
-        // Обучение начнётся при следующем открытии Canvas,
-        // а не автоматически после нажатия "Начать".
         for (int i = 0; i < sequences.Length; i++)
         {
             if (sequences[i] != null && sequences[i].canvas != null)
+            {
                 previousCanvasStates[i] =
                     sequences[i].canvas.activeInHierarchy;
+            }
         }
 
         Debug.Log("[TutorialManager] Обучение активировано.");
     }
 
-    // Полный пропуск обучения до перезапуска
     public void SkipTutorial()
     {
         tutorialSkipped = true;
@@ -187,7 +186,6 @@ public class TutorialManager : MonoBehaviour
         Debug.Log("[TutorialManager] Обучение пропущено.");
     }
 
-    // Отслеживание открытия рабочих Canvas
     private void CheckOpenedCanvases()
     {
         if (sequences == null)
@@ -235,7 +233,6 @@ public class TutorialManager : MonoBehaviour
         return IsSequenceCanvasActive(currentSequenceIndex);
     }
 
-    // Запуск последовательности Canvas
     private void StartSequence(int sequenceIndex)
     {
         if (sequenceIndex < 0 || sequenceIndex >= sequences.Length)
@@ -244,13 +241,7 @@ public class TutorialManager : MonoBehaviour
         CanvasSequence sequence = sequences[sequenceIndex];
 
         if (sequence.steps == null || sequence.steps.Length == 0)
-        {
-            Debug.LogWarning(
-                "[TutorialManager] Нет подсказок: " +
-                sequence.sequenceName
-            );
             return;
-        }
 
         currentSequenceIndex = sequenceIndex;
         currentStepIndex = 0;
@@ -258,7 +249,6 @@ public class TutorialManager : MonoBehaviour
         ShowCurrentStep();
     }
 
-    // Отображение подсказки
     private void ShowCurrentStep()
     {
         CanvasSequence sequence = sequences[currentSequenceIndex];
@@ -292,23 +282,40 @@ public class TutorialManager : MonoBehaviour
 
         CurrentTarget = step.target;
 
-        if (tutorialPanel != null)
-            tutorialPanel.SetActive(true);
-
         if (tutorialOverlay != null)
             tutorialOverlay.SetActive(true);
 
+        if (tutorialPanel != null)
+            tutorialPanel.SetActive(true);
+
+        // Устанавливаем индивидуальное положение панели.
+        SetPanelPosition(step.panelPosition);
+
         showingStep = true;
 
+        // Подсветку пока не изменяем.
         if (highlighter != null)
-            highlighter.Show(CurrentTarget);
 
         Debug.Log(
             "[TutorialManager] Подсказка: " + step.title
         );
     }
 
-    // Переход к следующей подсказке
+    private void SetPanelPosition(Vector2 position)
+    {
+        RectTransform panelRect = TutorialPanelRect;
+
+        if (panelRect == null)
+        {
+            Debug.LogWarning(
+                "[TutorialManager] Не назначен TutorialPanel."
+            );
+            return;
+        }
+
+        panelRect.anchoredPosition = position;
+    }
+
     public void NextStep()
     {
         if (!showingStep)
@@ -319,7 +326,6 @@ public class TutorialManager : MonoBehaviour
         ShowCurrentStep();
     }
 
-    // Завершение последовательности
     private void FinishCurrentSequence()
     {
         showingStep = false;

@@ -39,11 +39,23 @@ public class BuildingEditorUI : MonoBehaviour
 
         // Для кнопки сохранения используем корутину с задержкой
         Wire(saveButton, () => StartCoroutine(SaveWithDelay()));
+
+        // ДОБАВЛЕНО: Запускаем первичное обновление интерфейса при открытии
+        StartCoroutine(InitialRefreshUI());
     }
 
     void OnDisable()
     {
         if (editor != null) editor.onEditOpened.RemoveListener(RefreshUI);
+    }
+
+    // ДОБАВЛЕНО: Корутина для безопасного первичного обновления
+    private IEnumerator InitialRefreshUI()
+    {
+        // Ждем один кадр, чтобы BuildingEditorManager успел 
+        // назначить CurrentConfig и все данные инициализировались
+        yield return null;
+        RefreshUI();
     }
 
     public void RefreshUI()
@@ -106,8 +118,6 @@ public class BuildingEditorUI : MonoBehaviour
     // =========================================================
     private IEnumerator SaveWithDelay()
     {
-        // Ждем 2 кадра, чтобы контроллер успел "отпустить" кнопку 
-        // и VR-система перестала искать цель
         yield return null;
         yield return null;
 

@@ -24,7 +24,8 @@ public class FinishButtonTests
         Assert.IsFalse(highlight.activeSelf);
         Assert.AreEqual(Vector3.one, go.transform.localScale);
 
-        Object.DestroyImmediate(go);
+        // РСЃРїСЂР°РІР»РµРЅРѕ: РґРѕР±Р°РІР»РµРЅРѕ UnityEngine.
+        UnityEngine.Object.DestroyImmediate(go);
     }
 
     [UnityTest]
@@ -35,7 +36,7 @@ public class FinishButtonTests
         var btn = go.AddComponent<FinishButton>();
         var ui = new GameObject("UI").AddComponent<BuildingEditorUI>();
 
-        // Ставим "мусорный" листенер, чтобы проверить, что RemoveAllListeners его уберёт
+        // РЎС‚Р°РІРёРј "РјСѓСЃРѕСЂРЅС‹Р№" Р»РёСЃС‚РµРЅРµСЂ, С‡С‚РѕР±С‹ РїСЂРѕРІРµСЂРёС‚СЊ, С‡С‚Рѕ RemoveAllListeners РµРіРѕ СѓР±РµСЂС‘С‚
         int junkCalls = 0;
         button.onClick.AddListener(() => junkCalls++);
 
@@ -44,12 +45,13 @@ public class FinishButtonTests
 
         Assert.AreEqual(5, btn.materialIndex);
 
-        // Вызов — старый листенер не должен сработать
+        // Р’С‹Р·РѕРІ вЂ” СЃС‚Р°СЂС‹Р№ Р»РёСЃС‚РµРЅРµСЂ РЅРµ РґРѕР»Р¶РµРЅ СЃСЂР°Р±РѕС‚Р°С‚СЊ
         button.onClick.Invoke();
         Assert.AreEqual(0, junkCalls);
 
-        Object.DestroyImmediate(go);
-        Object.DestroyImmediate(ui.gameObject);
+        // РСЃРїСЂР°РІР»РµРЅРѕ: РґРѕР±Р°РІР»РµРЅРѕ UnityEngine.
+        UnityEngine.Object.DestroyImmediate(go);
+        UnityEngine.Object.DestroyImmediate(ui.gameObject);
     }
 
     [UnityTest]
@@ -63,7 +65,10 @@ public class FinishButtonTests
         var go = new GameObject("Btn");
         var imgGo = new GameObject("Image");
         imgGo.transform.SetParent(go.transform);
-        var image = imgGo.AddComponent<Image>();
+
+        // РРЎРџР РђР’Р›Р•РќРћ: Image Р·Р°РјРµРЅРµРЅ РЅР° RawImage
+        var image = imgGo.AddComponent<RawImage>();
+
         var btn = go.AddComponent<FinishButton>();
         btn.buttonImage = image;
 
@@ -77,7 +82,8 @@ public class FinishButtonTests
 
         Assert.AreEqual(red, image.color);
 
-        Object.DestroyImmediate(go);
-        Object.DestroyImmediate(mat);
+        // РСЃРїСЂР°РІР»РµРЅРѕ: РґРѕР±Р°РІР»РµРЅРѕ UnityEngine.
+        UnityEngine.Object.DestroyImmediate(go);
+        UnityEngine.Object.DestroyImmediate(mat);
     }
 }

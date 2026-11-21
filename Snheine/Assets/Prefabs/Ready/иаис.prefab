@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &1073251383987606116
+--- !u!1001 &8092068535824264210
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -22,15 +22,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.9925838
+      value: 65.087074
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.33
+      value: 7.6427007
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 16.191807
+      value: -61.960297
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -70,20 +70,20 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 861987174980089066}
+      addedObject: {fileID: 8902656759060210238}
   m_SourcePrefab: {fileID: 100100000, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
---- !u!1 &154703087452958517 stripped
+--- !u!1 &8975010657974260035 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
-  m_PrefabInstance: {fileID: 1073251383987606116}
+  m_PrefabInstance: {fileID: 8092068535824264210}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &861987174980089066
+--- !u!64 &8902656759060210238
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 154703087452958517}
+  m_GameObject: {fileID: 8975010657974260035}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2

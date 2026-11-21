@@ -1,0 +1,34 @@
+{
+    "name": "X_Button_Ref",
+    "maps": [
+        {
+            "name": "New action map",
+            "id": "87a70c5f-d3f7-4baa-9151-90e59151817f",
+            "actions": [
+                {
+                    "name": "New action",
+                    "type": "Button",
+                    "id": "96cdcd7a-8027-4e98-b8a9-4dbb851698ff",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "4baac69b-753a-45cc-904c-13b151ad31ae",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "New action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

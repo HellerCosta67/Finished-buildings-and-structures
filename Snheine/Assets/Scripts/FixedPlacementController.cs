@@ -24,8 +24,8 @@ public class FixedPlacementController : MonoBehaviour
 
     [Header("Физика и слои")]
     public LayerMask groundLayer = ~0;
-    public LayerMask playerLayer = 0; // НОВОЕ: Слой игрока, чтобы здание не цеплялось за тело
     public int buildingLayer = 0;
+    // buildingMass удален, так как он не используется
 
     [Header("Вращение здания")]
     public float rotationSpeed = 90f;
@@ -56,10 +56,6 @@ public class FixedPlacementController : MonoBehaviour
         if (terrainLayer >= 0) Physics.IgnoreLayerCollision(buildingLayer, terrainLayer, false);
         Physics.IgnoreLayerCollision(buildingLayer, buildingLayer, false);
 
-        // Игнорируем коллизии здания с игроком, чтобы оно не застревало за спиной
-        int pLayer = GetLayerFromMask(playerLayer);
-        if (pLayer >= 0) Physics.IgnoreLayerCollision(buildingLayer, pLayer, true);
-
         if (buildingMenuCanvas != null)
         {
             originalCanvasScale = buildingMenuCanvas.transform.localScale;
@@ -73,12 +69,6 @@ public class FixedPlacementController : MonoBehaviour
 
     void Update()
     {
-        if (currentGrabbedRigidbody != null)
-        {
-            // Предотвращаем засыпание физики, чтобы здание не отставало при поворотах
-            currentGrabbedRigidbody.WakeUp();
-        }
-
         if (Input.GetButtonDown(deleteButton) || Input.GetKeyDown(KeyCode.JoystickButton2))
             DeleteGrabbedModel();
 
@@ -92,14 +82,13 @@ public class FixedPlacementController : MonoBehaviour
     {
         if (currentGrabbedModel == null || currentGrabbedRigidbody == null) return;
 
-        float input = Input.GetAxisRaw("XRI_Right_Primary2DAxis_Horizontal");
-        if (Mathf.Abs(input) < rotationDeadZone)
-            input = Input.GetAxisRaw("Horizontal");
-
+        float input = Input.GetAxis("Horizontal");
         if (Mathf.Abs(input) < rotationDeadZone) return;
 
         float rotationAmount = input * rotationSpeed * Time.deltaTime;
 
+        // Вращаем через Rigidbody, так как теперь заморожены все оси. 
+        // Это предотвращает "спиннер" при столкновении с землей.
         Quaternion deltaRotation = Quaternion.Euler(0f, rotationAmount, 0f);
         currentGrabbedRigidbody.MoveRotation(currentGrabbedRigidbody.rotation * deltaRotation);
     }
@@ -167,10 +156,7 @@ public class FixedPlacementController : MonoBehaviour
             return;
         }
 
-        // Спавним чуть дальше от руки, чтобы здание не появлялось в камере
-        Vector3 spawnPosition = handInteractor != null
-            ? handInteractor.transform.position + handInteractor.transform.forward * 2f
-            : transform.position;
+        Vector3 spawnPosition = handInteractor != null ? handInteractor.transform.position : transform.position;
         Quaternion spawnRotation = Quaternion.identity;
 
         GameObject newModel = Instantiate(prefab, spawnPosition, spawnRotation);
@@ -205,27 +191,26 @@ public class FixedPlacementController : MonoBehaviour
 
         rb.useGravity = false;
         rb.isKinematic = true;
+
+        // ВАЖНО: Замораживаем ВСЕ вращения. Теперь физика не сможет крутить здание.
         rb.constraints = RigidbodyConstraints.FreezeRotation;
 
-        // Защита от проваливания сквозь текстуру при сильных ударах
-        rb.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
-        rb.maxDepenetrationVelocity = 2f;
-
+        rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
 
         // --- Настройка Grab ---
         XRGrabInteractable grab = newModel.GetComponent<XRGrabInteractable>();
         if (grab == null) grab = newModel.AddComponent<XRGrabInteractable>();
 
-        grab.trackRotation = false;
+        grab.trackRotation = false; // Оставляем false, скрипт крутит сам
         grab.trackPosition = true;
         grab.movementType = XRBaseInteractable.MovementType.VelocityTracking;
         grab.throwOnDetach = false;
 
-        // Фиксированное смещение (1.5 метра). Теперь здание не будет спавниться в вас.
+        // Смещение точки захвата
         GameObject attachObj = new GameObject("GrabAttachPoint");
         attachObj.transform.SetParent(newModel.transform);
-        attachObj.transform.localPosition = new Vector3(0, 0, -1.5f);
+        attachObj.transform.localPosition = new Vector3(0, 0, -20f);
         grab.attachTransform = attachObj.transform;
 
         grab.selectEntered.RemoveAllListeners();
@@ -233,19 +218,10 @@ public class FixedPlacementController : MonoBehaviour
 
         grab.selectEntered.AddListener((args) =>
         {
-            if (!(args.interactorObject is NearFarInteractor) && !(args.interactorObject is XRDirectInteractor))
-            {
-                interactionManager.SelectExit(args.interactorObject, grab);
-                return;
-            }
-
             currentGrabbedModel = newModel;
             currentGrabbedRigidbody = rb;
 
-            rb.velocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-            rb.isKinematic = false;
-            rb.WakeUp(); // Принудительно будим физику
+            rb.isKinematic = false; // Включаем физику для столкновений
 
             FoundationGenerator fg = newModel.GetComponent<FoundationGenerator>();
             if (fg != null) fg.SetColliderEnabled(false);
@@ -255,7 +231,7 @@ public class FixedPlacementController : MonoBehaviour
         {
             rb.velocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
-            rb.isKinematic = true;
+            rb.isKinematic = true; // Отключаем физику для фиксации в воздухе/на земле
 
             currentGrabbedModel = null;
             currentGrabbedRigidbody = null;

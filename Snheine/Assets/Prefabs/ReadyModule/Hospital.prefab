@@ -1,0 +1,659 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2846817904036510466
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8699003147225066710}
+  - component: {fileID: 4764126555002206710}
+  - component: {fileID: 7181722014922288850}
+  m_Layer: 0
+  m_Name: Hospital
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8699003147225066710
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2846817904036510466}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 43.30004, y: -25.361038, z: 32.24739}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4676897970874260010}
+  - {fileID: 4191704959069051337}
+  - {fileID: 7486513454254416743}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4764126555002206710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2846817904036510466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f8f06df335e2104c9af0dd52ea04d61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baseFloor: {fileID: 5452870963844923536}
+  floorModulesRoot: {fileID: 7486513454254416743}
+  floorModules:
+  - {fileID: 3452524719537365223}
+  - {fileID: 1469664615118355506}
+  - {fileID: 1607077394475757048}
+  - {fileID: 3028322717298694023}
+  - {fileID: 3779391682205146752}
+  - {fileID: 6670803586184946192}
+  roof: {fileID: 4191704959069051337}
+  floorHeight: 0.5
+  firstAdditionalFloorPosition: {x: 0, y: 0.5, z: 0}
+  initialFloorCount: 1
+  availableFinishes: []
+  finishRenderers: []
+  finishMaterialSlot: -1
+  initialFinishIndex: 0
+  roofOneFloorPosition: {x: 0, y: 0, z: 0}
+  roofPositionCaptured: 0
+--- !u!64 &7181722014922288850
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2846817904036510466}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 06b19948b7b81234a93617e2c1fb1351, type: 2}
+--- !u!1 &8925697395890892348
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7486513454254416743}
+  m_Layer: 0
+  m_Name: Stage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7486513454254416743
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8925697395890892348}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2639677125664701021}
+  - {fileID: 2246905349781546632}
+  - {fileID: 2091549072136206146}
+  - {fileID: 2399596011793534269}
+  - {fileID: 4555611034501973050}
+  - {fileID: 6329989768818260138}
+  m_Father: {fileID: 8699003147225066710}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &323539118831719711
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8699003147225066710}
+    m_Modifications:
+    - target: {fileID: 3827299656368772716, guid: 8c3456935527afd41b105721a19e6a94, type: 3}
+      propertyPath: m_Name
+      value: HOSPITALMODULroof
+      objectReference: {fileID: 0}
+    - target: {fileID: 4491949678507953366, guid: 8c3456935527afd41b105721a19e6a94, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4491949678507953366, guid: 8c3456935527afd41b105721a19e6a94, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4491949678507953366, guid: 8c3456935527afd41b105721a19e6a94, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4491949678507953366, guid: 8c3456935527afd41b105721a19e6a94, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4491949678507953366, guid: 8c3456935527afd41b105721a19e6a94, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4491949678507953366, guid: 8c3456935527afd41b105721a19e6a94, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4491949678507953366, guid: 8c3456935527afd41b105721a19e6a94, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4491949678507953366, guid: 8c3456935527afd41b105721a19e6a94, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4491949678507953366, guid: 8c3456935527afd41b105721a19e6a94, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4491949678507953366, guid: 8c3456935527afd41b105721a19e6a94, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8c3456935527afd41b105721a19e6a94, type: 3}
+--- !u!4 &4191704959069051337 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4491949678507953366, guid: 8c3456935527afd41b105721a19e6a94, type: 3}
+  m_PrefabInstance: {fileID: 323539118831719711}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3341686828028615071
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7486513454254416743}
+    m_Modifications:
+    - target: {fileID: 8283099326575278991, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_Name
+      value: HOSPITALMODULosnova (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+--- !u!4 &6329989768818260138 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+  m_PrefabInstance: {fileID: 3341686828028615071}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6670803586184946192 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8283099326575278991, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+  m_PrefabInstance: {fileID: 3341686828028615071}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5080168433990804751
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7486513454254416743}
+    m_Modifications:
+    - target: {fileID: 8283099326575278991, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_Name
+      value: HOSPITALMODULosnova (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+--- !u!1 &3779391682205146752 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8283099326575278991, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+  m_PrefabInstance: {fileID: 5080168433990804751}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4555611034501973050 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+  m_PrefabInstance: {fileID: 5080168433990804751}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5533575480552295524
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8699003147225066710}
+    m_Modifications:
+    - target: {fileID: 533475158890204404, guid: b61a905037083cd4d91e593cd521fcb3, type: 3}
+      propertyPath: m_Name
+      value: HOSPITALMODUL
+      objectReference: {fileID: 0}
+    - target: {fileID: 877243668670781006, guid: b61a905037083cd4d91e593cd521fcb3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 877243668670781006, guid: b61a905037083cd4d91e593cd521fcb3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 877243668670781006, guid: b61a905037083cd4d91e593cd521fcb3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 877243668670781006, guid: b61a905037083cd4d91e593cd521fcb3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 877243668670781006, guid: b61a905037083cd4d91e593cd521fcb3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 877243668670781006, guid: b61a905037083cd4d91e593cd521fcb3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 877243668670781006, guid: b61a905037083cd4d91e593cd521fcb3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 877243668670781006, guid: b61a905037083cd4d91e593cd521fcb3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 877243668670781006, guid: b61a905037083cd4d91e593cd521fcb3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 877243668670781006, guid: b61a905037083cd4d91e593cd521fcb3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b61a905037083cd4d91e593cd521fcb3, type: 3}
+--- !u!4 &4676897970874260010 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 877243668670781006, guid: b61a905037083cd4d91e593cd521fcb3, type: 3}
+  m_PrefabInstance: {fileID: 5533575480552295524}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5452870963844923536 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 533475158890204404, guid: b61a905037083cd4d91e593cd521fcb3, type: 3}
+  m_PrefabInstance: {fileID: 5533575480552295524}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6410233624743799816
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7486513454254416743}
+    m_Modifications:
+    - target: {fileID: 8283099326575278991, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_Name
+      value: HOSPITALMODULosnova (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+--- !u!4 &2399596011793534269 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+  m_PrefabInstance: {fileID: 6410233624743799816}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3028322717298694023 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8283099326575278991, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+  m_PrefabInstance: {fileID: 6410233624743799816}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6708865922990103400
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7486513454254416743}
+    m_Modifications:
+    - target: {fileID: 8283099326575278991, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_Name
+      value: HOSPITALMODULosnova
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+--- !u!4 &2639677125664701021 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+  m_PrefabInstance: {fileID: 6708865922990103400}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3452524719537365223 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8283099326575278991, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+  m_PrefabInstance: {fileID: 6708865922990103400}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7259246880205461111
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7486513454254416743}
+    m_Modifications:
+    - target: {fileID: 8283099326575278991, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_Name
+      value: HOSPITALMODULosnova (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+--- !u!1 &1607077394475757048 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8283099326575278991, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+  m_PrefabInstance: {fileID: 7259246880205461111}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2091549072136206146 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+  m_PrefabInstance: {fileID: 7259246880205461111}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7392156165164812221
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7486513454254416743}
+    m_Modifications:
+    - target: {fileID: 8283099326575278991, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_Name
+      value: HOSPITALMODULosnova
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+--- !u!1 &1469664615118355506 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8283099326575278991, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+  m_PrefabInstance: {fileID: 7392156165164812221}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2246905349781546632 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8770947600334168373, guid: f260a2bf10490c64ab772839a03e02a5, type: 3}
+  m_PrefabInstance: {fileID: 7392156165164812221}
+  m_PrefabAsset: {fileID: 0}

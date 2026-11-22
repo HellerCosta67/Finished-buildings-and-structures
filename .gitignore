@@ -1,3 +1,17 @@
 /Snheine/Library
 /Snheine/Logs
 /Snheine/UserSettings
+
+# Visual Studio / Unity generated
+.vs/
+*.csproj
+*.suo
+*.user
+DocumentLayout*.json
+Logs/
+UserSettings/
+Library/
+Temp/
+Obj/
+Build/
+Builds/

@@ -64,7 +64,6 @@
     <Compile Include="Assets\Scripts\ModularBuildingConfig.cs" />
     <Compile Include="Assets\Scripts\FinishButton.cs" />
     <Compile Include="Assets\Scripts\SyncButtonNames.cs" />
-    <Compile Include="Assets\Scripts\TutorialHighlighter.cs" />
     <Compile Include="Assets\Scripts\BuildingEditorUI.cs" />
     <Compile Include="Assets\Scripts\FoundationGenerator.cs" />
     <Compile Include="Assets\Scripts\CombineMeshesEditor.cs" />

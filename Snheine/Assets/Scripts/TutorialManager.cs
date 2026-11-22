@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,6 +17,9 @@ public class TutorialManager : MonoBehaviour
 
         [Header("Положение окна подсказки")]
         public Vector2 panelPosition;
+
+        [Header("Поворот окна подсказки (X / Y / Z)")]
+        public Vector3 panelRotation;
 
         [Header("Кнопка для подсветки")]
         public RectTransform target;
@@ -291,14 +293,16 @@ public class TutorialManager : MonoBehaviour
         // Устанавливаем индивидуальное положение панели.
         SetPanelPosition(step.panelPosition);
 
+        // Устанавливаем индивидуальный поворот панели.
+        SetPanelRotation(step.panelRotation);
+
         showingStep = true;
 
         // Подсветку пока не изменяем.
         if (highlighter != null)
-
-        Debug.Log(
-            "[TutorialManager] Подсказка: " + step.title
-        );
+            Debug.Log(
+                "[TutorialManager] Подсказка: " + step.title
+            );
     }
 
     private void SetPanelPosition(Vector2 position)
@@ -314,6 +318,21 @@ public class TutorialManager : MonoBehaviour
         }
 
         panelRect.anchoredPosition = position;
+    }
+
+    private void SetPanelRotation(Vector3 rotation)
+    {
+        RectTransform panelRect = TutorialPanelRect;
+
+        if (panelRect == null)
+        {
+            Debug.LogWarning(
+                "[TutorialManager] Не назначен TutorialPanel."
+            );
+            return;
+        }
+
+        panelRect.localRotation = Quaternion.Euler(rotation);
     }
 
     public void NextStep()

@@ -40,7 +40,7 @@ public class BuildingEditorUI : MonoBehaviour
         // Для кнопки сохранения используем корутину с задержкой
         Wire(saveButton, () => StartCoroutine(SaveWithDelay()));
 
-        // ДОБАВЛЕНО: Запускаем первичное обновление интерфейса при открытии
+        // Запускаем первичное обновление интерфейса при открытии
         StartCoroutine(InitialRefreshUI());
     }
 
@@ -49,7 +49,7 @@ public class BuildingEditorUI : MonoBehaviour
         if (editor != null) editor.onEditOpened.RemoveListener(RefreshUI);
     }
 
-    // ДОБАВЛЕНО: Корутина для безопасного первичного обновления
+    // Корутина для безопасного первичного обновления
     private IEnumerator InitialRefreshUI()
     {
         // Ждем один кадр, чтобы BuildingEditorManager успел 
@@ -83,13 +83,15 @@ public class BuildingEditorUI : MonoBehaviour
             var btn = finishButtons[i];
             if (btn == null) continue;
 
+            // Если индекс превышает количество доступных материалов — скрываем кнопку
             if (i >= availableCount)
             {
-                btn.gameObject.SetActive(false);
+                btn.HideButton();
                 continue;
             }
 
-            btn.gameObject.SetActive(true);
+            // Если материал есть — настраиваем и показываем кнопку
+            // Метод Setup() сам вызовет gameObject.SetActive(true)
             btn.Setup(i, this);
 
             Material mat = cfg.availableFinishes[i];

@@ -14,21 +14,26 @@ public class FinishButton : MonoBehaviour
 
     private BuildingEditorUI uiManager;
 
-    // ЭТОТ МЕТОД БЫЛ УДАЛЕН - возвращаем его
     public void Setup(int index, BuildingEditorUI manager)
     {
+        // ВАЖНО: Включаем кнопку обратно, если она была скрыта
+        gameObject.SetActive(true);
+
         materialIndex = index;
         uiManager = manager;
 
         Button btn = GetComponent<Button>();
         if (btn != null)
         {
+            btn.interactable = true; // На всякий случай делаем кликабельной
             btn.onClick.RemoveAllListeners();
             btn.onClick.AddListener(OnClick);
         }
+
+        // Сбрасываем выделение
+        SetSelected(false);
     }
 
-    // ЭТОТ МЕТОД ТОЖЕ БЫЛ УДАЛЕН - возвращаем
     private void OnClick()
     {
         if (uiManager != null)
@@ -37,7 +42,6 @@ public class FinishButton : MonoBehaviour
         }
     }
 
-    // И ЭТОТ МЕТОД БЫЛ УДАЛЕН - возвращаем
     public void SetSelected(bool isSelected)
     {
         if (selectionHighlight != null)
@@ -46,7 +50,6 @@ public class FinishButton : MonoBehaviour
         transform.localScale = isSelected ? Vector3.one * 1.1f : Vector3.one;
     }
 
-    // Этот метод у вас остался, он работает с текстурой
     public void SetPreviewColor(Material mat)
     {
         if (buttonImage != null && mat != null)
@@ -65,5 +68,16 @@ public class FinishButton : MonoBehaviour
             else if (mat.HasProperty("_BaseColor"))
                 buttonImage.color = mat.GetColor("_BaseColor");
         }
+    }
+
+    // --- НОВЫЙ МЕТОД ДЛЯ СКРЫТИЯ КНОПКИ ---
+
+    /// <summary>
+    /// Полностью скрывает кнопку с экрана. 
+    /// Если используется Layout Group, остальные кнопки сдвинутся на её место.
+    /// </summary>
+    public void HideButton()
+    {
+        gameObject.SetActive(false);
     }
 }

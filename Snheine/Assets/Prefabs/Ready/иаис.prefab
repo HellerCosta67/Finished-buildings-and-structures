@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &7212949643982931027
+--- !u!1001 &4257489548240675944
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -9,16 +9,28 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 11.574443
+      value: 23.019007
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.6042845
+      value: 2.35
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.5874157
+      value: 6.3861775
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -58,28 +70,23 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8462533504551002362}
+      addedObject: {fileID: 4568853654318275166}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5735504867320135821}
+      addedObject: {fileID: 8721489992799863130}
   m_SourcePrefab: {fileID: 100100000, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
---- !u!23 &873239332618288902 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7496195364316166997, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
-  m_PrefabInstance: {fileID: 7212949643982931027}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &7555037610329979138 stripped
+--- !u!1 &4023066858925054265 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
-  m_PrefabInstance: {fileID: 7212949643982931027}
+  m_PrefabInstance: {fileID: 4257489548240675944}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &8462533504551002362
+--- !u!64 &4568853654318275166
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7555037610329979138}
+  m_GameObject: {fileID: 4023066858925054265}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -95,13 +102,13 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 2b17c75acd874b646b17ca3a31618955, type: 2}
---- !u!114 &5735504867320135821
+--- !u!114 &8721489992799863130
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7555037610329979138}
+  m_GameObject: {fileID: 4023066858925054265}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1f8f06df335e2104c9af0dd52ea04d61, type: 3}
@@ -111,15 +118,20 @@ MonoBehaviour:
   floorModulesRoot: {fileID: 0}
   floorModules: []
   roof: {fileID: 0}
-  floorHeight: 3
-  firstAdditionalFloorPosition: {x: 0, y: 3, z: 0}
+  floorHeight: 0.01
+  firstAdditionalFloorPosition: {x: 0, y: 0, z: 0}
   initialFloorCount: 1
   availableFinishes:
   - {fileID: 2100000, guid: 7084152eb996de44886b9016f87bdbe0, type: 2}
   - {fileID: 2100000, guid: 7986062adf0d1804784a2fe47bc55148, type: 2}
   finishRenderers:
-  - {fileID: 873239332618288902}
+  - {fileID: 5985972029355745085}
   finishMaterialSlot: 0
   initialFinishIndex: 0
   roofOneFloorPosition: {x: 0, y: 0, z: 0}
   roofPositionCaptured: 0
+--- !u!23 &5985972029355745085 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7496195364316166997, guid: 8fd79fd3350b66a47a924e9c923a86e5, type: 3}
+  m_PrefabInstance: {fileID: 4257489548240675944}
+  m_PrefabAsset: {fileID: 0}

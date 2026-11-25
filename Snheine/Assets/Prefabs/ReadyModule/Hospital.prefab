@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8699003147225066710}
   - component: {fileID: 4764126555002206710}
-  - component: {fileID: 7181722014922288850}
+  - component: {fileID: 5042277663149711521}
   m_Layer: 0
   m_Name: Hospital
   m_TagString: Untagged
@@ -67,7 +67,7 @@ MonoBehaviour:
   initialFinishIndex: 0
   roofOneFloorPosition: {x: 0, y: 0, z: 0}
   roofPositionCaptured: 0
---- !u!64 &7181722014922288850
+--- !u!64 &5042277663149711521
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -88,7 +88,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 06b19948b7b81234a93617e2c1fb1351, type: 2}
+  m_Mesh: {fileID: 4300000, guid: b92cc4ca578e7c8479b356c4454f308b, type: 2}
 --- !u!1 &8925697395890892348
 GameObject:
   m_ObjectHideFlags: 0

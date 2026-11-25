@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1268994791064950655}
   - component: {fileID: 3317484495976385021}
-  - component: {fileID: 3457145192290884654}
+  - component: {fileID: 156395640850634927}
   m_Layer: 0
   m_Name: "\u041F\u0430\u0440\u043A\u043E\u0432\u043A\u0430"
   m_TagString: Untagged
@@ -66,7 +66,7 @@ MonoBehaviour:
   initialFinishIndex: 0
   roofOneFloorPosition: {x: 0, y: 0, z: 0}
   roofPositionCaptured: 0
---- !u!64 &3457145192290884654
+--- !u!64 &156395640850634927
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -87,7 +87,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 60adda937b5dcf841a54d6ca1a8907fe, type: 2}
+  m_Mesh: {fileID: 4300000, guid: e826923bba8b3594eafccfb98a46124e, type: 2}
 --- !u!1 &9209221691258595244
 GameObject:
   m_ObjectHideFlags: 0

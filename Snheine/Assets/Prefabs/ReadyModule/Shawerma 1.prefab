@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 904476950923496289}
   - component: {fileID: 1700144156337117994}
-  - component: {fileID: 2520685893721853573}
+  - component: {fileID: 8996131607656975453}
   m_Layer: 0
   m_Name: Shawerma 1
   m_TagString: Untagged
@@ -64,7 +64,7 @@ MonoBehaviour:
   initialFinishIndex: 0
   roofOneFloorPosition: {x: 0, y: 0, z: 0}
   roofPositionCaptured: 0
---- !u!64 &2520685893721853573
+--- !u!64 &8996131607656975453
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -85,7 +85,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 9e65408f71a033342a108815f3a06050, type: 2}
+  m_Mesh: {fileID: 4300000, guid: dbf94033eea0c96498107e895107dc12, type: 2}
 --- !u!1 &5873021330164447431
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 856870676833078017}
   - component: {fileID: 4901902554955416856}
-  - component: {fileID: 8773488864924046161}
+  - component: {fileID: 1669504599868550514}
   m_Layer: 0
   m_Name: Shkola
   m_TagString: Untagged
@@ -62,7 +62,7 @@ MonoBehaviour:
   initialFinishIndex: 0
   roofOneFloorPosition: {x: 0, y: 0, z: 0}
   roofPositionCaptured: 0
---- !u!64 &8773488864924046161
+--- !u!64 &1669504599868550514
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

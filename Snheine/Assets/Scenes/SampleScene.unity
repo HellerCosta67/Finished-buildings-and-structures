@@ -18956,6 +18956,7 @@ GameObject:
   - component: {fileID: 1377885662}
   - component: {fileID: 1377885661}
   - component: {fileID: 1377885665}
+  - component: {fileID: 1377885666}
   m_Layer: 5
   m_Name: Canvas_Tutorial
   m_TagString: Untagged
@@ -19151,10 +19152,29 @@ MonoBehaviour:
       panelRotation: {x: 0, y: 0, z: 0}
       elementsAboveDimmer: []
     - title: "\u0420\u0430\u0437\u043C\u0435\u0441\u0442\u0438\u0442\u044C"
-      description: "\u0431\u043B\u0430\u0431\u043B\u0430\u0431\u043B\u0430\u0431\u043B\u0430"
+      description: "\u0431\u043B\u0430\u0431\u043B\u0430\u0431\u043B\u0430\u0431\u043B\u0430\u0431\u043B\u0435\u0431\u043B\u0435\u0431\u043B\u0435\u0431\u043B\u044E\u0431\u043B\u044E\u0431\u043B\u044E"
       panelPosition: {x: 0, y: -350}
       panelRotation: {x: 0, y: 0, z: 0}
       elementsAboveDimmer: []
+--- !u!114 &1377885666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377885660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7951c64acb0fa62458bf30a60089fe2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 0
+  m_CheckFor2DOcclusion: 0
+  m_CheckFor3DOcclusion: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RaycastTriggerInteraction: 1
 --- !u!1 &1397181335
 GameObject:
   m_ObjectHideFlags: 0
@@ -19844,7 +19864,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1444432970
 RectTransform:
   m_ObjectHideFlags: 0
@@ -27980,7 +28000,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6598815579406187037, guid: 18ddb545287c546e19cc77dc9fbb2189, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

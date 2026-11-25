@@ -45,7 +45,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2668298838782346663}
   - component: {fileID: 2155038600042165696}
-  - component: {fileID: 8765760155997625604}
+  - component: {fileID: 1618169456163031278}
   m_Layer: 0
   m_Name: "\u041E\u0444\u0438\u0441"
   m_TagString: Untagged
@@ -100,7 +100,7 @@ MonoBehaviour:
   initialFinishIndex: 0
   roofOneFloorPosition: {x: 0, y: 0, z: 0}
   roofPositionCaptured: 0
---- !u!64 &8765760155997625604
+--- !u!64 &1618169456163031278
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

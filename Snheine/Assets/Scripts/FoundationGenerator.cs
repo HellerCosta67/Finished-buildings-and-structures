@@ -114,7 +114,45 @@ public class FoundationGenerator : MonoBehaviour
             meshCollider.enabled = enabled;
     }
 
-    // ---- Построение меша с корректными нормалями ----
+    // ---- Публичные методы для внешней сетки ----
+
+    public Bounds GetWorldBounds()
+    {
+        if (foundationObject == null)
+            return new Bounds(transform.position, Vector3.zero);
+
+        MeshFilter mf = foundationObject.GetComponent<MeshFilter>();
+        if (mf == null || mf.sharedMesh == null)
+            return new Bounds(foundationObject.transform.position, Vector3.zero);
+
+        Bounds lb = mf.sharedMesh.bounds;
+        Matrix4x4 m = foundationObject.transform.localToWorldMatrix;
+        Vector3 mn = lb.min, mx = lb.max;
+        Vector3[] c = new Vector3[8];
+        c[0] = m.MultiplyPoint3x4(new Vector3(mn.x, mn.y, mn.z));
+        c[1] = m.MultiplyPoint3x4(new Vector3(mx.x, mn.y, mn.z));
+        c[2] = m.MultiplyPoint3x4(new Vector3(mn.x, mx.y, mn.z));
+        c[3] = m.MultiplyPoint3x4(new Vector3(mx.x, mx.y, mn.z));
+        c[4] = m.MultiplyPoint3x4(new Vector3(mn.x, mn.y, mx.z));
+        c[5] = m.MultiplyPoint3x4(new Vector3(mx.x, mn.y, mx.z));
+        c[6] = m.MultiplyPoint3x4(new Vector3(mn.x, mx.y, mx.z));
+        c[7] = m.MultiplyPoint3x4(new Vector3(mx.x, mx.y, mx.z));
+
+        Bounds w = new Bounds(c[0], Vector3.zero);
+        for (int i = 1; i < 8; i++) w.Encapsulate(c[i]);
+        return w;
+    }
+
+    public float GetFoundationTopWorldY()
+    {
+        Bounds b = GetWorldBounds();
+        if (b.size.sqrMagnitude < 0.0001f)
+            return foundationObject != null ? foundationObject.transform.position.y : transform.position.y;
+        return b.max.y;
+    }
+
+    // ---- Построение меша ----
+
     private void RebuildMesh(List<Vector3> worldTopPoints)
     {
         int pointCount = worldTopPoints.Count;
@@ -348,6 +386,7 @@ public class FoundationGenerator : MonoBehaviour
     }
 
     // ---- Вспомогательные методы ----
+
     private List<Vector3> GetBoundsPointsLocal(GameObject obj, float shrink)
     {
         Bounds localBounds = GetLocalBounds(obj);

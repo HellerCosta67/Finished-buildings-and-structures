@@ -16,6 +16,7 @@ public class FixedPlacementController : MonoBehaviour
     [Header("Управление")]
     public string deleteButton = "XRI_Right_SecondaryButton";
     public string menuToggleButton = "XRI_Left_SecondaryButton";
+    public string placeButton = "XRI_Right_PrimaryButton";
     public GameObject buildingMenuCanvas;
     public Transform canvasPositionTarget;
 
@@ -38,6 +39,14 @@ public class FixedPlacementController : MonoBehaviour
     public bool snapToNeighborGrid = true;
     public float snapRadius = 1f;
     public bool snapRadiusScalesWithBuilding = true;
+
+    [Tooltip("Шаг сетки в метрах. 1 = здание можно ставить каждые 1 м.")]
+    public float gridStep = 1f;
+
+    [Tooltip("Дополнительно притягивать к границе фундамента соседа (вплотную + зазор).")]
+    public bool alsoSnapToFoundationEdge = true;
+
+    [Tooltip("Зазор при примыкании к границе фундамента.")]
     public float gridGap = 0f;
 
     [Header("Выравнивание верха фундамента (мягкое)")]
@@ -81,7 +90,6 @@ public class FixedPlacementController : MonoBehaviour
     private LineRenderer[] gridLines;
     private Material gridMaterial;
 
-    // Непрерывное размещение
     private int lastSpawnedIndex = -1;
     private Quaternion lastSpawnedRotation = Quaternion.identity;
     private Coroutine respawnCoroutine;
@@ -130,10 +138,16 @@ public class FixedPlacementController : MonoBehaviour
         if (Input.GetButtonDown(menuToggleButton) || Input.GetKeyDown(KeyCode.JoystickButton3))
             ToggleMenu();
 
+        if (Input.GetButtonDown(placeButton) || Input.GetKeyDown(KeyCode.JoystickButton0))
+            OnPlaceButtonPressed();
+
         RotateGrabbedModel();
     }
 
-    // ---------------- Вращение шагами ----------------
+    private void OnPlaceButtonPressed()
+    {
+        PlaceSelectedModel();
+    }
 
     private void RotateGrabbedModel()
     {
@@ -151,8 +165,6 @@ public class FixedPlacementController : MonoBehaviour
         currentGrabbedRigidbody.MoveRotation(currentGrabbedRigidbody.rotation * deltaRotation);
         lastRotationTime = Time.time;
     }
-
-    // ---------------- Превью снапа + сетка ----------------
 
     private void UpdateSnapPreview()
     {
@@ -196,15 +208,42 @@ public class FixedPlacementController : MonoBehaviour
         Bounds fb = fg.GetWorldBounds();
         if (fb.size.x < 0.001f || fb.size.z < 0.001f) return false;
 
-        if (snapToNeighborGrid)
+        float bestDistSq = float.MaxValue;
+        Vector3 bestPos = targetPos;
+
+        if (snapToNeighborGrid && gridStep > 0.001f)
+        {
+            float snappedMinX = nb.min.x + Mathf.Round((fb.min.x - nb.min.x) / gridStep) * gridStep;
+            float snappedMinZ = nb.min.z + Mathf.Round((fb.min.z - nb.min.z) / gridStep) * gridStep;
+
+            Vector3 p = targetPos;
+            p.x += snappedMinX - fb.min.x;
+            p.z += snappedMinZ - fb.min.z;
+
+            float dx = p.x - targetPos.x;
+            float dz = p.z - targetPos.z;
+            float d = dx * dx + dz * dz;
+            if (d < bestDistSq) { bestDistSq = d; bestPos = p; }
+        }
+
+        if (alsoSnapToFoundationEdge)
         {
             float stepX = Mathf.Max(0.01f, nb.size.x + gridGap);
             float stepZ = Mathf.Max(0.01f, nb.size.z + gridGap);
             float snappedMinX = nb.min.x + Mathf.Round((fb.min.x - nb.min.x) / stepX) * stepX;
             float snappedMinZ = nb.min.z + Mathf.Round((fb.min.z - nb.min.z) / stepZ) * stepZ;
-            targetPos.x += snappedMinX - fb.min.x;
-            targetPos.z += snappedMinZ - fb.min.z;
+
+            Vector3 p = targetPos;
+            p.x += snappedMinX - fb.min.x;
+            p.z += snappedMinZ - fb.min.z;
+
+            float dx = p.x - targetPos.x;
+            float dz = p.z - targetPos.z;
+            float d = dx * dx + dz * dz;
+            if (d < bestDistSq) { bestDistSq = d; bestPos = p; }
         }
+
+        targetPos = bestPos;
 
         if (alignFoundationTop)
         {
@@ -250,15 +289,18 @@ public class FixedPlacementController : MonoBehaviour
         return Mathf.Max(b.size.x, b.size.z);
     }
 
-    // ---------------- Визуальная сетка ----------------
-
     private void UpdateGrid(FoundationGenerator neighbor, FoundationGenerator moving, float targetTopY)
     {
         Bounds nb = neighbor.GetWorldBounds();
         Bounds mb = moving.GetWorldBounds();
 
-        float stepX = Mathf.Max(0.01f, nb.size.x + gridGap);
-        float stepZ = Mathf.Max(0.01f, nb.size.z + gridGap);
+        float stepX = (snapToNeighborGrid && gridStep > 0.001f)
+            ? gridStep
+            : Mathf.Max(0.01f, nb.size.x + gridGap);
+        float stepZ = (snapToNeighborGrid && gridStep > 0.001f)
+            ? gridStep
+            : Mathf.Max(0.01f, nb.size.z + gridGap);
+
         float originX = nb.min.x;
         float originZ = nb.min.z;
 
@@ -345,8 +387,6 @@ public class FixedPlacementController : MonoBehaviour
         idx++;
     }
 
-    // ---------------- Призрак ----------------
-
     private void CreateSnapGhost(GameObject source)
     {
         DestroySnapGhost();
@@ -424,8 +464,6 @@ public class FixedPlacementController : MonoBehaviour
         return mat;
     }
 
-    // ---------------- Меню ----------------
-
     private void ToggleMenu()
     {
         if (buildingMenuCanvas == null) return;
@@ -465,11 +503,8 @@ public class FixedPlacementController : MonoBehaviour
         if (buildingMenuCanvas != null) buildingMenuCanvas.SetActive(false);
     }
 
-    // ---------------- Удаление / отмена ----------------
-
     private void DeleteGrabbedModel()
     {
-        // Если ждём респавн — отменяем цикл
         if (respawnCoroutine != null)
         {
             StopCoroutine(respawnCoroutine);
@@ -481,11 +516,8 @@ public class FixedPlacementController : MonoBehaviour
 
         GameObject toDelete = currentGrabbedModel;
 
-        // Убираем из списка ДО уничтожения, чтобы обработчик selectExited
-        // распознал это как удаление и не запустил респавн
         spawnedModels.Remove(toDelete);
 
-        // Явный SelectExit, чтобы XRI корректно отцепил объект перед Destroy
         if (interactionManager != null && handInteractor != null &&
             handInteractor.interactablesSelected.Count > 0)
         {
@@ -499,8 +531,6 @@ public class FixedPlacementController : MonoBehaviour
         currentGrabbedModel = null;
         currentGrabbedRigidbody = null;
     }
-
-    // ---------------- Респавн (непрерывное размещение) ----------------
 
     private void ScheduleRespawn(int index)
     {
@@ -517,8 +547,6 @@ public class FixedPlacementController : MonoBehaviour
             SpawnModelAtFixedPoint(index);
         }
     }
-
-    // ---------------- Спавн ----------------
 
     public void SpawnModelAtFixedPoint(int index)
     {
@@ -612,7 +640,6 @@ public class FixedPlacementController : MonoBehaviour
 
         grab.selectExited.AddListener((args) =>
         {
-            // Если модель уже удалена из списка — это удаление, а не размещение
             bool wasDeleted = !spawnedModels.Contains(newModel);
 
             if (wasDeleted)
@@ -627,7 +654,6 @@ public class FixedPlacementController : MonoBehaviour
                 return;
             }
 
-            // Применяем снап
             if (snapGhost != null && snapGhost.activeSelf)
             {
                 newModel.transform.position = snapGhost.transform.position;
@@ -652,7 +678,6 @@ public class FixedPlacementController : MonoBehaviour
 
             lastSpawnedRotation = newModel.transform.rotation;
 
-            // Непрерывное размещение: поднимаем следующее здание
             if (continuousPlacement && lastSpawnedIndex >= 0)
                 ScheduleRespawn(lastSpawnedIndex);
         });
@@ -704,8 +729,6 @@ public class FixedPlacementController : MonoBehaviour
         CloseMenu();
     }
 
-    // ---------------- Публичные методы для UI ----------------
-
     public void SelectModelForPlacement(int index)
     {
         if (registry == null) { Debug.LogError("Registry не назначен!"); return; }
@@ -725,30 +748,20 @@ public class FixedPlacementController : MonoBehaviour
         SpawnModelAtFixedPoint(index);
     }
 
-    // Кнопка «Разместить несколько» — включает непрерывное размещение и запускает цикл
     public void PlaceSelectedModelContinuous()
     {
         continuousPlacement = true;
         PlaceSelectedModel();
     }
 
-    // Кнопка «Разместить одно» — одиночное размещение
     public void PlaceSelectedModelSingle()
     {
         continuousPlacement = false;
         PlaceSelectedModel();
     }
 
-    // Тумблер из UI, если понадобится
-    public void SetContinuousPlacement(bool value)
-    {
-        continuousPlacement = value;
-    }
-
-    public void ToggleContinuousPlacement()
-    {
-        continuousPlacement = !continuousPlacement;
-    }
+    public void SetContinuousPlacement(bool value) { continuousPlacement = value; }
+    public void ToggleContinuousPlacement() { continuousPlacement = !continuousPlacement; }
 
     public void EditSelectedModel()
     {

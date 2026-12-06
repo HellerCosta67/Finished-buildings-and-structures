@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -16,7 +15,6 @@ public class FixedPlacementController : MonoBehaviour
     [Header("Управление")]
     public string deleteButton = "XRI_Right_SecondaryButton";
     public string menuToggleButton = "XRI_Left_SecondaryButton";
-    public string placeButton = "XRI_Right_PrimaryButton";
     public GameObject buildingMenuCanvas;
     public Transform canvasPositionTarget;
 
@@ -53,18 +51,11 @@ public class FixedPlacementController : MonoBehaviour
     public bool alignFoundationTop = true;
     public float heightSnapThreshold = 0.4f;
 
-    [Header("Внешний вид призрака")]
-    public Color ghostColor = new Color(0.2f, 0.8f, 1f, 0.4f);
-
     [Header("Внешний вид сетки")]
     public bool showGrid = true;
     public Color gridColor = new Color(0.2f, 0.8f, 1f, 0.6f);
     public float gridLineWidth = 0.02f;
     public int gridLinesEachSide = 4;
-
-    [Header("Непрерывное размещение")]
-    public bool continuousPlacement = true;
-    public bool inheritLastRotation = true;
 
     [Header("Редактор зданий")]
     public BuildingEditorManager buildingEditor;
@@ -82,17 +73,11 @@ public class FixedPlacementController : MonoBehaviour
     private Vector3 originalCanvasScale;
     private Quaternion originalCanvasRotation;
 
-    private GameObject snapGhost;
-    private Material ghostMaterial;
     private float lastRotationTime = -10f;
 
     private GameObject gridRoot;
     private LineRenderer[] gridLines;
     private Material gridMaterial;
-
-    private int lastSpawnedIndex = -1;
-    private Quaternion lastSpawnedRotation = Quaternion.identity;
-    private Coroutine respawnCoroutine;
 
     void Start()
     {
@@ -115,7 +100,6 @@ public class FixedPlacementController : MonoBehaviour
             if (canvas != null) canvas.renderMode = RenderMode.WorldSpace;
         }
 
-        ghostMaterial = CreateGhostMaterial();
         gridMaterial = CreateGridMaterial();
     }
 
@@ -128,8 +112,7 @@ public class FixedPlacementController : MonoBehaviour
         }
         else
         {
-            if (snapGhost != null && snapGhost.activeSelf) snapGhost.SetActive(false);
-            if (gridRoot != null && gridRoot.activeSelf) gridRoot.SetActive(false);
+            HidePreview();
         }
 
         if (Input.GetButtonDown(deleteButton) || Input.GetKeyDown(KeyCode.JoystickButton2))
@@ -138,16 +121,10 @@ public class FixedPlacementController : MonoBehaviour
         if (Input.GetButtonDown(menuToggleButton) || Input.GetKeyDown(KeyCode.JoystickButton3))
             ToggleMenu();
 
-        if (Input.GetButtonDown(placeButton) || Input.GetKeyDown(KeyCode.JoystickButton0))
-            OnPlaceButtonPressed();
-
         RotateGrabbedModel();
     }
 
-    private void OnPlaceButtonPressed()
-    {
-        PlaceSelectedModel();
-    }
+    // ---------------- Вращение шагами ----------------
 
     private void RotateGrabbedModel()
     {
@@ -166,35 +143,45 @@ public class FixedPlacementController : MonoBehaviour
         lastRotationTime = Time.time;
     }
 
+    // ---------------- Прямой Снап (без призрака) ----------------
+
     private void UpdateSnapPreview()
     {
         if (currentGrabbedModel == null) return;
 
         FoundationGenerator fg = currentGrabbedModel.GetComponent<FoundationGenerator>();
-        if (fg == null) { HidePreview(); return; }
+        if (fg == null)
+        {
+            HidePreview();
+            return;
+        }
 
         float extraRadius = snapRadiusScalesWithBuilding ? GetFoundationDiagonal(fg) : 0f;
         FoundationGenerator neighbor = FindNearestPlacedNeighbor(currentGrabbedModel, extraRadius);
 
-        if (neighbor == null) { HidePreview(); return; }
-
-        Vector3 targetPos;
-        Quaternion targetRot;
-        if (ComputeSnapTarget(currentGrabbedModel, fg, neighbor, out targetPos, out targetRot))
+        if (neighbor == null)
         {
-            if (snapGhost != null)
-            {
-                snapGhost.SetActive(true);
-                snapGhost.transform.SetPositionAndRotation(targetPos, targetRot);
-            }
-            if (showGrid) UpdateGrid(neighbor, fg, targetPos.y);
+            HidePreview();
+            return;
         }
-        else HidePreview();
+
+        if (ComputeSnapTarget(currentGrabbedModel, fg, neighbor, out Vector3 targetPos, out Quaternion targetRot))
+        {
+            // Устанавливаем позицию и вращение самого объекта напрямую
+            currentGrabbedModel.transform.position = targetPos;
+            currentGrabbedModel.transform.rotation = targetRot;
+
+            if (showGrid)
+                UpdateGrid(neighbor, fg, targetPos.y);
+        }
+        else
+        {
+            HidePreview();
+        }
     }
 
     private void HidePreview()
     {
-        if (snapGhost != null && snapGhost.activeSelf) snapGhost.SetActive(false);
         if (gridRoot != null && gridRoot.activeSelf) gridRoot.SetActive(false);
     }
 
@@ -211,6 +198,7 @@ public class FixedPlacementController : MonoBehaviour
         float bestDistSq = float.MaxValue;
         Vector3 bestPos = targetPos;
 
+        // Вариант A: фиксированный шаг сетки (gridStep)
         if (snapToNeighborGrid && gridStep > 0.001f)
         {
             float snappedMinX = nb.min.x + Mathf.Round((fb.min.x - nb.min.x) / gridStep) * gridStep;
@@ -226,6 +214,7 @@ public class FixedPlacementController : MonoBehaviour
             if (d < bestDistSq) { bestDistSq = d; bestPos = p; }
         }
 
+        // Вариант B: примыкание к границе фундамента соседа (+ gridGap)
         if (alsoSnapToFoundationEdge)
         {
             float stepX = Mathf.Max(0.01f, nb.size.x + gridGap);
@@ -289,6 +278,8 @@ public class FixedPlacementController : MonoBehaviour
         return Mathf.Max(b.size.x, b.size.z);
     }
 
+    // ---------------- Визуальная сетка ----------------
+
     private void UpdateGrid(FoundationGenerator neighbor, FoundationGenerator moving, float targetTopY)
     {
         Bounds nb = neighbor.GetWorldBounds();
@@ -331,8 +322,10 @@ public class FixedPlacementController : MonoBehaviour
         }
 
         for (int i = idx; i < gridLines.Length; i++)
+        {
             if (gridLines[i] != null && gridLines[i].gameObject.activeSelf)
                 gridLines[i].gameObject.SetActive(false);
+        }
 
         gridRoot.SetActive(true);
     }
@@ -349,8 +342,10 @@ public class FixedPlacementController : MonoBehaviour
         if (gridLines != null && gridLines.Length >= needed) return;
 
         if (gridLines != null)
+        {
             foreach (var lr in gridLines)
                 if (lr != null) Destroy(lr.gameObject);
+        }
 
         gridLines = new LineRenderer[needed];
         for (int i = 0; i < needed; i++)
@@ -387,82 +382,7 @@ public class FixedPlacementController : MonoBehaviour
         idx++;
     }
 
-    private void CreateSnapGhost(GameObject source)
-    {
-        DestroySnapGhost();
-        if (ghostMaterial == null) return;
-
-        snapGhost = Instantiate(source, source.transform.position, source.transform.rotation);
-        snapGhost.name = source.name + "_SnapGhost";
-
-        var grab = snapGhost.GetComponent<XRGrabInteractable>();
-        if (grab != null) Destroy(grab);
-        var rb = snapGhost.GetComponent<Rigidbody>();
-        if (rb != null) Destroy(rb);
-        var fgc = snapGhost.GetComponent<FoundationGenerator>();
-        if (fgc != null) fgc.SetColliderEnabled(false);
-
-        foreach (var col in snapGhost.GetComponentsInChildren<Collider>(true))
-            col.enabled = false;
-
-        foreach (var r in snapGhost.GetComponentsInChildren<Renderer>(true))
-        {
-            int n = Mathf.Max(1, r.sharedMaterials.Length);
-            var arr = new Material[n];
-            for (int i = 0; i < n; i++) arr[i] = ghostMaterial;
-            r.sharedMaterials = arr;
-            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            r.receiveShadows = false;
-        }
-
-        snapGhost.SetActive(false);
-    }
-
-    private void DestroySnapGhost()
-    {
-        if (snapGhost != null) Destroy(snapGhost);
-        snapGhost = null;
-    }
-
-    private Material CreateGhostMaterial()
-    {
-        Shader shader = Shader.Find("Unlit/Transparent");
-        if (shader == null) shader = Shader.Find("Sprites/Default");
-        if (shader == null) shader = Shader.Find("Standard");
-
-        if (shader == null)
-        {
-            Debug.LogWarning("[FixedPlacementController] Не найден шейдер для призрака.");
-            return null;
-        }
-
-        var mat = new Material(shader);
-        mat.color = ghostColor;
-
-        if (shader.name == "Standard")
-        {
-            mat.SetFloat("_Mode", 3f);
-            mat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
-            mat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
-            mat.SetInt("_ZWrite", 0);
-            mat.DisableKeyword("_ALPHATEST_ON");
-            mat.EnableKeyword("_ALPHABLEND_ON");
-            mat.DisableKeyword("_ALPHAPREMULTIPLY_ON");
-            mat.renderQueue = 3000;
-        }
-        return mat;
-    }
-
-    private Material CreateGridMaterial()
-    {
-        Shader shader = Shader.Find("Unlit/Color");
-        if (shader == null) shader = Shader.Find("Sprites/Default");
-        if (shader == null) shader = Shader.Find("Standard");
-
-        var mat = new Material(shader);
-        mat.color = gridColor;
-        return mat;
-    }
+    // ---------------- Меню ----------------
 
     private void ToggleMenu()
     {
@@ -505,48 +425,15 @@ public class FixedPlacementController : MonoBehaviour
 
     private void DeleteGrabbedModel()
     {
-        if (respawnCoroutine != null)
-        {
-            StopCoroutine(respawnCoroutine);
-            respawnCoroutine = null;
-            return;
-        }
-
         if (currentGrabbedModel == null) return;
-
-        GameObject toDelete = currentGrabbedModel;
-
-        spawnedModels.Remove(toDelete);
-
-        if (interactionManager != null && handInteractor != null &&
-            handInteractor.interactablesSelected.Count > 0)
-        {
-            var sel = handInteractor.interactablesSelected[0];
-            interactionManager.SelectExit((IXRSelectInteractor)handInteractor, sel);
-        }
-
-        DestroySnapGhost();
         HidePreview();
-        Destroy(toDelete);
+        spawnedModels.Remove(currentGrabbedModel);
+        Destroy(currentGrabbedModel);
         currentGrabbedModel = null;
         currentGrabbedRigidbody = null;
     }
 
-    private void ScheduleRespawn(int index)
-    {
-        if (respawnCoroutine != null) StopCoroutine(respawnCoroutine);
-        respawnCoroutine = StartCoroutine(RespawnNextFrame(index));
-    }
-
-    private IEnumerator RespawnNextFrame(int index)
-    {
-        yield return null;
-        respawnCoroutine = null;
-        if (currentGrabbedModel == null && continuousPlacement && lastSpawnedIndex == index)
-        {
-            SpawnModelAtFixedPoint(index);
-        }
-    }
+    // ---------------- Спавн ----------------
 
     public void SpawnModelAtFixedPoint(int index)
     {
@@ -557,12 +444,10 @@ public class FixedPlacementController : MonoBehaviour
             return;
         }
 
-        lastSpawnedIndex = index;
-
         Vector3 spawnPosition = handInteractor != null
             ? handInteractor.transform.position + handInteractor.transform.forward * 2f
             : transform.position;
-        Quaternion spawnRotation = inheritLastRotation ? lastSpawnedRotation : Quaternion.identity;
+        Quaternion spawnRotation = Quaternion.identity;
 
         GameObject newModel = Instantiate(prefab, spawnPosition, spawnRotation);
         newModel.SetActive(true);
@@ -634,32 +519,11 @@ public class FixedPlacementController : MonoBehaviour
             FoundationGenerator fg = newModel.GetComponent<FoundationGenerator>();
             if (fg != null) fg.SetColliderEnabled(false);
 
-            CreateSnapGhost(newModel);
             lastRotationTime = -10f;
         });
 
         grab.selectExited.AddListener((args) =>
         {
-            bool wasDeleted = !spawnedModels.Contains(newModel);
-
-            if (wasDeleted)
-            {
-                if (currentGrabbedModel == newModel)
-                {
-                    DestroySnapGhost();
-                    HidePreview();
-                    currentGrabbedModel = null;
-                    currentGrabbedRigidbody = null;
-                }
-                return;
-            }
-
-            if (snapGhost != null && snapGhost.activeSelf)
-            {
-                newModel.transform.position = snapGhost.transform.position;
-                newModel.transform.rotation = snapGhost.transform.rotation;
-            }
-            DestroySnapGhost();
             HidePreview();
 
             rb.velocity = Vector3.zero;
@@ -675,11 +539,6 @@ public class FixedPlacementController : MonoBehaviour
                 fg.SetColliderEnabled(true);
                 fg.RebuildFoundation();
             }
-
-            lastSpawnedRotation = newModel.transform.rotation;
-
-            if (continuousPlacement && lastSpawnedIndex >= 0)
-                ScheduleRespawn(lastSpawnedIndex);
         });
 
         FoundationGenerator fgComponent = newModel.GetComponent<FoundationGenerator>();
@@ -748,21 +607,6 @@ public class FixedPlacementController : MonoBehaviour
         SpawnModelAtFixedPoint(index);
     }
 
-    public void PlaceSelectedModelContinuous()
-    {
-        continuousPlacement = true;
-        PlaceSelectedModel();
-    }
-
-    public void PlaceSelectedModelSingle()
-    {
-        continuousPlacement = false;
-        PlaceSelectedModel();
-    }
-
-    public void SetContinuousPlacement(bool value) { continuousPlacement = value; }
-    public void ToggleContinuousPlacement() { continuousPlacement = !continuousPlacement; }
-
     public void EditSelectedModel()
     {
         if (selectedPrefabIndex < 0) return;
@@ -788,8 +632,6 @@ public class FixedPlacementController : MonoBehaviour
 
     public void ClearAllModels()
     {
-        if (respawnCoroutine != null) { StopCoroutine(respawnCoroutine); respawnCoroutine = null; }
-        DestroySnapGhost();
         HidePreview();
         foreach (GameObject model in spawnedModels)
             if (model != null) Destroy(model);
@@ -803,5 +645,16 @@ public class FixedPlacementController : MonoBehaviour
         for (int i = 0; i < 32; i++)
             if ((mask & (1 << i)) != 0) return i;
         return -1;
+    }
+
+    private Material CreateGridMaterial()
+    {
+        Shader shader = Shader.Find("Unlit/Color");
+        if (shader == null) shader = Shader.Find("Sprites/Default");
+        if (shader == null) shader = Shader.Find("Standard");
+
+        var mat = new Material(shader);
+        mat.color = gridColor;
+        return mat;
     }
 }

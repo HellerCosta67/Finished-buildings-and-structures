@@ -4847,7 +4847,6 @@ MonoBehaviour:
   foundationTemplate: {fileID: 846778242}
   deleteButton: XRI_Right_SecondaryButton
   menuToggleButton: XRI_Left_SecondaryButton
-  placeButton: XRI_Right_PrimaryButton
   buildingMenuCanvas: {fileID: 944040058}
   canvasPositionTarget: {fileID: 546143644}
   menuDistance: 2.5
@@ -4870,13 +4869,10 @@ MonoBehaviour:
   gridGap: 0
   alignFoundationTop: 1
   heightSnapThreshold: 0.4
-  ghostColor: {r: 0.2, g: 0.8, b: 1, a: 0.4}
   showGrid: 1
   gridColor: {r: 0.2, g: 0.8, b: 1, a: 0.6}
   gridLineWidth: 0.02
   gridLinesEachSide: 10
-  continuousPlacement: 1
-  inheritLastRotation: 1
   buildingEditor: {fileID: 1184979070}
   interactionManager: {fileID: 40015525}
   handInteractor: {fileID: 2017981707}
@@ -27712,7 +27708,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6598815579406187037, guid: 18ddb545287c546e19cc77dc9fbb2189, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

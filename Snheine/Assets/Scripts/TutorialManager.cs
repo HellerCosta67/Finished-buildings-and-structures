@@ -74,12 +74,9 @@ public class TutorialManager : MonoBehaviour
     [Header("Последовательности обучения")]
     [SerializeField] private CanvasSequence[] sequences;
 
-    private readonly Queue<int> sequenceQueue =
-        new Queue<int>();
-
-    private readonly Dictionary<Canvas, CanvasSortingState>
-        originalSortingStates =
-            new Dictionary<Canvas, CanvasSortingState>();
+    private readonly Queue<int> sequenceQueue = new Queue<int>();
+    private readonly Dictionary<Canvas, CanvasSortingState> originalSortingStates =
+        new Dictionary<Canvas, CanvasSortingState>();
 
     private bool[] previousCanvasStates;
     private bool[] sequenceWasQueued;
@@ -94,39 +91,42 @@ public class TutorialManager : MonoBehaviour
     private CanvasGroup currentCanvasGroup;
 
     private RectTransform TutorialPanelRect =>
-        tutorialPanel != null
-            ? tutorialPanel.GetComponent<RectTransform>()
-            : null;
+        tutorialPanel != null ? tutorialPanel.GetComponent<RectTransform>() : null;
 
+    // ---------- Тестовые обёртки ----------
+    public bool IsTutorialActive => tutorialStarted && !tutorialSkipped;
+    public bool IsShowingStep => showingStep;
+    public int CurrentSequenceIndex => currentSequenceIndex;
+    public int CurrentStepIndex => currentStepIndex;
+    public int QueueCount => sequenceQueue.Count;
+
+    public void SetPanelsForTest(GameObject welcome, GameObject overlay, GameObject panel)
+    {
+        welcomePanel = welcome; tutorialOverlay = overlay; tutorialPanel = panel;
+    }
+
+    public void SetSequencesForTest(CanvasSequence[] seqs) => sequences = seqs;
+    public void ForceTick() => Update();
+    public void CallAwakeForTest() => Awake();
+    // --------------------------------------
 
     private void Awake()
     {
         InitializeStates();
 
-        if (welcomePanel != null)
-            welcomePanel.SetActive(true);
-
-        if (tutorialOverlay != null)
-            tutorialOverlay.SetActive(false);
+        if (welcomePanel != null) welcomePanel.SetActive(true);
+        if (tutorialOverlay != null) tutorialOverlay.SetActive(false);
 
         SetAllDimmers(false);
 
-        if (startButton != null)
-            startButton.onClick.AddListener(StartTutorial);
-
-        if (skipButton != null)
-            skipButton.onClick.AddListener(SkipTutorial);
-
-        if (closeButton != null)
-            closeButton.onClick.AddListener(NextStep);
+        if (startButton != null) startButton.onClick.AddListener(StartTutorial);
+        if (skipButton != null) skipButton.onClick.AddListener(SkipTutorial);
+        if (closeButton != null) closeButton.onClick.AddListener(NextStep);
     }
-
 
     private void InitializeStates()
     {
-        int count = sequences != null
-            ? sequences.Length
-            : 0;
+        int count = sequences != null ? sequences.Length : 0;
 
         previousCanvasStates = new bool[count];
         sequenceWasQueued = new bool[count];
@@ -134,23 +134,15 @@ public class TutorialManager : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             CanvasSequence sequence = sequences[i];
-
-            if (sequence == null)
-                continue;
-
+            if (sequence == null) continue;
             if (sequence.canvas != null)
-            {
-                previousCanvasStates[i] =
-                    sequence.canvas.activeInHierarchy;
-            }
+                previousCanvasStates[i] = sequence.canvas.activeInHierarchy;
         }
     }
 
-
     private void Update()
     {
-        if (!IsTutorialActive)
-            return;
+        if (!IsTutorialActive) return;
 
         CheckOpenedCanvases();
 
@@ -160,29 +152,19 @@ public class TutorialManager : MonoBehaviour
         if (!showingStep && sequenceQueue.Count > 0)
         {
             int nextSequence = sequenceQueue.Dequeue();
-
             if (IsSequenceCanvasActive(nextSequence))
                 StartSequence(nextSequence);
         }
     }
 
-
-    public bool IsTutorialActive =>
-        tutorialStarted && !tutorialSkipped;
-
-
     public void StartTutorial()
     {
-        if (tutorialStarted || tutorialSkipped)
-            return;
+        if (tutorialStarted || tutorialSkipped) return;
 
         tutorialStarted = true;
 
-        if (welcomePanel != null)
-            welcomePanel.SetActive(false);
-
-        if (tutorialOverlay != null)
-            tutorialOverlay.SetActive(false);
+        if (welcomePanel != null) welcomePanel.SetActive(false);
+        if (tutorialOverlay != null) tutorialOverlay.SetActive(false);
 
         SetAllDimmers(false);
 
@@ -190,18 +172,13 @@ public class TutorialManager : MonoBehaviour
         {
             for (int i = 0; i < sequences.Length; i++)
             {
-                if (sequences[i] != null &&
-                    sequences[i].canvas != null)
-                {
-                    previousCanvasStates[i] =
-                        sequences[i].canvas.activeInHierarchy;
-                }
+                if (sequences[i] != null && sequences[i].canvas != null)
+                    previousCanvasStates[i] = sequences[i].canvas.activeInHierarchy;
             }
         }
 
         Debug.Log("[TutorialManager] Обучение активировано.");
     }
-
 
     public void SkipTutorial()
     {
@@ -209,41 +186,30 @@ public class TutorialManager : MonoBehaviour
         tutorialStarted = false;
 
         sequenceQueue.Clear();
-
         RestoreCurrentSequence();
 
         showingStep = false;
-
         currentSequenceIndex = -1;
         currentStepIndex = -1;
 
-        if (welcomePanel != null)
-            welcomePanel.SetActive(false);
-
-        if (tutorialOverlay != null)
-            tutorialOverlay.SetActive(false);
+        if (welcomePanel != null) welcomePanel.SetActive(false);
+        if (tutorialOverlay != null) tutorialOverlay.SetActive(false);
 
         SetAllDimmers(false);
 
         Debug.Log("[TutorialManager] Обучение пропущено.");
     }
 
-
     private void CheckOpenedCanvases()
     {
-        if (sequences == null)
-            return;
+        if (sequences == null) return;
 
         for (int i = 0; i < sequences.Length; i++)
         {
             CanvasSequence sequence = sequences[i];
+            if (sequence == null || sequence.canvas == null) continue;
 
-            if (sequence == null ||
-                sequence.canvas == null)
-                continue;
-
-            bool isActive =
-                sequence.canvas.activeInHierarchy;
+            bool isActive = sequence.canvas.activeInHierarchy;
 
             if (isActive && !previousCanvasStates[i])
             {
@@ -251,11 +217,7 @@ public class TutorialManager : MonoBehaviour
                 {
                     sequenceWasQueued[i] = true;
                     sequenceQueue.Enqueue(i);
-
-                    Debug.Log(
-                        "[TutorialManager] Открыт Canvas: " +
-                        sequence.sequenceName
-                    );
+                    Debug.Log("[TutorialManager] Открыт Canvas: " + sequence.sequenceName);
                 }
             }
 
@@ -263,90 +225,53 @@ public class TutorialManager : MonoBehaviour
         }
     }
 
-
     private bool IsSequenceCanvasActive(int index)
     {
-        if (sequences == null ||
-            index < 0 ||
-            index >= sequences.Length)
-            return false;
-
+        if (sequences == null || index < 0 || index >= sequences.Length) return false;
         return sequences[index] != null &&
                sequences[index].canvas != null &&
                sequences[index].canvas.activeInHierarchy;
     }
 
-
-    private bool IsCurrentCanvasActive()
-    {
-        return IsSequenceCanvasActive(currentSequenceIndex);
-    }
-
+    private bool IsCurrentCanvasActive() => IsSequenceCanvasActive(currentSequenceIndex);
 
     private void StartSequence(int sequenceIndex)
     {
-        if (sequenceIndex < 0 ||
-            sequenceIndex >= sequences.Length)
-            return;
+        if (sequenceIndex < 0 || sequenceIndex >= sequences.Length) return;
 
         CanvasSequence sequence = sequences[sequenceIndex];
-
-        if (sequence == null ||
-            sequence.steps == null ||
-            sequence.steps.Length == 0)
-            return;
+        if (sequence == null || sequence.steps == null || sequence.steps.Length == 0) return;
 
         currentSequenceIndex = sequenceIndex;
         currentStepIndex = 0;
-
         currentCanvasGroup = sequence.canvasGroup;
 
         if (currentCanvasGroup == null)
         {
-            Debug.LogError(
-                "[TutorialManager] Не назначен CanvasGroup: " +
-                sequence.sequenceName
-            );
-
+            Debug.LogError("[TutorialManager] Не назначен CanvasGroup: " + sequence.sequenceName);
             currentSequenceIndex = -1;
             currentStepIndex = -1;
             return;
         }
 
-        // Блокируем весь рабочий Canvas.
         currentCanvasGroup.interactable = false;
         currentCanvasGroup.blocksRaycasts = false;
 
-        if (sequence.dimmer != null)
-            sequence.dimmer.SetActive(true);
+        if (sequence.dimmer != null) sequence.dimmer.SetActive(true);
 
         ShowCurrentStep();
-
-        Debug.Log(
-            "[TutorialManager] Начато обучение: " +
-            sequence.sequenceName
-        );
+        Debug.Log("[TutorialManager] Начато обучение: " + sequence.sequenceName);
     }
-
 
     private void ShowCurrentStep()
     {
-        if (currentSequenceIndex < 0 ||
-            currentSequenceIndex >= sequences.Length)
-            return;
+        if (currentSequenceIndex < 0 || currentSequenceIndex >= sequences.Length) return;
 
-        CanvasSequence sequence =
-            sequences[currentSequenceIndex];
+        CanvasSequence sequence = sequences[currentSequenceIndex];
+        if (sequence == null || sequence.steps == null) return;
 
-        if (sequence == null ||
-            sequence.steps == null)
-            return;
-
-        while (currentStepIndex < sequence.steps.Length &&
-               sequence.steps[currentStepIndex] == null)
-        {
+        while (currentStepIndex < sequence.steps.Length && sequence.steps[currentStepIndex] == null)
             currentStepIndex++;
-        }
 
         if (currentStepIndex >= sequence.steps.Length)
         {
@@ -354,147 +279,91 @@ public class TutorialManager : MonoBehaviour
             return;
         }
 
-        TutorialStep step =
-            sequence.steps[currentStepIndex];
+        TutorialStep step = sequence.steps[currentStepIndex];
 
-        // Восстанавливаем Sorting Order предыдущего шага.
         RestoreSortingStates();
-
-        // Сохраняем исходные настройки и поднимаем
-        // только элементы текущего шага.
         ApplySortingExceptions(step);
 
-        if (tutorialTitle != null)
-            tutorialTitle.text = step.title;
-
-        if (tutorialDescription != null)
-            tutorialDescription.text = step.description;
-
+        if (tutorialTitle != null) tutorialTitle.text = step.title;
+        if (tutorialDescription != null) tutorialDescription.text = step.description;
         if (stepCounter != null)
-        {
-            stepCounter.text =
-                (currentStepIndex + 1) + " / " +
-                sequence.steps.Length;
-        }
+            stepCounter.text = (currentStepIndex + 1) + " / " + sequence.steps.Length;
 
-        if (tutorialOverlay != null)
-            tutorialOverlay.SetActive(true);
-
-        if (tutorialPanel != null)
-            tutorialPanel.SetActive(true);
+        if (tutorialOverlay != null) tutorialOverlay.SetActive(true);
+        if (tutorialPanel != null) tutorialPanel.SetActive(true);
 
         SetPanelPosition(step.panelPosition);
         SetPanelRotation(step.panelRotation);
 
         showingStep = true;
-
-        Debug.Log(
-            "[TutorialManager] Подсказка: " + step.title
-        );
+        Debug.Log("[TutorialManager] Подсказка: " + step.title);
     }
-
 
     private void ApplySortingExceptions(TutorialStep step)
     {
-        if (step.elementsAboveDimmer == null)
-            return;
+        if (step.elementsAboveDimmer == null) return;
 
-        foreach (Canvas exceptionCanvas
-            in step.elementsAboveDimmer)
+        foreach (Canvas exceptionCanvas in step.elementsAboveDimmer)
         {
-            if (exceptionCanvas == null)
-                continue;
+            if (exceptionCanvas == null) continue;
 
             if (!originalSortingStates.ContainsKey(exceptionCanvas))
             {
-                originalSortingStates.Add(
-                    exceptionCanvas,
-                    new CanvasSortingState
-                    {
-                        canvas = exceptionCanvas,
-                        overrideSorting =
-                            exceptionCanvas.overrideSorting,
-                        sortingOrder =
-                            exceptionCanvas.sortingOrder
-                    }
-                );
+                originalSortingStates.Add(exceptionCanvas, new CanvasSortingState
+                {
+                    canvas = exceptionCanvas,
+                    overrideSorting = exceptionCanvas.overrideSorting,
+                    sortingOrder = exceptionCanvas.sortingOrder
+                });
             }
 
             exceptionCanvas.overrideSorting = true;
-            exceptionCanvas.sortingOrder =
-                highlightedSortingOrder;
+            exceptionCanvas.sortingOrder = highlightedSortingOrder;
         }
     }
-
 
     private void RestoreSortingStates()
     {
-        foreach (CanvasSortingState state
-            in originalSortingStates.Values)
+        foreach (CanvasSortingState state in originalSortingStates.Values)
         {
-            if (state.canvas == null)
-                continue;
-
-            state.canvas.overrideSorting =
-                state.overrideSorting;
-
-            state.canvas.sortingOrder =
-                state.sortingOrder;
+            if (state.canvas == null) continue;
+            state.canvas.overrideSorting = state.overrideSorting;
+            state.canvas.sortingOrder = state.sortingOrder;
         }
-
         originalSortingStates.Clear();
     }
-
 
     private void SetPanelPosition(Vector2 position)
     {
         RectTransform panelRect = TutorialPanelRect;
-
-        if (panelRect != null)
-            panelRect.anchoredPosition = position;
+        if (panelRect != null) panelRect.anchoredPosition = position;
     }
-
 
     private void SetPanelRotation(Vector3 rotation)
     {
         RectTransform panelRect = TutorialPanelRect;
-
-        if (panelRect != null)
-            panelRect.localRotation =
-                Quaternion.Euler(rotation);
+        if (panelRect != null) panelRect.localRotation = Quaternion.Euler(rotation);
     }
-
 
     public void NextStep()
     {
-        if (!showingStep)
-            return;
-
+        if (!showingStep) return;
         currentStepIndex++;
-
         ShowCurrentStep();
     }
-
 
     private void FinishCurrentSequence()
     {
         RestoreCurrentSequence();
-
         showingStep = false;
-
         currentSequenceIndex = -1;
         currentStepIndex = -1;
-
         currentCanvasGroup = null;
 
-        if (tutorialOverlay != null)
-            tutorialOverlay.SetActive(false);
+        if (tutorialOverlay != null) tutorialOverlay.SetActive(false);
 
-        Debug.Log(
-            "[TutorialManager] Обучение Canvas завершено."
-        );
+        Debug.Log("[TutorialManager] Обучение Canvas завершено.");
     }
-
 
     private void RestoreCurrentSequence()
     {
@@ -506,50 +375,32 @@ public class TutorialManager : MonoBehaviour
             currentCanvasGroup.blocksRaycasts = true;
         }
 
-        if (currentSequenceIndex >= 0 &&
-            currentSequenceIndex < sequences.Length)
+        if (currentSequenceIndex >= 0 && currentSequenceIndex < sequences.Length)
         {
-            CanvasSequence sequence =
-                sequences[currentSequenceIndex];
-
-            if (sequence != null &&
-                sequence.dimmer != null)
-            {
+            CanvasSequence sequence = sequences[currentSequenceIndex];
+            if (sequence != null && sequence.dimmer != null)
                 sequence.dimmer.SetActive(false);
-            }
         }
 
         currentCanvasGroup = null;
     }
 
-
     private void SetAllDimmers(bool active)
     {
-        if (sequences == null)
-            return;
-
+        if (sequences == null) return;
         foreach (CanvasSequence sequence in sequences)
         {
-            if (sequence != null &&
-                sequence.dimmer != null)
-            {
+            if (sequence != null && sequence.dimmer != null)
                 sequence.dimmer.SetActive(active);
-            }
         }
     }
-
 
     private void OnDestroy()
     {
         RestoreCurrentSequence();
 
-        if (startButton != null)
-            startButton.onClick.RemoveListener(StartTutorial);
-
-        if (skipButton != null)
-            skipButton.onClick.RemoveListener(SkipTutorial);
-
-        if (closeButton != null)
-            closeButton.onClick.RemoveListener(NextStep);
+        if (startButton != null) startButton.onClick.RemoveListener(StartTutorial);
+        if (skipButton != null) skipButton.onClick.RemoveListener(SkipTutorial);
+        if (closeButton != null) closeButton.onClick.RemoveListener(NextStep);
     }
 }

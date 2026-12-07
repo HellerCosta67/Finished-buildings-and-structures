@@ -32,15 +32,11 @@ public class BuildingEditorUI : MonoBehaviour
     {
         if (editor != null) editor.onEditOpened.AddListener(RefreshUI);
 
-        // Для кнопок этажей и отмены оставляем прямой вызов
         Wire(floorPlus, () => { editor.IncrementFloors(); RefreshUI(); });
         Wire(floorMinus, () => { editor.DecrementFloors(); RefreshUI(); });
         Wire(cancelButton, () => editor.CancelEdit());
-
-        // Для кнопки сохранения используем корутину с задержкой
         Wire(saveButton, () => StartCoroutine(SaveWithDelay()));
 
-        // Запускаем первичное обновление интерфейса при открытии
         StartCoroutine(InitialRefreshUI());
     }
 
@@ -49,11 +45,14 @@ public class BuildingEditorUI : MonoBehaviour
         if (editor != null) editor.onEditOpened.RemoveListener(RefreshUI);
     }
 
-    // Корутина для безопасного первичного обновления
+    // ---------- Тестовые обёртки ----------
+    public void SaveNow() { if (editor != null) editor.SaveEdit(); }
+    public void RefreshUINow() => RefreshUI();
+    public void CallAwakeForTest() => Awake();
+    // --------------------------------------
+
     private IEnumerator InitialRefreshUI()
     {
-        // Ждем один кадр, чтобы BuildingEditorManager успел 
-        // назначить CurrentConfig и все данные инициализировались
         yield return null;
         RefreshUI();
     }
@@ -63,18 +62,15 @@ public class BuildingEditorUI : MonoBehaviour
         if (editor == null || editor.CurrentConfig == null) return;
         var cfg = editor.CurrentConfig;
 
-        // --- Название ---
         if (nameInput != null)
             nameInput.text = cfg.gameObject.name.Replace("_Draft", "").Replace("_Template", "");
 
-        // --- Этажи ---
         if (floorLabel != null)
             floorLabel.text = $"{cfg.CurrentFloorCount} / {cfg.MaxFloorCount}";
 
         if (floorPlus) floorPlus.interactable = cfg.CanIncreaseFloors;
         if (floorMinus) floorMinus.interactable = cfg.CanDecreaseFloors;
 
-        // --- Отделка ---
         int currentIdx = cfg.CurrentFinishIndex;
         int availableCount = cfg.FinishCount;
 
@@ -83,15 +79,12 @@ public class BuildingEditorUI : MonoBehaviour
             var btn = finishButtons[i];
             if (btn == null) continue;
 
-            // Если индекс превышает количество доступных материалов — скрываем кнопку
             if (i >= availableCount)
             {
                 btn.HideButton();
                 continue;
             }
 
-            // Если материал есть — настраиваем и показываем кнопку
-            // Метод Setup() сам вызовет gameObject.SetActive(true)
             btn.Setup(i, this);
 
             Material mat = cfg.availableFinishes[i];
@@ -103,7 +96,6 @@ public class BuildingEditorUI : MonoBehaviour
     public void SelectFinishByIndex(int index)
     {
         if (editor == null || editor.CurrentConfig == null) return;
-
         editor.CurrentConfig.ApplyFinish(index);
         RefreshUI();
     }
@@ -115,15 +107,10 @@ public class BuildingEditorUI : MonoBehaviour
         b.onClick.AddListener(a);
     }
 
-    // =========================================================
-    // Корутина для безопасного сохранения в VR
-    // =========================================================
     private IEnumerator SaveWithDelay()
     {
         yield return null;
         yield return null;
-
-        if (editor != null)
-            editor.SaveEdit();
+        if (editor != null) editor.SaveEdit();
     }
 }

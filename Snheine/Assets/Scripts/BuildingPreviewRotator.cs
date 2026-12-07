@@ -10,26 +10,24 @@ public class BuildingPreviewRotator : MonoBehaviour
 
     private GameObject currentBuilding;
 
+    // ---------- Тестовые обёртки ----------
+    public GameObject CurrentBuilding => currentBuilding;
+    // --------------------------------------
+
     public void Setup(GameObject building)
     {
         currentBuilding = building;
-
         if (currentBuilding == null) return;
-
-        // Устанавливаем одинаковый коэффициент масштаба
         currentBuilding.transform.localScale *= previewScale;
     }
 
-    private void Update()
+    public void TickRotation(float deltaTime)
     {
         if (currentBuilding == null) return;
-
-        currentBuilding.transform.Rotate(
-            Vector3.up,
-            rotationSpeed * Time.deltaTime,
-            Space.World
-        );
+        currentBuilding.transform.Rotate(Vector3.up, rotationSpeed * deltaTime, Space.World);
     }
+
+    private void Update() => TickRotation(Time.deltaTime);
 
     public void ClearPreview()
     {

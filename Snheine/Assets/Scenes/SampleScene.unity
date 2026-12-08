@@ -5358,8 +5358,21 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   buildingLayer: 0
-  rotationSpeed: 90
+  rotationStepDegrees: 90
+  rotationStepCooldown: 0.2
   rotationDeadZone: 0.15
+  snapToNeighborGrid: 1
+  snapRadius: 10
+  snapRadiusScalesWithBuilding: 1
+  gridStep: 1
+  alsoSnapToFoundationEdge: 1
+  gridGap: 0
+  alignFoundationTop: 1
+  heightSnapThreshold: 0.4
+  showGrid: 1
+  gridColor: {r: 0.2, g: 0.8, b: 1, a: 0.6}
+  gridLineWidth: 0.02
+  gridLinesEachSide: 10
   buildingEditor: {fileID: 1184979070}
   interactionManager: {fileID: 40015525}
   handInteractor: {fileID: 2017981707}

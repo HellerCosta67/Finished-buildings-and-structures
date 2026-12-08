@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &3940538120638273854
+--- !u!1001 &6407154182540151938
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -10,27 +10,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: ee7eebe3190aea547a1cf2423d96359b, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.1
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ee7eebe3190aea547a1cf2423d96359b, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.1
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ee7eebe3190aea547a1cf2423d96359b, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.1
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ee7eebe3190aea547a1cf2423d96359b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 67.052185
+      value: 26.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ee7eebe3190aea547a1cf2423d96359b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.592128
+      value: 0.5450878
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ee7eebe3190aea547a1cf2423d96359b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -11.211352
+      value: -34.365124
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ee7eebe3190aea547a1cf2423d96359b, type: 3}
       propertyPath: m_LocalRotation.w

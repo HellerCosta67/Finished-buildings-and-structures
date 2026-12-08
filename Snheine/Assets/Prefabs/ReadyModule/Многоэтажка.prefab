@@ -62,7 +62,7 @@ MonoBehaviour:
   roof: {fileID: 6599888069947647860}
   floorHeight: 0.6
   firstAdditionalFloorPosition: {x: 0, y: 0.85, z: 0}
-  initialFloorCount: 1
+  initialFloorCount: 2
   availableFinishes:
   - {fileID: 2100000, guid: af2e03af2ce04d6478f20cca93379927, type: 2}
   - {fileID: 2100000, guid: cb15c6141b6c3ca4ba556882ebc20b40, type: 2}

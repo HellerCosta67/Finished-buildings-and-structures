@@ -16,7 +16,7 @@ public class FinishButton : MonoBehaviour
 
     public void Setup(int index, BuildingEditorUI manager)
     {
-        // ВАЖНО: Включаем кнопку обратно, если она была скрыта
+        // Включаем кнопку обратно, если она была скрыта
         gameObject.SetActive(true);
 
         materialIndex = index;
@@ -25,7 +25,7 @@ public class FinishButton : MonoBehaviour
         Button btn = GetComponent<Button>();
         if (btn != null)
         {
-            btn.interactable = true; // На всякий случай делаем кликабельной
+            btn.interactable = true; // делаем кликабельной
             btn.onClick.RemoveAllListeners();
             btn.onClick.AddListener(OnClick);
         }
@@ -56,9 +56,9 @@ public class FinishButton : MonoBehaviour
         {
             Texture tex = null;
             if (mat.HasProperty("_BaseMap"))
-                tex = mat.GetTexture("_BaseMap"); // URP
+                tex = mat.GetTexture("_BaseMap"); 
             else if (mat.HasProperty("_MainTex"))
-                tex = mat.GetTexture("_MainTex"); // Built-in
+                tex = mat.GetTexture("_MainTex"); 
 
             if (tex != null)
                 buttonImage.texture = tex;
@@ -70,12 +70,6 @@ public class FinishButton : MonoBehaviour
         }
     }
 
-    // --- НОВЫЙ МЕТОД ДЛЯ СКРЫТИЯ КНОПКИ ---
-
-    /// <summary>
-    /// Полностью скрывает кнопку с экрана. 
-    /// Если используется Layout Group, остальные кнопки сдвинутся на её место.
-    /// </summary>
     public void HideButton()
     {
         gameObject.SetActive(false);

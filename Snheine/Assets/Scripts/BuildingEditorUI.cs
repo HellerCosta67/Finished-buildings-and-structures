@@ -52,8 +52,6 @@ public class BuildingEditorUI : MonoBehaviour
     // Корутина для безопасного первичного обновления
     private IEnumerator InitialRefreshUI()
     {
-        // Ждем один кадр, чтобы BuildingEditorManager успел 
-        // назначить CurrentConfig и все данные инициализировались
         yield return null;
         RefreshUI();
     }
@@ -91,7 +89,6 @@ public class BuildingEditorUI : MonoBehaviour
             }
 
             // Если материал есть — настраиваем и показываем кнопку
-            // Метод Setup() сам вызовет gameObject.SetActive(true)
             btn.Setup(i, this);
 
             Material mat = cfg.availableFinishes[i];
@@ -115,9 +112,7 @@ public class BuildingEditorUI : MonoBehaviour
         b.onClick.AddListener(a);
     }
 
-    // =========================================================
     // Корутина для безопасного сохранения в VR
-    // =========================================================
     private IEnumerator SaveWithDelay()
     {
         yield return null;

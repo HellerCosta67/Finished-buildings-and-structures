@@ -12295,8 +12295,18 @@ MonoBehaviour:
   floorHeight: 0.4
   firstAdditionalFloorPosition: {x: 0, y: 0.6, z: 0}
   initialFloorCount: 1
-  availableFinishes: []
-  finishRenderers: []
+  availableFinishes:
+  - {fileID: 2100000, guid: 9fa75748130da1f469f6ec3d5e222fa5, type: 2}
+  - {fileID: 2100000, guid: 29378f06913d9cf45a264a10f6324ebc, type: 2}
+  - {fileID: 2100000, guid: 898ab4dafe200eb43832a6dff14d02b6, type: 2}
+  - {fileID: 2100000, guid: 59f8d75d58e308946a4cc6626496846d, type: 2}
+  - {fileID: 2100000, guid: 00218461275d90849bbe838e6a5ba344, type: 2}
+  finishRenderers:
+  - {fileID: 1335231137658740096}
+  - {fileID: 3687740186214514034}
+  - {fileID: 2359716399918757394}
+  - {fileID: 2303511063308930889}
+  - {fileID: 3408967927490188778}
   finishMaterialSlot: -1
   initialFinishIndex: 0
   roofOneFloorPosition: {x: 0, y: 0, z: 0}

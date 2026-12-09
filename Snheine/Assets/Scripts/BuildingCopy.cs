@@ -3,46 +3,45 @@ using UnityEngine;
 using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 
 public class SimpleButtonBuildingClonerVR : MonoBehaviour
 {
-    public enum VrButtonChoice
-    {
-        GripButton,
-        TriggerButton,
-        PrimaryButtonA,
-        SecondaryButtonB
-    }
+    [Header("Связь с контроллером размещения")]
+    [Tooltip("Если не назначено, найдётся автоматически на сцене")]
+    public FixedPlacementController placementController;
 
-    [Header("Кнопки для действий (просто выбери или введи)")]
-    [Tooltip("Какая XR-кнопка копирует здание")]
-    public VrButtonChoice cloneVrButton = VrButtonChoice.GripButton;
+    [Header("Кнопка копирования (X на левом джойстике)")]
+    [Tooltip("Запасная клавиша/кнопка для копирования (X на левом контроллере обычно JoystickButton0)")]
+    public KeyCode cloneFallbackKey = KeyCode.JoystickButton0;
 
-    [Tooltip("Дополнительная кнопка геймпада/клавиатуры для копирования (например, JoystickButton1 или Space)")]
-    public KeyCode cloneFallbackKey = KeyCode.JoystickButton1;
+    [Tooltip("Дополнительная клавиша с клавиатуры (по умолчанию X)")]
+    public KeyCode cloneKeyboardKey = KeyCode.X;
 
-    [Tooltip("Имя кнопки в Input Manager для копирования (если используешь его, можно оставить пустым)")]
+    [Tooltip("Имя кнопки в старом Input Manager (если используется, можно оставить пустым)")]
     public string cloneInputAxisButton = "";
 
-    [Space(6)]
-    [Tooltip("Какая XR-кнопка выключает режим копирования для текущей модели")]
-    public VrButtonChoice cancelVrButton = VrButtonChoice.SecondaryButtonB;
+#if ENABLE_INPUT_SYSTEM
+    [Tooltip("Опционально: Action кнопки X левого контроллера из Input System")]
+    public InputActionProperty leftXButtonAction;
+#endif
 
-    [Tooltip("Дополнительная кнопка для отмены/сброса (например, JoystickButton2 или B)")]
+    [Header("Кнопка отмены / сброса (B)")]
+    [Tooltip("Запасная кнопка для сброса режима (обычно B / JoystickButton2)")]
     public KeyCode cancelFallbackKey = KeyCode.JoystickButton2;
 
-    [Tooltip("Имя кнопки в Input Manager для сброса (можно оставить пустым)")]
+    [Tooltip("Имя кнопки в старом Input Manager для сброса (можно оставить пустым)")]
     public string cancelInputAxisButton = "";
 
-    [Header("Куда ставить копию")]
-    [Tooltip("Если не задано — копия ставится перед камерой")]
-    public Transform spawnTarget;
+#if ENABLE_INPUT_SYSTEM
+    [Tooltip("Опционально: Action кнопки B из Input System")]
+    public InputActionProperty buttonBAction;
+#endif
 
-    [Tooltip("Дистанция перед точкой спавна (м)")]
-    public float spawnForwardDistance = 1.5f;
-
-    [Tooltip("Задержка между копиями (сек)")]
-    public float cloneCooldown = 0.2f;
+    [Tooltip("Задержка между спавнами (сек), чтобы не вызвать SpawnModelAtFixedPoint несколько раз за одно нажатие")]
+    public float cloneCooldown = 0.25f;
 
     private GameObject _activeHeldBuilding;
     private bool _multiPlaceActive;
@@ -51,13 +50,35 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
     private bool _prevClonePressed;
     private bool _prevCancelPressed;
 
-    private readonly List<GameObject> _createdCopies = new List<GameObject>();
+    private void Awake()
+    {
+        if (placementController == null)
+            placementController = FindFirstObjectByType<FixedPlacementController>();
+    }
+
+    private void OnEnable()
+    {
+#if ENABLE_INPUT_SYSTEM
+        leftXButtonAction.action?.Enable();
+        buttonBAction.action?.Enable();
+#endif
+    }
+
+    private void OnDisable()
+    {
+#if ENABLE_INPUT_SYSTEM
+        leftXButtonAction.action?.Disable();
+        buttonBAction.action?.Disable();
+#endif
+    }
 
     private void Update()
     {
+        if (placementController == null)
+            placementController = FindFirstObjectByType<FixedPlacementController>();
+
         GameObject heldNow = DetectAnyHeldBuilding();
 
-        // Если в руке появился объект — начинаем отслеживать его для многоразового копирования
         if (heldNow != null && heldNow != _activeHeldBuilding)
         {
             _activeHeldBuilding = heldNow;
@@ -70,7 +91,6 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
 
         ReadButtonEdges(out bool clonePressedThisFrame, out bool cancelPressedThisFrame);
 
-        // Кнопка B (или выбранная кнопка отмены) останавливает многоразовое копирование
         if (cancelPressedThisFrame)
         {
             _multiPlaceActive = false;
@@ -78,12 +98,11 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
             return;
         }
 
-        // По кнопке копирования создаём копию модели из руки, не сбрасывая её из руки
         if (_multiPlaceActive && _activeHeldBuilding != null && clonePressedThisFrame)
         {
             if (Time.time - _lastCloneTime >= cloneCooldown)
             {
-                CloneHeldBuilding(_activeHeldBuilding);
+                SpawnViaCanvasFlow(_activeHeldBuilding);
                 _lastCloneTime = Time.time;
             }
         }
@@ -100,72 +119,105 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
             foreach (var interactable in interactor.interactablesSelected)
             {
                 if (interactable is Component comp && comp != null)
-                {
-                    if (_createdCopies.Contains(comp.gameObject))
-                        continue;
-
                     return comp.gameObject;
-                }
             }
         }
 
         XRGrabInteractable[] grabbables = FindObjectsByType<XRGrabInteractable>(FindObjectsSortMode.None);
         foreach (var grab in grabbables)
         {
-            if (grab != null && grab.isSelected && !_createdCopies.Contains(grab.gameObject))
+            if (grab != null && grab.isSelected)
                 return grab.gameObject;
         }
 
         return null;
     }
 
-    private void CloneHeldBuilding(GameObject source)
+    /// <summary>
+    /// Находит индекс здания в ModelRegistry и вызывает тот же метод FixedPlacementController.SpawnModelAtFixedPoint,
+    /// что используется при спавне из канваса.
+    /// </summary>
+    private void SpawnViaCanvasFlow(GameObject heldBuilding)
     {
-        if (source == null)
+        if (placementController == null)
+        {
+            Debug.LogWarning("[SimpleButtonBuildingClonerVR] placementController не найден!");
             return;
-
-        Vector3 pos;
-        Quaternion rot;
-
-        if (spawnTarget != null)
-        {
-            pos = spawnTarget.position + spawnTarget.forward * spawnForwardDistance;
-            rot = Quaternion.Euler(0f, spawnTarget.eulerAngles.y, 0f);
-        }
-        else if (Camera.main != null)
-        {
-            Transform cam = Camera.main.transform;
-            pos = cam.position + cam.forward * spawnForwardDistance;
-            rot = Quaternion.Euler(0f, cam.eulerAngles.y, 0f);
-        }
-        else
-        {
-            pos = source.transform.position + Vector3.right * 1.5f;
-            rot = source.transform.rotation;
         }
 
-        GameObject copy = Instantiate(source, pos, rot);
-        copy.name = source.name.Replace("(Clone)", "") + "_Copy";
-        copy.transform.SetParent(null);
-        copy.SetActive(true);
-
-        XRGrabInteractable copyGrab = copy.GetComponent<XRGrabInteractable>();
-        if (copyGrab != null && copyGrab.interactionManager != null)
+        ModelRegistry registry = placementController.registry;
+        if (registry == null || registry.buildingPrefabs == null || registry.buildingPrefabs.Count == 0)
         {
-            var interactorsCopy = new List<IXRSelectInteractor>(copyGrab.interactorsSelecting);
-            foreach (var sel in interactorsCopy)
+            Debug.LogWarning("[SimpleButtonBuildingClonerVR] У placementController не назначен registry или список префабов пуст!");
+            return;
+        }
+
+        int prefabIndex = ResolvePrefabIndex(heldBuilding, registry);
+        if (prefabIndex < 0)
+        {
+            Debug.LogWarning("[SimpleButtonBuildingClonerVR] Не удалось сопоставить объект в руке с префабом в registry: " + heldBuilding.name);
+            return;
+        }
+
+        placementController.SpawnModelAtFixedPoint(prefabIndex);
+    }
+
+    private int ResolvePrefabIndex(GameObject heldBuilding, ModelRegistry registry)
+    {
+        string cleanName = NormalizeBuildingName(heldBuilding.name);
+
+        // 1. Точное совпадение по имени (с учётом _Template / (Clone) / _Copy)
+        for (int i = 0; i < registry.buildingPrefabs.Count; i++)
+        {
+            GameObject candidate = registry.GetPrefab(i);
+            if (candidate == null) continue;
+
+            if (NormalizeBuildingName(candidate.name) == cleanName)
+                return i;
+        }
+
+        // 2. Частичное совпадение, если имя модели содержит имя префаба или наоборот
+        for (int i = 0; i < registry.buildingPrefabs.Count; i++)
+        {
+            GameObject candidate = registry.GetPrefab(i);
+            if (candidate == null) continue;
+
+            string candClean = NormalizeBuildingName(candidate.name);
+            if (!string.IsNullOrEmpty(candClean) &&
+                (cleanName.Contains(candClean) || candClean.Contains(cleanName)))
             {
-                copyGrab.interactionManager.SelectExit(sel, copyGrab);
+                return i;
             }
         }
 
-        _createdCopies.Add(copy);
+        // 3. Запасной вариант: если недавно сохранялось здание в редакторе
+        if (placementController.buildingEditor != null &&
+            placementController.buildingEditor.LastSavedIndex >= 0 &&
+            placementController.buildingEditor.LastSavedIndex < registry.buildingPrefabs.Count)
+        {
+            return placementController.buildingEditor.LastSavedIndex;
+        }
+
+        return -1;
+    }
+
+    private string NormalizeBuildingName(string rawName)
+    {
+        if (string.IsNullOrEmpty(rawName))
+            return string.Empty;
+
+        return rawName
+            .Replace("(Clone)", "")
+            .Replace("_Copy", "")
+            .Replace("_Template", "")
+            .Replace("_Draft", "")
+            .Trim();
     }
 
     private void ReadButtonEdges(out bool cloneDown, out bool cancelDown)
     {
-        bool cloneNow = IsButtonHeld(cloneVrButton, cloneFallbackKey, cloneInputAxisButton);
-        bool cancelNow = IsButtonHeld(cancelVrButton, cancelFallbackKey, cancelInputAxisButton);
+        bool cloneNow = IsLeftXPressed();
+        bool cancelNow = IsCancelPressed();
 
         cloneDown = cloneNow && !_prevClonePressed;
         cancelDown = cancelNow && !_prevCancelPressed;
@@ -174,45 +226,54 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
         _prevCancelPressed = cancelNow;
     }
 
-    private bool IsButtonHeld(VrButtonChoice vrChoice, KeyCode fallbackKey, string axisButtonName)
+    private bool IsLeftXPressed()
     {
         bool pressed = false;
 
-        if (fallbackKey != KeyCode.None && Input.GetKey(fallbackKey))
+#if ENABLE_INPUT_SYSTEM
+        if (leftXButtonAction.action != null && leftXButtonAction.action.enabled)
+            pressed |= leftXButtonAction.action.IsPressed();
+#endif
+
+        if (cloneFallbackKey != KeyCode.None && Input.GetKey(cloneFallbackKey))
             pressed = true;
 
-        if (!string.IsNullOrEmpty(axisButtonName) && Input.GetButton(axisButtonName))
+        if (cloneKeyboardKey != KeyCode.None && Input.GetKey(cloneKeyboardKey))
             pressed = true;
 
-        if (CheckHandDeviceButton(XRNode.LeftHand, vrChoice) || CheckHandDeviceButton(XRNode.RightHand, vrChoice))
+        if (!string.IsNullOrEmpty(cloneInputAxisButton) && Input.GetButton(cloneInputAxisButton))
+            pressed = true;
+
+        UnityEngine.XR.InputDevice leftDev = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
+        if (leftDev.isValid && leftDev.TryGetFeatureValue(UnityEngine.XR.CommonUsages.primaryButton, out bool xPressed) && xPressed)
             pressed = true;
 
         return pressed;
     }
 
-    private bool CheckHandDeviceButton(XRNode node, VrButtonChoice choice)
+    private bool IsCancelPressed()
     {
-        UnityEngine.XR.InputDevice device = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(node);
-        if (!device.isValid)
-            return false;
+        bool pressed = false;
 
-        bool value = false;
-        switch (choice)
-        {
-            case VrButtonChoice.GripButton:
-                device.TryGetFeatureValue(UnityEngine.XR.CommonUsages.gripButton, out value);
-                break;
-            case VrButtonChoice.TriggerButton:
-                device.TryGetFeatureValue(UnityEngine.XR.CommonUsages.triggerButton, out value);
-                break;
-            case VrButtonChoice.PrimaryButtonA:
-                device.TryGetFeatureValue(UnityEngine.XR.CommonUsages.primaryButton, out value);
-                break;
-            case VrButtonChoice.SecondaryButtonB:
-                device.TryGetFeatureValue(UnityEngine.XR.CommonUsages.secondaryButton, out value);
-                break;
-        }
+#if ENABLE_INPUT_SYSTEM
+        if (buttonBAction.action != null && buttonBAction.action.enabled)
+            pressed |= buttonBAction.action.IsPressed();
+#endif
 
-        return value;
+        if (cancelFallbackKey != KeyCode.None && Input.GetKey(cancelFallbackKey))
+            pressed = true;
+
+        if (!string.IsNullOrEmpty(cancelInputAxisButton) && Input.GetButton(cancelInputAxisButton))
+            pressed = true;
+
+        UnityEngine.XR.InputDevice leftDev = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
+        if (leftDev.isValid && leftDev.TryGetFeatureValue(UnityEngine.XR.CommonUsages.secondaryButton, out bool lb) && lb)
+            pressed = true;
+
+        UnityEngine.XR.InputDevice rightDev = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
+        if (rightDev.isValid && rightDev.TryGetFeatureValue(UnityEngine.XR.CommonUsages.secondaryButton, out bool rb) && rb)
+            pressed = true;
+
+        return pressed;
     }
 }

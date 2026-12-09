@@ -5042,14 +5042,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae5f960244b82b04fa54b7374fb4f7fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cloneVrButton: 0
+  placementController: {fileID: 0}
   cloneFallbackKey: 0
+  cloneKeyboardKey: 120
   cloneInputAxisButton: 
-  cancelVrButton: 3
+  leftXButtonAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Left X Button
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: b146cad9-690b-408e-a407-d4f75c1a7999
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 0}
   cancelFallbackKey: 0
   cancelInputAxisButton: 
-  spawnTarget: {fileID: 0}
-  spawnForwardDistance: 1.5
+  buttonBAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Button B
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: d81a305d-3cca-42c2-994a-71697e20288b
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 0}
   cloneCooldown: 0.2
 --- !u!1 &265512894
 GameObject:
@@ -29348,7 +29370,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6598815579406187037, guid: 18ddb545287c546e19cc77dc9fbb2189, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

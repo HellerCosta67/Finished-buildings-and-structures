@@ -1,9 +1,9 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class FoundationGenerator : MonoBehaviour
 {
-    [Header("Настройки фундамента")]
+    [Header("Foundation Settings")]
     public Material foundationMaterial;
     public float resolution = 0.3f;
     public float heightOffset = 0.02f;
@@ -16,144 +16,201 @@ public class FoundationGenerator : MonoBehaviour
     public LayerMask groundLayer = ~0;
     public bool useTerrainIfAvailable = false;
 
-    private GameObject cachedBuilding;
-    private List<Vector3> cachedTopPointsLocal;
-    private Terrain cachedTerrain;
-    private Mesh foundationMesh;
-    private MeshFilter meshFilter;
-    private GameObject foundationObject;
-    private MeshCollider meshCollider;
-    private bool isGenerated = false;
-    private bool isColliderEnabled = true;
+    private GameObject _cachedBuilding;
+    private List<Vector3> _cachedTopPointsLocal;
+    private Terrain _cachedTerrain;
+    private Mesh _foundationMesh;
+    private MeshFilter _meshFilter;
+    private GameObject _foundationObject;
+    private MeshCollider _meshCollider;
+    private bool _isGenerated = false;
+    private bool _isColliderEnabled = true;
 
     public void GenerateFoundation(GameObject building)
     {
-        cachedBuilding = building;
+        _cachedBuilding = building;
 
         List<Vector3> localPoints = GetBoundsPointsLocal(building, boundsShrink);
         if (localPoints.Count < 3)
         {
-            Debug.LogError("[FoundationGenerator] Недостаточно точек для фундамента.");
+            Debug.LogError("[FoundationGenerator] Not enough points to generate foundation.");
             return;
         }
 
         List<Vector3> orderedLocalPoints = OrderPointsOnPerimeter(localPoints);
-        if (orderedLocalPoints.Count < 3) return;
+        if (orderedLocalPoints.Count < 3)
+        {
+            return;
+        }
 
-        cachedTerrain = FindObjectOfType<Terrain>();
-        if (cachedTerrain == null)
-            Debug.LogWarning("[FoundationGenerator] Террейн не найден. Использую Raycast.");
+        _cachedTerrain = FindObjectOfType<Terrain>();
+        if (_cachedTerrain == null)
+        {
+            Debug.LogWarning("[FoundationGenerator] Terrain not found. Using Raycast.");
+        }
 
-        if (foundationObject != null)
-            DestroyImmediate(foundationObject);
+        if (_foundationObject != null)
+        {
+            DestroyImmediate(_foundationObject);
+        }
 
-        foundationObject = new GameObject(building.name + "_Foundation");
-        foundationObject.transform.SetParent(building.transform);
-        foundationObject.transform.localPosition = Vector3.zero;
-        foundationObject.transform.localRotation = Quaternion.identity;
-        foundationObject.transform.localScale = Vector3.one;
+        _foundationObject = new GameObject(building.name + "_Foundation");
+        _foundationObject.transform.SetParent(building.transform);
+        _foundationObject.transform.localPosition = Vector3.zero;
+        _foundationObject.transform.localRotation = Quaternion.identity;
+        _foundationObject.transform.localScale = Vector3.one;
 
-        BuildAndAssignMesh(orderedLocalPoints, out cachedTopPointsLocal);
+        BuildAndAssignMesh(orderedLocalPoints, out _cachedTopPointsLocal);
 
-        meshFilter = foundationObject.AddComponent<MeshFilter>();
-        meshFilter.sharedMesh = foundationMesh;
+        _meshFilter = _foundationObject.AddComponent<MeshFilter>();
+        _meshFilter.sharedMesh = _foundationMesh;
 
-        MeshRenderer mr = foundationObject.AddComponent<MeshRenderer>();
+        MeshRenderer meshRenderer = _foundationObject.AddComponent<MeshRenderer>();
         if (foundationMaterial == null)
         {
             foundationMaterial = new Material(Shader.Find("Standard"));
             foundationMaterial.color = Color.gray;
         }
-        mr.material = foundationMaterial;
+
+        meshRenderer.material = foundationMaterial;
 
         if (createCollider)
         {
-            meshCollider = foundationObject.AddComponent<MeshCollider>();
-            meshCollider.sharedMesh = foundationMesh;
-            meshCollider.convex = convexCollider;
-            meshCollider.enabled = true;
-            isColliderEnabled = true;
+            _meshCollider = _foundationObject.AddComponent<MeshCollider>();
+            _meshCollider.sharedMesh = _foundationMesh;
+            _meshCollider.convex = convexCollider;
+            _meshCollider.enabled = true;
+            _isColliderEnabled = true;
         }
 
-        isGenerated = true;
-        Debug.Log("[FoundationGenerator] Фундамент создан.");
+        _isGenerated = true;
+        Debug.Log("[FoundationGenerator] Foundation created.");
     }
 
     public void RebuildFoundation()
     {
-        if (!isGenerated || cachedBuilding == null || foundationObject == null)
+        if (!_isGenerated || _cachedBuilding == null || _foundationObject == null)
         {
-            Debug.LogWarning("[FoundationGenerator] Фундамент ещё не создан или объект удалён.");
+            Debug.LogWarning("[FoundationGenerator] Foundation is not generated or target object was destroyed.");
             return;
         }
 
-        if (cachedTopPointsLocal == null || cachedTopPointsLocal.Count < 3)
+        if (_cachedTopPointsLocal == null || _cachedTopPointsLocal.Count < 3)
+        {
             return;
+        }
 
-        Transform parent = foundationObject.transform.parent;
+        Transform parent = _foundationObject.transform.parent;
         List<Vector3> worldTopPoints = new List<Vector3>();
-        foreach (var localPt in cachedTopPointsLocal)
+        foreach (Vector3 localPt in _cachedTopPointsLocal)
+        {
             worldTopPoints.Add(parent.TransformPoint(localPt));
+        }
 
         RebuildMesh(worldTopPoints);
 
-        if (meshCollider != null)
+        if (_meshCollider != null)
         {
-            meshCollider.sharedMesh = foundationMesh;
-            meshCollider.convex = convexCollider;
-            meshCollider.enabled = isColliderEnabled;
+            _meshCollider.sharedMesh = _foundationMesh;
+            _meshCollider.convex = convexCollider;
+            _meshCollider.enabled = _isColliderEnabled;
         }
 
-        Debug.Log("[FoundationGenerator] Фундамент перестроен.");
+        Debug.Log("[FoundationGenerator] Foundation rebuilt.");
     }
 
-    public void SetColliderEnabled(bool enabled)
+    public void SetColliderEnabled(bool isEnabled)
     {
-        isColliderEnabled = enabled;
-        if (meshCollider != null)
-            meshCollider.enabled = enabled;
+        _isColliderEnabled = isEnabled;
+        if (_meshCollider != null)
+        {
+            _meshCollider.enabled = isEnabled;
+        }
     }
 
-    // ---- Публичные методы для внешней сетки ----
+    // ---- External Grid Methods ----
 
     public Bounds GetWorldBounds()
     {
-        if (foundationObject == null)
+        if (_foundationObject == null)
+        {
             return new Bounds(transform.position, Vector3.zero);
+        }
 
-        MeshFilter mf = foundationObject.GetComponent<MeshFilter>();
+        MeshFilter mf = _foundationObject.GetComponent<MeshFilter>();
         if (mf == null || mf.sharedMesh == null)
-            return new Bounds(foundationObject.transform.position, Vector3.zero);
+        {
+            return new Bounds(_foundationObject.transform.position, Vector3.zero);
+        }
 
-        Bounds lb = mf.sharedMesh.bounds;
-        Matrix4x4 m = foundationObject.transform.localToWorldMatrix;
-        Vector3 mn = lb.min, mx = lb.max;
-        Vector3[] c = new Vector3[8];
-        c[0] = m.MultiplyPoint3x4(new Vector3(mn.x, mn.y, mn.z));
-        c[1] = m.MultiplyPoint3x4(new Vector3(mx.x, mn.y, mn.z));
-        c[2] = m.MultiplyPoint3x4(new Vector3(mn.x, mx.y, mn.z));
-        c[3] = m.MultiplyPoint3x4(new Vector3(mx.x, mx.y, mn.z));
-        c[4] = m.MultiplyPoint3x4(new Vector3(mn.x, mn.y, mx.z));
-        c[5] = m.MultiplyPoint3x4(new Vector3(mx.x, mn.y, mx.z));
-        c[6] = m.MultiplyPoint3x4(new Vector3(mn.x, mx.y, mx.z));
-        c[7] = m.MultiplyPoint3x4(new Vector3(mx.x, mx.y, mx.z));
+        Bounds localBounds = mf.sharedMesh.bounds;
+        Matrix4x4 matrix = _foundationObject.transform.localToWorldMatrix;
+        Vector3 minBound = localBounds.min;
+        Vector3 maxBound = localBounds.max;
 
-        Bounds w = new Bounds(c[0], Vector3.zero);
-        for (int i = 1; i < 8; i++) w.Encapsulate(c[i]);
-        return w;
+        Vector3[] corners = new Vector3[8];
+        corners[0] = matrix.MultiplyPoint3x4(new Vector3(minBound.x, minBound.y, minBound.z));
+        corners[1] = matrix.MultiplyPoint3x4(new Vector3(maxBound.x, minBound.y, minBound.z));
+        corners[2] = matrix.MultiplyPoint3x4(new Vector3(minBound.x, maxBound.y, minBound.z));
+        corners[3] = matrix.MultiplyPoint3x4(new Vector3(maxBound.x, maxBound.y, minBound.z));
+        corners[4] = matrix.MultiplyPoint3x4(new Vector3(minBound.x, minBound.y, maxBound.z));
+        corners[5] = matrix.MultiplyPoint3x4(new Vector3(maxBound.x, minBound.y, maxBound.z));
+        corners[6] = matrix.MultiplyPoint3x4(new Vector3(minBound.x, maxBound.y, maxBound.z));
+        corners[7] = matrix.MultiplyPoint3x4(new Vector3(maxBound.x, maxBound.y, maxBound.z));
+
+        Bounds worldBounds = new Bounds(corners[0], Vector3.zero);
+        for (int i = 1; i < 8; i++)
+        {
+            worldBounds.Encapsulate(corners[i]);
+        }
+
+        return worldBounds;
     }
 
     public float GetFoundationTopWorldY()
     {
-        Bounds b = GetWorldBounds();
-        if (b.size.sqrMagnitude < 0.0001f)
-            return foundationObject != null ? foundationObject.transform.position.y : transform.position.y;
-        return b.max.y;
+        Bounds bounds = GetWorldBounds();
+        if (bounds.size.sqrMagnitude < 0.0001f)
+        {
+            return _foundationObject != null ? _foundationObject.transform.position.y : transform.position.y;
+        }
+
+        return bounds.max.y;
     }
 
-    // ---- Построение меша ----
+    // ---- Mesh Construction ----
 
     private void RebuildMesh(List<Vector3> worldTopPoints)
+    {
+        Mesh newMesh = CreateFoundationMesh(worldTopPoints, out _);
+
+        if (_foundationMesh != null)
+        {
+            DestroyImmediate(_foundationMesh);
+        }
+
+        _foundationMesh = newMesh;
+        if (_meshFilter != null)
+        {
+            _meshFilter.sharedMesh = _foundationMesh;
+        }
+    }
+
+    private void BuildAndAssignMesh(List<Vector3> localTopPoints, out List<Vector3> topPointsLocal)
+    {
+        int pointCount = localTopPoints.Count;
+        Transform modelTransform = _cachedBuilding.transform;
+        List<Vector3> worldTopPoints = new List<Vector3>(pointCount);
+
+        for (int i = 0; i < pointCount; i++)
+        {
+            worldTopPoints.Add(modelTransform.TransformPoint(localTopPoints[i]));
+        }
+
+        _foundationMesh = CreateFoundationMesh(worldTopPoints, out topPointsLocal);
+    }
+
+    private Mesh CreateFoundationMesh(List<Vector3> worldTopPoints, out List<Vector3> topPointsLocal)
     {
         int pointCount = worldTopPoints.Count;
         List<Vector3> vertices = new List<Vector3>();
@@ -161,8 +218,14 @@ public class FoundationGenerator : MonoBehaviour
         List<int> triangles = new List<int>();
 
         float topY = float.MaxValue;
-        foreach (var p in worldTopPoints)
-            if (p.y < topY) topY = p.y;
+        foreach (Vector3 point in worldTopPoints)
+        {
+            if (point.y < topY)
+            {
+                topY = point.y;
+            }
+        }
+
         topY += overlapOffset;
 
         Vector3[] topWorld = new Vector3[pointCount];
@@ -170,173 +233,91 @@ public class FoundationGenerator : MonoBehaviour
         for (int i = 0; i < pointCount; i++)
         {
             topWorld[i] = new Vector3(worldTopPoints[i].x, topY, worldTopPoints[i].z);
-            float groundHeight = GetGroundHeight(worldTopPoints[i]);
-            groundHeight += heightOffset;
+            float groundHeight = GetGroundHeight(worldTopPoints[i]) + heightOffset;
             float bottomY = Mathf.Clamp(groundHeight, topY - maxDepth, topY);
             bottomWorld[i] = new Vector3(worldTopPoints[i].x, bottomY, worldTopPoints[i].z);
         }
 
+        topPointsLocal = new List<Vector3>(pointCount);
         Vector3[] localTop = new Vector3[pointCount];
         Vector3[] localBottom = new Vector3[pointCount];
         for (int i = 0; i < pointCount; i++)
         {
-            localTop[i] = foundationObject.transform.InverseTransformPoint(topWorld[i]);
-            localBottom[i] = foundationObject.transform.InverseTransformPoint(bottomWorld[i]);
+            localTop[i] = _foundationObject.transform.InverseTransformPoint(topWorld[i]);
+            localBottom[i] = _foundationObject.transform.InverseTransformPoint(bottomWorld[i]);
+            topPointsLocal.Add(localTop[i]);
         }
 
         Vector3 center = Vector3.zero;
         for (int i = 0; i < pointCount; i++)
+        {
             center += localTop[i];
+        }
+
         center /= pointCount;
 
-        int startIndex = vertices.Count;
-        for (int i = 0; i < pointCount; i++)
-        {
-            vertices.Add(localTop[i]);
-            normals.Add(Vector3.up);
-        }
-        for (int i = 1; i < pointCount - 1; i++)
-        {
-            triangles.Add(startIndex + 0);
-            triangles.Add(startIndex + i + 1);
-            triangles.Add(startIndex + i);
-        }
-
-        startIndex = vertices.Count;
-        for (int i = 0; i < pointCount; i++)
-        {
-            vertices.Add(localBottom[i]);
-            normals.Add(Vector3.down);
-        }
-        for (int i = 1; i < pointCount - 1; i++)
-        {
-            triangles.Add(startIndex + 0);
-            triangles.Add(startIndex + i);
-            triangles.Add(startIndex + i + 1);
-        }
-
-        for (int i = 0; i < pointCount; i++)
-        {
-            int next = (i + 1) % pointCount;
-            Vector3 p0 = localTop[i];
-            Vector3 p1 = localBottom[i];
-            Vector3 p2 = localBottom[next];
-            Vector3 p3 = localTop[next];
-
-            Vector3 edge = p3 - p0;
-            Vector3 normal = Vector3.Cross(edge, Vector3.up).normalized;
-            if (normal == Vector3.zero) normal = Vector3.forward;
-
-            Vector3 mid = (p0 + p1 + p2 + p3) / 4f;
-            if (Vector3.Dot(normal, mid - center) < 0f)
-                normal = -normal;
-
-            startIndex = vertices.Count;
-            vertices.Add(p0);
-            vertices.Add(p1);
-            vertices.Add(p2);
-            vertices.Add(p3);
-            normals.Add(normal);
-            normals.Add(normal);
-            normals.Add(normal);
-            normals.Add(normal);
-
-            triangles.Add(startIndex + 0);
-            triangles.Add(startIndex + 2);
-            triangles.Add(startIndex + 1);
-            triangles.Add(startIndex + 0);
-            triangles.Add(startIndex + 3);
-            triangles.Add(startIndex + 2);
-        }
+        AddCapGeometry(vertices, normals, triangles, localTop, Vector3.up, true);
+        AddCapGeometry(vertices, normals, triangles, localBottom, Vector3.down, false);
+        AddSideWallsGeometry(vertices, normals, triangles, localTop, localBottom, center);
 
         if (flipNormals)
         {
             for (int i = 0; i < normals.Count; i++)
+            {
                 normals[i] = -normals[i];
+            }
         }
 
-        Mesh newMesh = new Mesh();
-        newMesh.vertices = vertices.ToArray();
-        newMesh.normals = normals.ToArray();
-        newMesh.triangles = triangles.ToArray();
-        newMesh.RecalculateBounds();
-
-        if (foundationMesh != null)
-            DestroyImmediate(foundationMesh);
-        foundationMesh = newMesh;
-        meshFilter.sharedMesh = foundationMesh;
+        Mesh mesh = new Mesh();
+        mesh.vertices = vertices.ToArray();
+        mesh.normals = normals.ToArray();
+        mesh.triangles = triangles.ToArray();
+        mesh.RecalculateBounds();
+        return mesh;
     }
 
-    private void BuildAndAssignMesh(List<Vector3> localTopPoints, out List<Vector3> topPointsLocal)
+    private void AddCapGeometry(
+        List<Vector3> vertices,
+        List<Vector3> normals,
+        List<int> triangles,
+        Vector3[] capPoints,
+        Vector3 normal,
+        bool isTopCap)
     {
-        int pointCount = localTopPoints.Count;
-        List<Vector3> vertices = new List<Vector3>();
-        List<Vector3> normals = new List<Vector3>();
-        List<int> triangles = new List<int>();
-
-        Transform modelTransform = cachedBuilding.transform;
-        Vector3[] worldTop = new Vector3[pointCount];
-        for (int i = 0; i < pointCount; i++)
-            worldTop[i] = modelTransform.TransformPoint(localTopPoints[i]);
-
-        float topY = float.MaxValue;
-        foreach (var p in worldTop)
-            if (p.y < topY) topY = p.y;
-        topY += overlapOffset;
-
-        Vector3[] topWorld = new Vector3[pointCount];
-        Vector3[] bottomWorld = new Vector3[pointCount];
-        for (int i = 0; i < pointCount; i++)
-        {
-            topWorld[i] = new Vector3(worldTop[i].x, topY, worldTop[i].z);
-            float groundHeight = GetGroundHeight(worldTop[i]);
-            groundHeight += heightOffset;
-            float bottomY = Mathf.Clamp(groundHeight, topY - maxDepth, topY);
-            bottomWorld[i] = new Vector3(worldTop[i].x, bottomY, worldTop[i].z);
-        }
-
-        topPointsLocal = new List<Vector3>();
-        for (int i = 0; i < pointCount; i++)
-            topPointsLocal.Add(foundationObject.transform.InverseTransformPoint(topWorld[i]));
-
-        Vector3[] localTop = new Vector3[pointCount];
-        Vector3[] localBottom = new Vector3[pointCount];
-        for (int i = 0; i < pointCount; i++)
-        {
-            localTop[i] = foundationObject.transform.InverseTransformPoint(topWorld[i]);
-            localBottom[i] = foundationObject.transform.InverseTransformPoint(bottomWorld[i]);
-        }
-
-        Vector3 center = Vector3.zero;
-        for (int i = 0; i < pointCount; i++)
-            center += localTop[i];
-        center /= pointCount;
-
+        int pointCount = capPoints.Length;
         int startIndex = vertices.Count;
+
         for (int i = 0; i < pointCount; i++)
         {
-            vertices.Add(localTop[i]);
-            normals.Add(Vector3.up);
-        }
-        for (int i = 1; i < pointCount - 1; i++)
-        {
-            triangles.Add(startIndex + 0);
-            triangles.Add(startIndex + i + 1);
-            triangles.Add(startIndex + i);
+            vertices.Add(capPoints[i]);
+            normals.Add(normal);
         }
 
-        startIndex = vertices.Count;
-        for (int i = 0; i < pointCount; i++)
-        {
-            vertices.Add(localBottom[i]);
-            normals.Add(Vector3.down);
-        }
         for (int i = 1; i < pointCount - 1; i++)
         {
-            triangles.Add(startIndex + 0);
-            triangles.Add(startIndex + i);
-            triangles.Add(startIndex + i + 1);
+            triangles.Add(startIndex);
+            if (isTopCap)
+            {
+                triangles.Add(startIndex + i + 1);
+                triangles.Add(startIndex + i);
+            }
+            else
+            {
+                triangles.Add(startIndex + i);
+                triangles.Add(startIndex + i + 1);
+            }
         }
+    }
+
+    private void AddSideWallsGeometry(
+        List<Vector3> vertices,
+        List<Vector3> normals,
+        List<int> triangles,
+        Vector3[] localTop,
+        Vector3[] localBottom,
+        Vector3 center)
+    {
+        int pointCount = localTop.Length;
 
         for (int i = 0; i < pointCount; i++)
         {
@@ -347,71 +328,76 @@ public class FoundationGenerator : MonoBehaviour
             Vector3 p3 = localTop[next];
 
             Vector3 edge = p3 - p0;
-            Vector3 normal = Vector3.Cross(edge, Vector3.up).normalized;
-            if (normal == Vector3.zero) normal = Vector3.forward;
+            Vector3 wallNormal = Vector3.Cross(edge, Vector3.up).normalized;
+            if (wallNormal == Vector3.zero)
+            {
+                wallNormal = Vector3.forward;
+            }
 
             Vector3 mid = (p0 + p1 + p2 + p3) / 4f;
-            if (Vector3.Dot(normal, mid - center) < 0f)
-                normal = -normal;
+            if (Vector3.Dot(wallNormal, mid - center) < 0f)
+            {
+                wallNormal = -wallNormal;
+            }
 
-            startIndex = vertices.Count;
+            int startIndex = vertices.Count;
             vertices.Add(p0);
             vertices.Add(p1);
             vertices.Add(p2);
             vertices.Add(p3);
-            normals.Add(normal);
-            normals.Add(normal);
-            normals.Add(normal);
-            normals.Add(normal);
 
-            triangles.Add(startIndex + 0);
+            for (int n = 0; n < 4; n++)
+            {
+                normals.Add(wallNormal);
+            }
+
+            triangles.Add(startIndex);
             triangles.Add(startIndex + 2);
             triangles.Add(startIndex + 1);
-            triangles.Add(startIndex + 0);
+            triangles.Add(startIndex);
             triangles.Add(startIndex + 3);
             triangles.Add(startIndex + 2);
         }
-
-        if (flipNormals)
-        {
-            for (int i = 0; i < normals.Count; i++)
-                normals[i] = -normals[i];
-        }
-
-        foundationMesh = new Mesh();
-        foundationMesh.vertices = vertices.ToArray();
-        foundationMesh.normals = normals.ToArray();
-        foundationMesh.triangles = triangles.ToArray();
-        foundationMesh.RecalculateBounds();
     }
 
-    // ---- Вспомогательные методы ----
+    // ---- Helpers ----
 
     private List<Vector3> GetBoundsPointsLocal(GameObject obj, float shrink)
     {
         Bounds localBounds = GetLocalBounds(obj);
         if (localBounds.size == Vector3.zero)
+        {
             return new List<Vector3>();
+        }
 
         Vector3 center = localBounds.center;
         Vector3 size = localBounds.size * (1f - shrink);
-        if (size.x < 0.01f) size.x = 0.01f;
-        if (size.z < 0.01f) size.z = 0.01f;
+        if (size.x < 0.01f)
+        {
+            size.x = 0.01f;
+        }
 
-        float minX = center.x - size.x / 2;
-        float maxX = center.x + size.x / 2;
-        float minZ = center.z - size.z / 2;
-        float maxZ = center.z + size.z / 2;
+        if (size.z < 0.01f)
+        {
+            size.z = 0.01f;
+        }
+
+        float minX = center.x - size.x / 2f;
+        float maxX = center.x + size.x / 2f;
+        float minZ = center.z - size.z / 2f;
+        float maxZ = center.z + size.z / 2f;
         float y = localBounds.min.y;
 
         List<Vector3> points = new List<Vector3>();
-        float perimeter = 2 * (size.x + size.z);
+        float perimeter = 2f * (size.x + size.z);
         int segments = Mathf.Max(4, Mathf.CeilToInt(perimeter / resolution));
 
         for (int i = 0; i < segments; i++)
         {
             float t = (float)i / segments;
-            float x, z;
+            float x;
+            float z;
+
             if (t < 0.25f)
             {
                 float localT = t / 0.25f;
@@ -436,60 +422,72 @@ public class FoundationGenerator : MonoBehaviour
                 x = minX;
                 z = Mathf.Lerp(maxZ, minZ, localT);
             }
+
             points.Add(new Vector3(x, y, z));
         }
+
         return points;
     }
 
     private Bounds GetLocalBounds(GameObject obj)
     {
         Renderer[] renderers = obj.GetComponentsInChildren<Renderer>();
-        if (renderers.Length == 0) return new Bounds(Vector3.zero, Vector3.one);
+        if (renderers.Length == 0)
+        {
+            return new Bounds(Vector3.zero, Vector3.one);
+        }
 
         Bounds localBounds = new Bounds();
-        bool first = true;
-        foreach (var r in renderers)
+        bool isFirst = true;
+
+        foreach (Renderer r in renderers)
         {
             Vector3 localCenter = obj.transform.InverseTransformPoint(r.bounds.center);
             Vector3 localSize = obj.transform.InverseTransformVector(r.bounds.size);
             Bounds localB = new Bounds(localCenter, localSize);
-            if (first)
+
+            if (isFirst)
             {
                 localBounds = localB;
-                first = false;
+                isFirst = false;
             }
             else
             {
                 localBounds.Encapsulate(localB);
             }
         }
+
         return localBounds;
     }
 
     private float GetGroundHeight(Vector3 worldPos)
     {
-        if (useTerrainIfAvailable && cachedTerrain != null && (groundLayer & (1 << cachedTerrain.gameObject.layer)) != 0)
+        if (useTerrainIfAvailable && _cachedTerrain != null && (groundLayer & (1 << _cachedTerrain.gameObject.layer)) != 0)
         {
-            return cachedTerrain.SampleHeight(new Vector3(worldPos.x, 0, worldPos.z));
+            return _cachedTerrain.SampleHeight(new Vector3(worldPos.x, 0f, worldPos.z));
         }
 
-        RaycastHit hit;
-        if (Physics.Raycast(new Vector3(worldPos.x, 1000, worldPos.z), Vector3.down, out hit, Mathf.Infinity, groundLayer))
+        if (Physics.Raycast(new Vector3(worldPos.x, 1000f, worldPos.z), Vector3.down, out RaycastHit hit, Mathf.Infinity, groundLayer))
         {
             return hit.point.y;
         }
-        else
-        {
-            return worldPos.y;
-        }
+
+        return worldPos.y;
     }
 
     private List<Vector3> OrderPointsOnPerimeter(List<Vector3> points)
     {
-        if (points.Count < 3) return points;
+        if (points.Count < 3)
+        {
+            return points;
+        }
 
         Vector3 center = Vector3.zero;
-        foreach (var p in points) center += p;
+        foreach (Vector3 point in points)
+        {
+            center += point;
+        }
+
         center /= points.Count;
 
         points.Sort((a, b) =>

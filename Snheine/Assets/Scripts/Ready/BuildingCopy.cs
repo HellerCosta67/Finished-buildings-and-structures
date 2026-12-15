@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -7,6 +6,9 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.InputSystem;
 #endif
 
+/// <summary>
+/// Контроллер клонирования удерживаемого здания по нажатию кнопки на VR-контроллере или клавиатуре.
+/// </summary>
 public class SimpleButtonBuildingClonerVR : MonoBehaviour
 {
     [Header("Связь с контроллером размещения")]
@@ -44,16 +46,15 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
     public float cloneCooldown = 0.25f;
 
     private GameObject _activeHeldBuilding;
-    private bool _multiPlaceActive;
+    private bool _isMultiPlaceActive;
     private float _lastCloneTime = -10f;
 
-    private bool _prevClonePressed;
-    private bool _prevCancelPressed;
+    private bool _wasClonePressed;
+    private bool _wasCancelPressed;
 
     private void Awake()
     {
-        if (placementController == null)
-            placementController = FindFirstObjectByType<FixedPlacementController>();
+        EnsurePlacementController();
     }
 
     private void OnEnable()
@@ -74,69 +75,110 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
 
     private void Update()
     {
-        if (placementController == null)
-            placementController = FindFirstObjectByType<FixedPlacementController>();
+        EnsurePlacementController();
+        UpdateHeldBuildingState();
 
+        ReadButtonEdges(out bool isCloneDown, out bool isCancelDown);
+
+        if (isCancelDown)
+        {
+            ResetMultiPlaceState();
+            return;
+        }
+
+        if (CanSpawnClone(isCloneDown))
+        {
+            SpawnViaCanvasFlow(_activeHeldBuilding);
+            _lastCloneTime = Time.time;
+        }
+    }
+
+    private void EnsurePlacementController()
+    {
+        if (placementController == null)
+        {
+            placementController = FindFirstObjectByType<FixedPlacementController>();
+        }
+    }
+
+    private void UpdateHeldBuildingState()
+    {
         GameObject heldNow = DetectAnyHeldBuilding();
 
         if (heldNow != null && heldNow != _activeHeldBuilding)
         {
             _activeHeldBuilding = heldNow;
-            _multiPlaceActive = true;
+            _isMultiPlaceActive = true;
         }
-        else if (heldNow == null && !_multiPlaceActive)
+        else if (heldNow == null && !_isMultiPlaceActive)
         {
             _activeHeldBuilding = null;
         }
+    }
 
-        ReadButtonEdges(out bool clonePressedThisFrame, out bool cancelPressedThisFrame);
+    private void ResetMultiPlaceState()
+    {
+        _isMultiPlaceActive = false;
+        _activeHeldBuilding = null;
+    }
 
-        if (cancelPressedThisFrame)
-        {
-            _multiPlaceActive = false;
-            _activeHeldBuilding = null;
-            return;
-        }
-
-        if (_multiPlaceActive && _activeHeldBuilding != null && clonePressedThisFrame)
-        {
-            if (Time.time - _lastCloneTime >= cloneCooldown)
-            {
-                SpawnViaCanvasFlow(_activeHeldBuilding);
-                _lastCloneTime = Time.time;
-            }
-        }
+    private bool CanSpawnClone(bool isCloneDown)
+    {
+        return _isMultiPlaceActive
+            && _activeHeldBuilding != null
+            && isCloneDown
+            && Time.time - _lastCloneTime >= cloneCooldown;
     }
 
     private GameObject DetectAnyHeldBuilding()
     {
-        XRBaseInteractor[] interactors = FindObjectsByType<XRBaseInteractor>(FindObjectsSortMode.None);
-        foreach (var interactor in interactors)
+        GameObject selectedByInteractor = FindSelectedFromInteractors();
+        if (selectedByInteractor != null)
         {
-            if (interactor == null || interactor.interactablesSelected == null)
-                continue;
-
-            foreach (var interactable in interactor.interactablesSelected)
-            {
-                if (interactable is Component comp && comp != null)
-                    return comp.gameObject;
-            }
+            return selectedByInteractor;
         }
 
-        XRGrabInteractable[] grabbables = FindObjectsByType<XRGrabInteractable>(FindObjectsSortMode.None);
-        foreach (var grab in grabbables)
+        return FindSelectedFromGrabbables();
+    }
+
+    private GameObject FindSelectedFromInteractors()
+    {
+        XRBaseInteractor[] interactors = FindObjectsByType<XRBaseInteractor>(FindObjectsSortMode.None);
+
+        foreach (XRBaseInteractor interactor in interactors)
         {
-            if (grab != null && grab.isSelected)
-                return grab.gameObject;
+            if (interactor == null || interactor.interactablesSelected == null)
+            {
+                continue;
+            }
+
+            foreach (IXRSelectInteractable interactable in interactor.interactablesSelected)
+            {
+                if (interactable is Component component && component != null)
+                {
+                    return component.gameObject;
+                }
+            }
         }
 
         return null;
     }
 
-    /// <summary>
-    /// Находит индекс здания в ModelRegistry и вызывает тот же метод FixedPlacementController.SpawnModelAtFixedPoint,
-    /// что используется при спавне из канваса.
-    /// </summary>
+    private GameObject FindSelectedFromGrabbables()
+    {
+        XRGrabInteractable[] grabbables = FindObjectsByType<XRGrabInteractable>(FindObjectsSortMode.None);
+
+        foreach (XRGrabInteractable grab in grabbables)
+        {
+            if (grab != null && grab.isSelected)
+            {
+                return grab.gameObject;
+            }
+        }
+
+        return null;
+    }
+
     private void SpawnViaCanvasFlow(GameObject heldBuilding)
     {
         if (placementController == null)
@@ -166,31 +208,63 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
     {
         string cleanName = NormalizeBuildingName(heldBuilding.name);
 
-        // 1. Точное совпадение по имени (с учётом _Template / (Clone) / _Copy)
-        for (int i = 0; i < registry.buildingPrefabs.Count; i++)
+        int exactMatchIndex = FindExactMatchIndex(cleanName, registry);
+        if (exactMatchIndex >= 0)
         {
-            GameObject candidate = registry.GetPrefab(i);
-            if (candidate == null) continue;
-
-            if (NormalizeBuildingName(candidate.name) == cleanName)
-                return i;
+            return exactMatchIndex;
         }
 
-        // 2. Частичное совпадение, если имя модели содержит имя префаба или наоборот
+        int partialMatchIndex = FindPartialMatchIndex(cleanName, registry);
+        if (partialMatchIndex >= 0)
+        {
+            return partialMatchIndex;
+        }
+
+        return GetFallbackSavedIndex(registry);
+    }
+
+    private int FindExactMatchIndex(string cleanName, ModelRegistry registry)
+    {
         for (int i = 0; i < registry.buildingPrefabs.Count; i++)
         {
             GameObject candidate = registry.GetPrefab(i);
-            if (candidate == null) continue;
+            if (candidate == null)
+            {
+                continue;
+            }
 
-            string candClean = NormalizeBuildingName(candidate.name);
-            if (!string.IsNullOrEmpty(candClean) &&
-                (cleanName.Contains(candClean) || candClean.Contains(cleanName)))
+            if (NormalizeBuildingName(candidate.name) == cleanName)
             {
                 return i;
             }
         }
 
-        // 3. Запасной вариант: если недавно сохранялось здание в редакторе
+        return -1;
+    }
+
+    private int FindPartialMatchIndex(string cleanName, ModelRegistry registry)
+    {
+        for (int i = 0; i < registry.buildingPrefabs.Count; i++)
+        {
+            GameObject candidate = registry.GetPrefab(i);
+            if (candidate == null)
+            {
+                continue;
+            }
+
+            string candidateCleanName = NormalizeBuildingName(candidate.name);
+            if (!string.IsNullOrEmpty(candidateCleanName) &&
+                (cleanName.Contains(candidateCleanName) || candidateCleanName.Contains(cleanName)))
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    private int GetFallbackSavedIndex(ModelRegistry registry)
+    {
         if (placementController.buildingEditor != null &&
             placementController.buildingEditor.LastSavedIndex >= 0 &&
             placementController.buildingEditor.LastSavedIndex < registry.buildingPrefabs.Count)
@@ -204,7 +278,9 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
     private string NormalizeBuildingName(string rawName)
     {
         if (string.IsNullOrEmpty(rawName))
+        {
             return string.Empty;
+        }
 
         return rawName
             .Replace("(Clone)", "")
@@ -214,66 +290,85 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
             .Trim();
     }
 
-    private void ReadButtonEdges(out bool cloneDown, out bool cancelDown)
+    private void ReadButtonEdges(out bool isCloneDown, out bool isCancelDown)
     {
-        bool cloneNow = IsLeftXPressed();
-        bool cancelNow = IsCancelPressed();
+        bool isCloneNow = IsLeftXPressed();
+        bool isCancelNow = IsCancelPressed();
 
-        cloneDown = cloneNow && !_prevClonePressed;
-        cancelDown = cancelNow && !_prevCancelPressed;
+        isCloneDown = isCloneNow && !_wasClonePressed;
+        isCancelDown = isCancelNow && !_wasCancelPressed;
 
-        _prevClonePressed = cloneNow;
-        _prevCancelPressed = cancelNow;
+        _wasClonePressed = isCloneNow;
+        _wasCancelPressed = isCancelNow;
     }
 
     private bool IsLeftXPressed()
     {
-        bool pressed = false;
+        bool isPressed = false;
 
 #if ENABLE_INPUT_SYSTEM
         if (leftXButtonAction.action != null && leftXButtonAction.action.enabled)
-            pressed |= leftXButtonAction.action.IsPressed();
+        {
+            isPressed |= leftXButtonAction.action.IsPressed();
+        }
 #endif
 
         if (cloneFallbackKey != KeyCode.None && Input.GetKey(cloneFallbackKey))
-            pressed = true;
+        {
+            isPressed = true;
+        }
 
         if (cloneKeyboardKey != KeyCode.None && Input.GetKey(cloneKeyboardKey))
-            pressed = true;
+        {
+            isPressed = true;
+        }
 
         if (!string.IsNullOrEmpty(cloneInputAxisButton) && Input.GetButton(cloneInputAxisButton))
-            pressed = true;
+        {
+            isPressed = true;
+        }
 
-        UnityEngine.XR.InputDevice leftDev = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-        if (leftDev.isValid && leftDev.TryGetFeatureValue(UnityEngine.XR.CommonUsages.primaryButton, out bool xPressed) && xPressed)
-            pressed = true;
+        if (IsXrNodeButtonPressed(XRNode.LeftHand, UnityEngine.XR.CommonUsages.primaryButton))
+        {
+            isPressed = true;
+        }
 
-        return pressed;
+        return isPressed;
     }
 
     private bool IsCancelPressed()
     {
-        bool pressed = false;
+        bool isPressed = false;
 
 #if ENABLE_INPUT_SYSTEM
         if (buttonBAction.action != null && buttonBAction.action.enabled)
-            pressed |= buttonBAction.action.IsPressed();
+        {
+            isPressed |= buttonBAction.action.IsPressed();
+        }
 #endif
 
         if (cancelFallbackKey != KeyCode.None && Input.GetKey(cancelFallbackKey))
-            pressed = true;
+        {
+            isPressed = true;
+        }
 
         if (!string.IsNullOrEmpty(cancelInputAxisButton) && Input.GetButton(cancelInputAxisButton))
-            pressed = true;
+        {
+            isPressed = true;
+        }
 
-        UnityEngine.XR.InputDevice leftDev = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-        if (leftDev.isValid && leftDev.TryGetFeatureValue(UnityEngine.XR.CommonUsages.secondaryButton, out bool lb) && lb)
-            pressed = true;
+        if (IsXrNodeButtonPressed(XRNode.LeftHand, UnityEngine.XR.CommonUsages.secondaryButton) ||
+            IsXrNodeButtonPressed(XRNode.RightHand, UnityEngine.XR.CommonUsages.secondaryButton))
+        {
+            isPressed = true;
+        }
 
-        UnityEngine.XR.InputDevice rightDev = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
-        if (rightDev.isValid && rightDev.TryGetFeatureValue(UnityEngine.XR.CommonUsages.secondaryButton, out bool rb) && rb)
-            pressed = true;
+        return isPressed;
+    }
 
-        return pressed;
+    private bool IsXrNodeButtonPressed(XRNode node, InputFeatureUsage<bool> buttonUsage)
+    {
+        UnityEngine.XR.InputDevice device = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(node);
+        return device.isValid && device.TryGetFeatureValue(buttonUsage, out bool isPressed) && isPressed;
     }
 }

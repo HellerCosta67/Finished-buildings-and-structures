@@ -3,75 +3,96 @@ using UnityEngine.UI;
 
 public class FinishButton : MonoBehaviour
 {
-    [Tooltip("Индекс материала (0, 1, 2...)")]
+    [Tooltip("Material index (0, 1, 2...).")]
     public int materialIndex;
 
-    [Header("Визуализация выбора")]
+    [Header("Selection Visuals")]
     public GameObject selectionHighlight;
 
-    [Tooltip("RawImage самой кнопки (вместо обычного Image)")]
+    [Tooltip("RawImage on the button instead of a standard Image.")]
     public RawImage buttonImage;
 
-    private BuildingEditorUI uiManager;
+    private BuildingEditorUI _uiManager;
 
     public void Setup(int index, BuildingEditorUI manager)
     {
-        // Включаем кнопку обратно, если она была скрыта
         gameObject.SetActive(true);
 
         materialIndex = index;
-        uiManager = manager;
+        _uiManager = manager;
 
-        Button btn = GetComponent<Button>();
-        if (btn != null)
+        Button button = GetComponent<Button>();
+        if (button != null)
         {
-            btn.interactable = true; // делаем кликабельной
-            btn.onClick.RemoveAllListeners();
-            btn.onClick.AddListener(OnClick);
+            button.interactable = true;
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(HandleClick);
         }
 
-        // Сбрасываем выделение
         SetSelected(false);
     }
 
-    private void OnClick()
+    private void HandleClick()
     {
-        if (uiManager != null)
+        if (_uiManager != null)
         {
-            uiManager.SelectFinishByIndex(materialIndex);
+            _uiManager.SelectFinishByIndex(materialIndex);
         }
     }
 
     public void SetSelected(bool isSelected)
     {
         if (selectionHighlight != null)
+        {
             selectionHighlight.SetActive(isSelected);
+        }
 
         transform.localScale = isSelected ? Vector3.one * 1.1f : Vector3.one;
     }
 
-    public void SetPreviewColor(Material mat)
+    public void SetPreviewColor(Material material)
     {
-        if (buttonImage != null && mat != null)
+        if (buttonImage == null || material == null)
         {
-            Texture tex = null;
-            if (mat.HasProperty("_BaseMap"))
-                tex = mat.GetTexture("_BaseMap"); 
-            else if (mat.HasProperty("_MainTex"))
-                tex = mat.GetTexture("_MainTex"); 
-
-            if (tex != null)
-                buttonImage.texture = tex;
-
-            if (mat.HasProperty("_Color"))
-                buttonImage.color = mat.color;
-            else if (mat.HasProperty("_BaseColor"))
-                buttonImage.color = mat.GetColor("_BaseColor");
+            return;
         }
+
+        ApplyPreviewTexture(material);
+        ApplyPreviewTint(material);
     }
 
     public void HideButton()
     {
         gameObject.SetActive(false);
+    }
+
+    private void ApplyPreviewTexture(Material material)
+    {
+        Texture previewTexture = null;
+        if (material.HasProperty("_BaseMap"))
+        {
+            previewTexture = material.GetTexture("_BaseMap");
+        }
+        else if (material.HasProperty("_MainTex"))
+        {
+            previewTexture = material.GetTexture("_MainTex");
+        }
+
+        if (previewTexture != null)
+        {
+            buttonImage.texture = previewTexture;
+        }
+    }
+
+    private void ApplyPreviewTint(Material material)
+    {
+        if (material.HasProperty("_Color"))
+        {
+            buttonImage.color = material.color;
+        }
+        else if (material.HasProperty("_BaseColor"))
+        {
+            buttonImage.color = material.GetColor("_BaseColor");
+        }
     }
 }

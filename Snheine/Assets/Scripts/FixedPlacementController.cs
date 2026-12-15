@@ -6,108 +6,96 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class FixedPlacementController : MonoBehaviour
 {
-    [Header("Настройки")]
+    [Header("Settings")]
     public ModelRegistry registry;
 
-    [Header("Фундамент (шаблон)")]
+    [Header("Foundation Template")]
     public FoundationGenerator foundationTemplate;
 
-    [Header("Управление")]
+    [Header("Controls")]
     public string deleteButton = "XRI_Right_SecondaryButton";
     public string menuToggleButton = "XRI_Left_SecondaryButton";
     public GameObject buildingMenuCanvas;
     public Transform canvasPositionTarget;
 
-    [Header("Настройки отображения меню")]
+    [Header("Menu Display")]
     public float menuDistance = 2.5f;
-    public Vector3 menuOffset = new Vector3(0, 0.3f, 0);
+    public Vector3 menuOffset = new Vector3(0f, 0.3f, 0f);
 
-    [Header("Физика и слои")]
+    [Header("Physics and Layers")]
     public LayerMask groundLayer = ~0;
     public LayerMask playerLayer = 0;
     public int buildingLayer = 0;
 
-    [Header("Вращение здания (шаг)")]
+    [Header("Stepped Rotation")]
     public float rotationStepDegrees = 90f;
     public float rotationStepCooldown = 0.2f;
     [Range(0f, 1f)]
     public float rotationDeadZone = 0.15f;
 
-    [Header("Сетка (превью до размещения)")]
+    [Header("Placement Grid")]
     public bool snapToNeighborGrid = true;
     public float snapRadius = 1f;
     public bool snapRadiusScalesWithBuilding = true;
 
-    [Tooltip("Шаг сетки в метрах. 1 = здание можно ставить каждые 1 м.")]
+    [Tooltip("Grid step in meters. 1 = building can be placed every 1 m.")]
     public float gridStep = 1f;
 
-    [Tooltip("Дополнительно притягивать к границе фундамента соседа (вплотную + зазор).")]
+    [Tooltip("Also snap to neighbor foundation edge (+ gap).")]
     public bool alsoSnapToFoundationEdge = true;
 
-    [Tooltip("Зазор при примыкании к границе фундамента.")]
+    [Tooltip("Gap when snapping to a neighbor foundation edge.")]
     public float gridGap = 0f;
 
-    [Header("Выравнивание верха фундамента (мягкое)")]
+    [Header("Foundation Top Alignment")]
     public bool alignFoundationTop = true;
     public float heightSnapThreshold = 0.4f;
 
-    [Header("Внешний вид сетки")]
+    [Header("Grid Appearance")]
     public bool showGrid = true;
     public Color gridColor = new Color(0.2f, 0.8f, 1f, 0.6f);
     public float gridLineWidth = 0.02f;
     public int gridLinesEachSide = 4;
 
-    [Header("Редактор зданий")]
+    [Header("Building Editor")]
     public BuildingEditorManager buildingEditor;
 
-    [Header("Принудительный захват в руку")]
+    [Header("Forced Hand Grab")]
     public XRInteractionManager interactionManager;
     public NearFarInteractor handInteractor;
 
-    private List<GameObject> spawnedModels = new List<GameObject>();
+    private readonly List<GameObject> _spawnedModels = new List<GameObject>();
 
-    private GameObject currentGrabbedModel = null;
-    private Rigidbody currentGrabbedRigidbody = null;
-    private int selectedPrefabIndex = -1;
+    private GameObject _currentGrabbedModel;
+    private Rigidbody _currentGrabbedRigidbody;
+    private int _selectedPrefabIndex = -1;
 
-    private Vector3 originalCanvasScale;
-    private Quaternion originalCanvasRotation;
+    private Vector3 _originalCanvasScale;
+    private Quaternion _originalCanvasRotation;
 
-    private float lastRotationTime = -10f;
+    private float _lastRotationTime = -10f;
 
-    private GameObject gridRoot;
-    private LineRenderer[] gridLines;
-    private Material gridMaterial;
+    private GameObject _gridRoot;
+    private LineRenderer[] _gridLines;
+    private Material _gridMaterial;
 
-    void Start()
+    private void Start()
     {
-        if (registry == null) Debug.LogError("[FixedPlacementController] registry не назначен!");
-
-        int terrainLayer = GetLayerFromMask(groundLayer);
-        if (terrainLayer >= 0) Physics.IgnoreLayerCollision(buildingLayer, terrainLayer, false);
-        Physics.IgnoreLayerCollision(buildingLayer, buildingLayer, false);
-
-        int pLayer = GetLayerFromMask(playerLayer);
-        if (pLayer >= 0) Physics.IgnoreLayerCollision(buildingLayer, pLayer, true);
-
-        if (buildingMenuCanvas != null)
+        if (registry == null)
         {
-            originalCanvasScale = buildingMenuCanvas.transform.localScale;
-            originalCanvasRotation = buildingMenuCanvas.transform.rotation;
-            buildingMenuCanvas.SetActive(false);
-
-            Canvas canvas = buildingMenuCanvas.GetComponent<Canvas>();
-            if (canvas != null) canvas.renderMode = RenderMode.WorldSpace;
+            Debug.LogError("[FixedPlacementController] Registry is not assigned.");
         }
 
-        gridMaterial = CreateGridMaterial();
+        ConfigureLayerCollisions();
+        InitializeMenuCanvas();
+        _gridMaterial = CreateGridMaterial();
     }
 
-    void Update()
+    private void Update()
     {
-        if (currentGrabbedRigidbody != null)
+        if (_currentGrabbedRigidbody != null)
         {
-            currentGrabbedRigidbody.WakeUp();
+            _currentGrabbedRigidbody.WakeUp();
             UpdateSnapPreview();
         }
         else
@@ -116,48 +104,104 @@ public class FixedPlacementController : MonoBehaviour
         }
 
         if (Input.GetButtonDown(deleteButton) || Input.GetKeyDown(KeyCode.JoystickButton2))
+        {
             DeleteGrabbedModel();
+        }
 
         if (Input.GetButtonDown(menuToggleButton) || Input.GetKeyDown(KeyCode.JoystickButton3))
+        {
             ToggleMenu();
+        }
 
         RotateGrabbedModel();
     }
 
-    // ---------------- Вращение шагами ----------------
+    // ---------------- Initialization ----------------
+
+    private void ConfigureLayerCollisions()
+    {
+        int terrainLayer = GetLayerFromMask(groundLayer);
+        if (terrainLayer >= 0)
+        {
+            Physics.IgnoreLayerCollision(buildingLayer, terrainLayer, false);
+        }
+
+        Physics.IgnoreLayerCollision(buildingLayer, buildingLayer, false);
+
+        int pLayer = GetLayerFromMask(playerLayer);
+        if (pLayer >= 0)
+        {
+            Physics.IgnoreLayerCollision(buildingLayer, pLayer, true);
+        }
+    }
+
+    private void InitializeMenuCanvas()
+    {
+        if (buildingMenuCanvas == null)
+        {
+            return;
+        }
+
+        _originalCanvasScale = buildingMenuCanvas.transform.localScale;
+        _originalCanvasRotation = buildingMenuCanvas.transform.rotation;
+        buildingMenuCanvas.SetActive(false);
+
+        Canvas canvas = buildingMenuCanvas.GetComponent<Canvas>();
+        if (canvas != null)
+        {
+            canvas.renderMode = RenderMode.WorldSpace;
+        }
+    }
+
+    // ---------------- Stepped Rotation ----------------
 
     private void RotateGrabbedModel()
     {
-        if (currentGrabbedModel == null || currentGrabbedRigidbody == null) return;
-        if (Time.time - lastRotationTime < rotationStepCooldown) return;
+        if (_currentGrabbedModel == null || _currentGrabbedRigidbody == null)
+        {
+            return;
+        }
+
+        if (Time.time - _lastRotationTime < rotationStepCooldown)
+        {
+            return;
+        }
 
         float input = Input.GetAxisRaw("XRI_Right_Primary2DAxis_Horizontal");
         if (Mathf.Abs(input) < rotationDeadZone)
+        {
             input = Input.GetAxisRaw("Horizontal");
+        }
 
-        if (Mathf.Abs(input) < rotationDeadZone) return;
+        if (Mathf.Abs(input) < rotationDeadZone)
+        {
+            return;
+        }
 
         float direction = Mathf.Sign(input);
         Quaternion deltaRotation = Quaternion.Euler(0f, rotationStepDegrees * direction, 0f);
-        currentGrabbedRigidbody.MoveRotation(currentGrabbedRigidbody.rotation * deltaRotation);
-        lastRotationTime = Time.time;
+        _currentGrabbedRigidbody.MoveRotation(_currentGrabbedRigidbody.rotation * deltaRotation);
+        _lastRotationTime = Time.time;
     }
 
-    // ---------------- Прямой Снап (без призрака) ----------------
+    // ---------------- Direct Snapping ----------------
 
     private void UpdateSnapPreview()
     {
-        if (currentGrabbedModel == null) return;
+        if (_currentGrabbedModel == null)
+        {
+            return;
+        }
 
-        FoundationGenerator fg = currentGrabbedModel.GetComponent<FoundationGenerator>();
-        if (fg == null)
+        FoundationGenerator foundation = _currentGrabbedModel.GetComponent<FoundationGenerator>();
+        if (foundation == null)
         {
             HidePreview();
             return;
         }
 
-        float extraRadius = snapRadiusScalesWithBuilding ? GetFoundationDiagonal(fg) : 0f;
-        FoundationGenerator neighbor = FindNearestPlacedNeighbor(currentGrabbedModel, extraRadius);
+        float extraRadius = snapRadiusScalesWithBuilding ? GetFoundationDiagonal(foundation) : 0f;
+        FoundationGenerator neighbor = FindNearestPlacedNeighbor(_currentGrabbedModel, extraRadius);
 
         if (neighbor == null)
         {
@@ -165,14 +209,15 @@ public class FixedPlacementController : MonoBehaviour
             return;
         }
 
-        if (ComputeSnapTarget(currentGrabbedModel, fg, neighbor, out Vector3 targetPos, out Quaternion targetRot))
+        if (TryComputeSnapTarget(_currentGrabbedModel, foundation, neighbor, out Vector3 targetPos, out Quaternion targetRot))
         {
-            // Устанавливаем позицию и вращение самого объекта напрямую
-            currentGrabbedModel.transform.position = targetPos;
-            currentGrabbedModel.transform.rotation = targetRot;
+            _currentGrabbedModel.transform.position = targetPos;
+            _currentGrabbedModel.transform.rotation = targetRot;
 
             if (showGrid)
-                UpdateGrid(neighbor, fg, targetPos.y);
+            {
+                UpdateGrid(neighbor, foundation, targetPos.y);
+            }
         }
         else
         {
@@ -182,54 +227,54 @@ public class FixedPlacementController : MonoBehaviour
 
     private void HidePreview()
     {
-        if (gridRoot != null && gridRoot.activeSelf) gridRoot.SetActive(false);
+        if (_gridRoot != null && _gridRoot.activeSelf)
+        {
+            _gridRoot.SetActive(false);
+        }
     }
 
-    private bool ComputeSnapTarget(GameObject model, FoundationGenerator fg, FoundationGenerator neighbor,
-        out Vector3 targetPos, out Quaternion targetRot)
+    private bool TryComputeSnapTarget(
+        GameObject model,
+        FoundationGenerator foundation,
+        FoundationGenerator neighbor,
+        out Vector3 targetPos,
+        out Quaternion targetRot)
     {
         targetPos = model.transform.position;
         targetRot = model.transform.rotation;
 
-        Bounds nb = neighbor.GetWorldBounds();
-        Bounds fb = fg.GetWorldBounds();
-        if (fb.size.x < 0.001f || fb.size.z < 0.001f) return false;
+        Bounds neighborBounds = neighbor.GetWorldBounds();
+        Bounds foundationBounds = foundation.GetWorldBounds();
+        if (foundationBounds.size.x < 0.001f || foundationBounds.size.z < 0.001f)
+        {
+            return false;
+        }
 
         float bestDistSq = float.MaxValue;
         Vector3 bestPos = targetPos;
 
-        // Вариант A: фиксированный шаг сетки (gridStep)
         if (snapToNeighborGrid && gridStep > 0.001f)
         {
-            float snappedMinX = nb.min.x + Mathf.Round((fb.min.x - nb.min.x) / gridStep) * gridStep;
-            float snappedMinZ = nb.min.z + Mathf.Round((fb.min.z - nb.min.z) / gridStep) * gridStep;
-
-            Vector3 p = targetPos;
-            p.x += snappedMinX - fb.min.x;
-            p.z += snappedMinZ - fb.min.z;
-
-            float dx = p.x - targetPos.x;
-            float dz = p.z - targetPos.z;
-            float d = dx * dx + dz * dz;
-            if (d < bestDistSq) { bestDistSq = d; bestPos = p; }
+            Vector3 gridCandidate = SnapToStep(targetPos, foundationBounds, neighborBounds, gridStep, gridStep);
+            float distSq = GetHorizontalDistanceSq(gridCandidate, targetPos);
+            if (distSq < bestDistSq)
+            {
+                bestDistSq = distSq;
+                bestPos = gridCandidate;
+            }
         }
 
-        // Вариант B: примыкание к границе фундамента соседа (+ gridGap)
         if (alsoSnapToFoundationEdge)
         {
-            float stepX = Mathf.Max(0.01f, nb.size.x + gridGap);
-            float stepZ = Mathf.Max(0.01f, nb.size.z + gridGap);
-            float snappedMinX = nb.min.x + Mathf.Round((fb.min.x - nb.min.x) / stepX) * stepX;
-            float snappedMinZ = nb.min.z + Mathf.Round((fb.min.z - nb.min.z) / stepZ) * stepZ;
-
-            Vector3 p = targetPos;
-            p.x += snappedMinX - fb.min.x;
-            p.z += snappedMinZ - fb.min.z;
-
-            float dx = p.x - targetPos.x;
-            float dz = p.z - targetPos.z;
-            float d = dx * dx + dz * dz;
-            if (d < bestDistSq) { bestDistSq = d; bestPos = p; }
+            float stepX = Mathf.Max(0.01f, neighborBounds.size.x + gridGap);
+            float stepZ = Mathf.Max(0.01f, neighborBounds.size.z + gridGap);
+            Vector3 edgeCandidate = SnapToStep(targetPos, foundationBounds, neighborBounds, stepX, stepZ);
+            float distSq = GetHorizontalDistanceSq(edgeCandidate, targetPos);
+            if (distSq < bestDistSq)
+            {
+                bestDistSq = distSq;
+                bestPos = edgeCandidate;
+            }
         }
 
         targetPos = bestPos;
@@ -237,124 +282,181 @@ public class FixedPlacementController : MonoBehaviour
         if (alignFoundationTop)
         {
             float neighborTopY = neighbor.GetFoundationTopWorldY();
-            float currentTopY = fg.GetFoundationTopWorldY();
+            float currentTopY = foundation.GetFoundationTopWorldY();
             if (Mathf.Abs(currentTopY - neighborTopY) <= heightSnapThreshold)
+            {
                 targetPos.y += neighborTopY - currentTopY;
+            }
         }
 
         return true;
+    }
+
+    private Vector3 SnapToStep(
+        Vector3 currentPos,
+        Bounds foundationBounds,
+        Bounds neighborBounds,
+        float stepX,
+        float stepZ)
+    {
+        float snappedMinX = neighborBounds.min.x + Mathf.Round((foundationBounds.min.x - neighborBounds.min.x) / stepX) * stepX;
+        float snappedMinZ = neighborBounds.min.z + Mathf.Round((foundationBounds.min.z - neighborBounds.min.z) / stepZ) * stepZ;
+
+        Vector3 snappedPos = currentPos;
+        snappedPos.x += snappedMinX - foundationBounds.min.x;
+        snappedPos.z += snappedMinZ - foundationBounds.min.z;
+        return snappedPos;
+    }
+
+    private float GetHorizontalDistanceSq(Vector3 a, Vector3 b)
+    {
+        float dx = a.x - b.x;
+        float dz = a.z - b.z;
+        return dx * dx + dz * dz;
     }
 
     private FoundationGenerator FindNearestPlacedNeighbor(GameObject exclude, float extraRadius)
     {
         FoundationGenerator best = null;
         float bestDist = float.MaxValue;
-        Vector3 p = exclude.transform.position;
+        Vector3 currentPos = exclude.transform.position;
         float radius = snapRadius + extraRadius;
 
-        foreach (var m in spawnedModels)
+        foreach (GameObject model in _spawnedModels)
         {
-            if (m == null || m == exclude) continue;
-            FoundationGenerator fg = m.GetComponent<FoundationGenerator>();
-            if (fg == null) continue;
-
-            Vector3 q = m.transform.position;
-            float dx = p.x - q.x;
-            float dz = p.z - q.z;
-            float d = Mathf.Sqrt(dx * dx + dz * dz);
-            if (d <= radius && d < bestDist)
+            if (model == null || model == exclude)
             {
-                bestDist = d;
-                best = fg;
+                continue;
+            }
+
+            FoundationGenerator foundation = model.GetComponent<FoundationGenerator>();
+            if (foundation == null)
+            {
+                continue;
+            }
+
+            Vector3 candidatePos = model.transform.position;
+            float dx = currentPos.x - candidatePos.x;
+            float dz = currentPos.z - candidatePos.z;
+            float distance = Mathf.Sqrt(dx * dx + dz * dz);
+
+            if (distance <= radius && distance < bestDist)
+            {
+                bestDist = distance;
+                best = foundation;
             }
         }
+
         return best;
     }
 
-    private float GetFoundationDiagonal(FoundationGenerator fg)
+    private float GetFoundationDiagonal(FoundationGenerator foundation)
     {
-        Bounds b = fg.GetWorldBounds();
-        if (b.size.sqrMagnitude < 0.0001f) return 0f;
-        return Mathf.Max(b.size.x, b.size.z);
+        Bounds bounds = foundation.GetWorldBounds();
+        if (bounds.size.sqrMagnitude < 0.0001f)
+        {
+            return 0f;
+        }
+
+        return Mathf.Max(bounds.size.x, bounds.size.z);
     }
 
-    // ---------------- Визуальная сетка ----------------
+    // ---------------- Visual Grid ----------------
 
     private void UpdateGrid(FoundationGenerator neighbor, FoundationGenerator moving, float targetTopY)
     {
-        Bounds nb = neighbor.GetWorldBounds();
-        Bounds mb = moving.GetWorldBounds();
+        Bounds neighborBounds = neighbor.GetWorldBounds();
+        Bounds movingBounds = moving.GetWorldBounds();
 
         float stepX = (snapToNeighborGrid && gridStep > 0.001f)
             ? gridStep
-            : Mathf.Max(0.01f, nb.size.x + gridGap);
+            : Mathf.Max(0.01f, neighborBounds.size.x + gridGap);
         float stepZ = (snapToNeighborGrid && gridStep > 0.001f)
             ? gridStep
-            : Mathf.Max(0.01f, nb.size.z + gridGap);
+            : Mathf.Max(0.01f, neighborBounds.size.z + gridGap);
 
-        float originX = nb.min.x;
-        float originZ = nb.min.z;
+        float originX = neighborBounds.min.x;
+        float originZ = neighborBounds.min.z;
 
         int side = Mathf.Max(1, gridLinesEachSide);
-        int linesX = side + 1 + Mathf.CeilToInt(mb.size.z / stepZ);
-        int linesZ = side + 1 + Mathf.CeilToInt(mb.size.x / stepX);
-        int total = (linesX + linesZ) * 2;
+        int countX = Mathf.CeilToInt(movingBounds.size.x / stepX);
+        int countZ = Mathf.CeilToInt(movingBounds.size.z / stepZ);
 
-        EnsureGridCapacity(total);
+        int linesAlongZ = side + 1 + countX;
+        int linesAlongX = side + 1 + countZ;
+        int totalLines = (linesAlongZ + linesAlongX) * 2;
 
-        float gridY = Mathf.Max(targetTopY, nb.max.y) + 0.02f;
+        EnsureGridCapacity(totalLines);
 
-        int idx = 0;
+        float gridY = Mathf.Max(targetTopY, neighborBounds.max.y) + 0.02f;
         float xMin = originX - side * stepX;
-        float xMax = originX + (side + Mathf.CeilToInt(mb.size.x / stepX) + 1) * stepX;
+        float xMax = originX + (side + countX + 1) * stepX;
         float zMin = originZ - side * stepZ;
-        float zMax = originZ + (side + Mathf.CeilToInt(mb.size.z / stepZ) + 1) * stepZ;
+        float zMax = originZ + (side + countZ + 1) * stepZ;
 
-        for (int i = -side; i <= side + Mathf.CeilToInt(mb.size.x / stepX) + 1; i++)
+        int lineIndex = 0;
+
+        for (int i = -side; i <= side + countX + 1; i++)
         {
             float x = originX + i * stepX;
-            DrawLine(ref idx, new Vector3(x, gridY, zMin), new Vector3(x, gridY, zMax));
+            DrawLine(ref lineIndex, new Vector3(x, gridY, zMin), new Vector3(x, gridY, zMax));
         }
-        for (int i = -side; i <= side + Mathf.CeilToInt(mb.size.z / stepZ) + 1; i++)
+
+        for (int i = -side; i <= side + countZ + 1; i++)
         {
             float z = originZ + i * stepZ;
-            DrawLine(ref idx, new Vector3(xMin, gridY, z), new Vector3(xMax, gridY, z));
+            DrawLine(ref lineIndex, new Vector3(xMin, gridY, z), new Vector3(xMax, gridY, z));
         }
 
-        for (int i = idx; i < gridLines.Length; i++)
+        for (int i = lineIndex; i < _gridLines.Length; i++)
         {
-            if (gridLines[i] != null && gridLines[i].gameObject.activeSelf)
-                gridLines[i].gameObject.SetActive(false);
+            if (_gridLines[i] != null && _gridLines[i].gameObject.activeSelf)
+            {
+                _gridLines[i].gameObject.SetActive(false);
+            }
         }
 
-        gridRoot.SetActive(true);
+        _gridRoot.SetActive(true);
     }
 
     private void EnsureGridCapacity(int needed)
     {
-        if (gridRoot == null)
+        if (_gridRoot == null)
         {
-            gridRoot = new GameObject("PlacementGrid");
-            gridRoot.transform.SetParent(transform, false);
-            gridMaterial = CreateGridMaterial();
+            _gridRoot = new GameObject("PlacementGrid");
+            _gridRoot.transform.SetParent(transform, false);
         }
 
-        if (gridLines != null && gridLines.Length >= needed) return;
-
-        if (gridLines != null)
+        if (_gridMaterial == null)
         {
-            foreach (var lr in gridLines)
-                if (lr != null) Destroy(lr.gameObject);
+            _gridMaterial = CreateGridMaterial();
         }
 
-        gridLines = new LineRenderer[needed];
+        if (_gridLines != null && _gridLines.Length >= needed)
+        {
+            return;
+        }
+
+        if (_gridLines != null)
+        {
+            foreach (LineRenderer lr in _gridLines)
+            {
+                if (lr != null)
+                {
+                    Destroy(lr.gameObject);
+                }
+            }
+        }
+
+        _gridLines = new LineRenderer[needed];
         for (int i = 0; i < needed; i++)
         {
             GameObject lineObj = new GameObject("GridLine_" + i);
-            lineObj.transform.SetParent(gridRoot.transform, false);
+            lineObj.transform.SetParent(_gridRoot.transform, false);
+
             LineRenderer lr = lineObj.AddComponent<LineRenderer>();
             lr.useWorldSpace = true;
-            lr.material = gridMaterial;
+            lr.material = _gridMaterial;
             lr.widthMultiplier = gridLineWidth;
             lr.positionCount = 2;
             lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
@@ -362,50 +464,78 @@ public class FixedPlacementController : MonoBehaviour
             lr.numCapVertices = 0;
             lr.numCornerVertices = 0;
             lr.alignment = LineAlignment.View;
-            gridLines[i] = lr;
+
+            _gridLines[i] = lr;
             lineObj.SetActive(false);
         }
     }
 
-    private void DrawLine(ref int idx, Vector3 a, Vector3 b)
+    private void DrawLine(ref int lineIndex, Vector3 start, Vector3 end)
     {
-        if (idx >= gridLines.Length) return;
-        LineRenderer lr = gridLines[idx];
-        if (lr == null) return;
+        if (lineIndex >= _gridLines.Length)
+        {
+            return;
+        }
+
+        LineRenderer lr = _gridLines[lineIndex];
+        if (lr == null)
+        {
+            return;
+        }
 
         lr.gameObject.SetActive(true);
-        lr.SetPosition(0, a);
-        lr.SetPosition(1, b);
+        lr.SetPosition(0, start);
+        lr.SetPosition(1, end);
         lr.startColor = gridColor;
         lr.endColor = gridColor;
         lr.widthMultiplier = gridLineWidth;
-        idx++;
+        lineIndex++;
     }
 
-    // ---------------- Меню ----------------
+    // ---------------- Menu ----------------
 
     private void ToggleMenu()
     {
-        if (buildingMenuCanvas == null) return;
-        if (buildingMenuCanvas.activeSelf) buildingMenuCanvas.SetActive(false);
-        else { PositionMenuBeforeCamera(); buildingMenuCanvas.SetActive(true); }
+        if (buildingMenuCanvas == null)
+        {
+            return;
+        }
+
+        if (buildingMenuCanvas.activeSelf)
+        {
+            buildingMenuCanvas.SetActive(false);
+        }
+        else
+        {
+            PositionMenuBeforeCamera();
+            buildingMenuCanvas.SetActive(true);
+        }
     }
 
     private void PositionMenuBeforeCamera()
     {
         if (canvasPositionTarget == null)
         {
-            if (Camera.main != null) canvasPositionTarget = Camera.main.transform;
-            else return;
+            if (Camera.main != null)
+            {
+                canvasPositionTarget = Camera.main.transform;
+            }
+            else
+            {
+                return;
+            }
         }
 
         Vector3 forward = canvasPositionTarget.forward;
         forward.y = 0f;
-        if (forward.sqrMagnitude > 0.001f) forward.Normalize();
+        if (forward.sqrMagnitude > 0.001f)
+        {
+            forward.Normalize();
+        }
 
         Vector3 position = canvasPositionTarget.position + forward * menuDistance + menuOffset;
         buildingMenuCanvas.transform.position = position;
-        buildingMenuCanvas.transform.localScale = originalCanvasScale;
+        buildingMenuCanvas.transform.localScale = _originalCanvasScale;
 
         Vector3 lookDirection = canvasPositionTarget.position - position;
         lookDirection.y = 0f;
@@ -415,67 +545,98 @@ public class FixedPlacementController : MonoBehaviour
             Quaternion targetRotation = Quaternion.LookRotation(lookDirection, Vector3.up);
             buildingMenuCanvas.transform.rotation = targetRotation * Quaternion.Euler(0f, 180f, 0f);
         }
-        else buildingMenuCanvas.transform.rotation = originalCanvasRotation;
+        else
+        {
+            buildingMenuCanvas.transform.rotation = _originalCanvasRotation;
+        }
     }
 
     public void CloseMenu()
     {
-        if (buildingMenuCanvas != null) buildingMenuCanvas.SetActive(false);
+        if (buildingMenuCanvas != null)
+        {
+            buildingMenuCanvas.SetActive(false);
+        }
     }
 
     private void DeleteGrabbedModel()
     {
-        if (currentGrabbedModel == null) return;
+        if (_currentGrabbedModel == null)
+        {
+            return;
+        }
+
         HidePreview();
-        spawnedModels.Remove(currentGrabbedModel);
-        Destroy(currentGrabbedModel);
-        currentGrabbedModel = null;
-        currentGrabbedRigidbody = null;
+        _spawnedModels.Remove(_currentGrabbedModel);
+        Destroy(_currentGrabbedModel);
+        _currentGrabbedModel = null;
+        _currentGrabbedRigidbody = null;
     }
 
-    // ---------------- Спавн ----------------
+    // ---------------- Spawning ----------------
 
     public void SpawnModelAtFixedPoint(int index)
     {
         GameObject prefab = registry.GetPrefab(index);
         if (prefab == null)
         {
-            Debug.LogWarning("[FixedPlacementController] Нет префаба для индекса " + index);
+            Debug.LogWarning("[FixedPlacementController] No prefab found for index: " + index);
             return;
         }
 
         Vector3 spawnPosition = handInteractor != null
             ? handInteractor.transform.position + handInteractor.transform.forward * 2f
             : transform.position;
-        Quaternion spawnRotation = Quaternion.identity;
 
-        GameObject newModel = Instantiate(prefab, spawnPosition, spawnRotation);
+        GameObject newModel = Instantiate(prefab, spawnPosition, Quaternion.identity);
         newModel.SetActive(true);
-        spawnedModels.Add(newModel);
+        _spawnedModels.Add(newModel);
 
-        Collider[] colliders = newModel.GetComponentsInChildren<Collider>(true);
+        ConfigureCollidersAndLayer(newModel);
+        Rigidbody rb = ConfigureRigidbody(newModel);
+        XRGrabInteractable grab = ConfigureGrabInteractable(newModel, rb);
+        FoundationGenerator foundation = ConfigureFoundation(newModel);
+
+        foundation.GenerateFoundation(newModel);
+        ForceSelectInHand(grab);
+        CloseMenu();
+    }
+
+    private void ConfigureCollidersAndLayer(GameObject model)
+    {
+        Collider[] colliders = model.GetComponentsInChildren<Collider>(true);
         bool hasCollider = false;
+
         foreach (Collider col in colliders)
         {
             col.enabled = true;
             col.isTrigger = false;
             hasCollider = true;
         }
+
         if (!hasCollider)
         {
-            Bounds bounds = GetBounds(newModel);
-            BoxCollider boxCollider = newModel.AddComponent<BoxCollider>();
-            boxCollider.size = newModel.transform.InverseTransformVector(bounds.size);
-            boxCollider.center = newModel.transform.InverseTransformPoint(bounds.center);
+            Bounds bounds = GetBounds(model);
+            BoxCollider boxCollider = model.AddComponent<BoxCollider>();
+            boxCollider.size = model.transform.InverseTransformVector(bounds.size);
+            boxCollider.center = model.transform.InverseTransformPoint(bounds.center);
             boxCollider.isTrigger = false;
         }
 
-        newModel.layer = buildingLayer;
-        foreach (Transform child in newModel.GetComponentsInChildren<Transform>(true))
+        model.layer = buildingLayer;
+        foreach (Transform child in model.GetComponentsInChildren<Transform>(true))
+        {
             child.gameObject.layer = buildingLayer;
+        }
+    }
 
-        Rigidbody rb = newModel.GetComponent<Rigidbody>();
-        if (rb == null) rb = newModel.AddComponent<Rigidbody>();
+    private Rigidbody ConfigureRigidbody(GameObject model)
+    {
+        Rigidbody rb = model.GetComponent<Rigidbody>();
+        if (rb == null)
+        {
+            rb = model.AddComponent<Rigidbody>();
+        }
 
         rb.useGravity = false;
         rb.isKinematic = true;
@@ -483,9 +644,16 @@ public class FixedPlacementController : MonoBehaviour
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
         rb.maxDepenetrationVelocity = 2f;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
+        return rb;
+    }
 
-        XRGrabInteractable grab = newModel.GetComponent<XRGrabInteractable>();
-        if (grab == null) grab = newModel.AddComponent<XRGrabInteractable>();
+    private XRGrabInteractable ConfigureGrabInteractable(GameObject model, Rigidbody rb)
+    {
+        XRGrabInteractable grab = model.GetComponent<XRGrabInteractable>();
+        if (grab == null)
+        {
+            grab = model.AddComponent<XRGrabInteractable>();
+        }
 
         grab.trackRotation = false;
         grab.trackPosition = true;
@@ -493,167 +661,240 @@ public class FixedPlacementController : MonoBehaviour
         grab.throwOnDetach = false;
 
         GameObject attachObj = new GameObject("GrabAttachPoint");
-        attachObj.transform.SetParent(newModel.transform);
-        attachObj.transform.localPosition = new Vector3(0, 0, -1.5f);
+        attachObj.transform.SetParent(model.transform);
+        attachObj.transform.localPosition = new Vector3(0f, 0f, -1.5f);
         grab.attachTransform = attachObj.transform;
 
         grab.selectEntered.RemoveAllListeners();
         grab.selectExited.RemoveAllListeners();
 
-        grab.selectEntered.AddListener((args) =>
+        grab.selectEntered.AddListener((args) => HandleSelectEntered(args, model, rb, grab));
+        grab.selectExited.AddListener((args) => HandleSelectExited(args, model, rb));
+
+        return grab;
+    }
+
+    private void HandleSelectEntered(
+        SelectEnterEventArgs args,
+        GameObject model,
+        Rigidbody rb,
+        XRGrabInteractable grab)
+    {
+        if (!(args.interactorObject is NearFarInteractor) && !(args.interactorObject is XRDirectInteractor))
         {
-            if (!(args.interactorObject is NearFarInteractor) && !(args.interactorObject is XRDirectInteractor))
-            {
-                interactionManager.SelectExit(args.interactorObject, grab);
-                return;
-            }
-
-            currentGrabbedModel = newModel;
-            currentGrabbedRigidbody = rb;
-
-            rb.velocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-            rb.isKinematic = false;
-            rb.WakeUp();
-
-            FoundationGenerator fg = newModel.GetComponent<FoundationGenerator>();
-            if (fg != null) fg.SetColliderEnabled(false);
-
-            lastRotationTime = -10f;
-        });
-
-        grab.selectExited.AddListener((args) =>
-        {
-            HidePreview();
-
-            rb.velocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-            rb.isKinematic = true;
-
-            currentGrabbedModel = null;
-            currentGrabbedRigidbody = null;
-
-            FoundationGenerator fg = newModel.GetComponent<FoundationGenerator>();
-            if (fg != null)
-            {
-                fg.SetColliderEnabled(true);
-                fg.RebuildFoundation();
-            }
-        });
-
-        FoundationGenerator fgComponent = newModel.GetComponent<FoundationGenerator>();
-        if (fgComponent == null)
-        {
-            fgComponent = newModel.AddComponent<FoundationGenerator>();
-            if (foundationTemplate != null)
-            {
-                fgComponent.foundationMaterial = foundationTemplate.foundationMaterial;
-                fgComponent.resolution = foundationTemplate.resolution;
-                fgComponent.heightOffset = foundationTemplate.heightOffset;
-                fgComponent.maxDepth = foundationTemplate.maxDepth;
-                fgComponent.overlapOffset = foundationTemplate.overlapOffset;
-                fgComponent.createCollider = foundationTemplate.createCollider;
-                fgComponent.convexCollider = foundationTemplate.convexCollider;
-                fgComponent.boundsShrink = foundationTemplate.boundsShrink;
-                fgComponent.flipNormals = foundationTemplate.flipNormals;
-                fgComponent.groundLayer = foundationTemplate.groundLayer;
-                fgComponent.useTerrainIfAvailable = foundationTemplate.useTerrainIfAvailable;
-            }
-            else
-            {
-                fgComponent.maxDepth = 2f;
-                fgComponent.groundLayer = groundLayer;
-                fgComponent.useTerrainIfAvailable = false;
-                fgComponent.resolution = 0.3f;
-                fgComponent.convexCollider = true;
-            }
+            interactionManager.SelectExit(args.interactorObject, grab);
+            return;
         }
 
-        fgComponent.GenerateFoundation(newModel);
+        _currentGrabbedModel = model;
+        _currentGrabbedRigidbody = rb;
 
+        rb.velocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        rb.isKinematic = false;
+        rb.WakeUp();
+
+        FoundationGenerator foundation = model.GetComponent<FoundationGenerator>();
+        if (foundation != null)
+        {
+            foundation.SetColliderEnabled(false);
+        }
+
+        _lastRotationTime = -10f;
+    }
+
+    private void HandleSelectExited(SelectExitEventArgs args, GameObject model, Rigidbody rb)
+    {
+        HidePreview();
+
+        rb.velocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        rb.isKinematic = true;
+
+        _currentGrabbedModel = null;
+        _currentGrabbedRigidbody = null;
+
+        FoundationGenerator foundation = model.GetComponent<FoundationGenerator>();
+        if (foundation != null)
+        {
+            foundation.SetColliderEnabled(true);
+            foundation.RebuildFoundation();
+        }
+    }
+
+    private FoundationGenerator ConfigureFoundation(GameObject model)
+    {
+        FoundationGenerator foundation = model.GetComponent<FoundationGenerator>();
+        if (foundation != null)
+        {
+            return foundation;
+        }
+
+        foundation = model.AddComponent<FoundationGenerator>();
+        if (foundationTemplate != null)
+        {
+            foundation.foundationMaterial = foundationTemplate.foundationMaterial;
+            foundation.resolution = foundationTemplate.resolution;
+            foundation.heightOffset = foundationTemplate.heightOffset;
+            foundation.maxDepth = foundationTemplate.maxDepth;
+            foundation.overlapOffset = foundationTemplate.overlapOffset;
+            foundation.createCollider = foundationTemplate.createCollider;
+            foundation.convexCollider = foundationTemplate.convexCollider;
+            foundation.boundsShrink = foundationTemplate.boundsShrink;
+            foundation.flipNormals = foundationTemplate.flipNormals;
+            foundation.groundLayer = foundationTemplate.groundLayer;
+            foundation.useTerrainIfAvailable = foundationTemplate.useTerrainIfAvailable;
+        }
+        else
+        {
+            foundation.maxDepth = 2f;
+            foundation.groundLayer = groundLayer;
+            foundation.useTerrainIfAvailable = false;
+            foundation.resolution = 0.3f;
+            foundation.convexCollider = true;
+        }
+
+        return foundation;
+    }
+
+    private void ForceSelectInHand(XRGrabInteractable grab)
+    {
         if (interactionManager != null && handInteractor != null)
         {
             if (handInteractor.interactablesSelected.Count > 0)
             {
-                var currentSelection = handInteractor.interactablesSelected[0];
+                IXRSelectInteractable currentSelection = handInteractor.interactablesSelected[0];
                 interactionManager.SelectExit((IXRSelectInteractor)handInteractor, currentSelection);
             }
+
             interactionManager.SelectEnter((IXRSelectInteractor)handInteractor, (IXRSelectInteractable)grab);
         }
         else
         {
-            Debug.LogError("[FixedPlacementController] Не назначены interactionManager или handInteractor!");
+            Debug.LogError("[FixedPlacementController] InteractionManager or HandInteractor is not assigned.");
         }
-
-        CloseMenu();
     }
+
+    // ---------------- Selection & Editor ----------------
 
     public void SelectModelForPlacement(int index)
     {
-        if (registry == null) { Debug.LogError("Registry не назначен!"); return; }
+        if (registry == null)
+        {
+            Debug.LogError("Registry is not assigned.");
+            return;
+        }
 
         GameObject prefab = registry.GetPrefab(index);
-        if (prefab == null) return;
+        if (prefab == null)
+        {
+            return;
+        }
 
-        selectedPrefabIndex = index;
-        Debug.Log("Выбрано здание: " + prefab.name);
+        _selectedPrefabIndex = index;
+        Debug.Log("Selected building: " + prefab.name);
     }
 
     public void PlaceSelectedModel()
     {
-        if (selectedPrefabIndex < 0) { Debug.LogWarning("Сначала выберите здание!"); return; }
-        int index = selectedPrefabIndex;
-        selectedPrefabIndex = -1;
+        if (_selectedPrefabIndex < 0)
+        {
+            Debug.LogWarning("Select a building first.");
+            return;
+        }
+
+        int index = _selectedPrefabIndex;
+        _selectedPrefabIndex = -1;
         SpawnModelAtFixedPoint(index);
     }
 
     public void EditSelectedModel()
     {
-        if (selectedPrefabIndex < 0) return;
-        if (buildingEditor == null) return;
-        buildingEditor.BeginEdit(selectedPrefabIndex);
+        if (_selectedPrefabIndex < 0)
+        {
+            return;
+        }
+
+        if (buildingEditor == null)
+        {
+            return;
+        }
+
+        buildingEditor.BeginEdit(_selectedPrefabIndex);
     }
 
     public void PlaceLastSavedModel()
     {
-        if (buildingEditor == null || buildingEditor.LastSavedIndex < 0) return;
+        if (buildingEditor == null || buildingEditor.LastSavedIndex < 0)
+        {
+            return;
+        }
+
         SpawnModelAtFixedPoint(buildingEditor.LastSavedIndex);
-    }
-
-    private Bounds GetBounds(GameObject obj)
-    {
-        Renderer[] renderers = obj.GetComponentsInChildren<Renderer>();
-        if (renderers.Length == 0) return new Bounds(Vector3.zero, Vector3.one);
-
-        Bounds bounds = renderers[0].bounds;
-        foreach (Renderer r in renderers) bounds.Encapsulate(r.bounds);
-        return bounds;
     }
 
     public void ClearAllModels()
     {
         HidePreview();
-        foreach (GameObject model in spawnedModels)
-            if (model != null) Destroy(model);
-        spawnedModels.Clear();
-        currentGrabbedModel = null;
-        currentGrabbedRigidbody = null;
+        foreach (GameObject model in _spawnedModels)
+        {
+            if (model != null)
+            {
+                Destroy(model);
+            }
+        }
+
+        _spawnedModels.Clear();
+        _currentGrabbedModel = null;
+        _currentGrabbedRigidbody = null;
+    }
+
+    // ---------------- Helpers ----------------
+
+    private Bounds GetBounds(GameObject obj)
+    {
+        Renderer[] renderers = obj.GetComponentsInChildren<Renderer>();
+        if (renderers.Length == 0)
+        {
+            return new Bounds(Vector3.zero, Vector3.one);
+        }
+
+        Bounds bounds = renderers[0].bounds;
+        foreach (Renderer r in renderers)
+        {
+            bounds.Encapsulate(r.bounds);
+        }
+
+        return bounds;
     }
 
     private int GetLayerFromMask(LayerMask mask)
     {
         for (int i = 0; i < 32; i++)
-            if ((mask & (1 << i)) != 0) return i;
+        {
+            if ((mask & (1 << i)) != 0)
+            {
+                return i;
+            }
+        }
+
         return -1;
     }
 
     private Material CreateGridMaterial()
     {
         Shader shader = Shader.Find("Unlit/Color");
-        if (shader == null) shader = Shader.Find("Sprites/Default");
-        if (shader == null) shader = Shader.Find("Standard");
+        if (shader == null)
+        {
+            shader = Shader.Find("Sprites/Default");
+        }
 
-        var mat = new Material(shader);
+        if (shader == null)
+        {
+            shader = Shader.Find("Standard");
+        }
+
+        Material mat = new Material(shader);
         mat.color = gridColor;
         return mat;
     }

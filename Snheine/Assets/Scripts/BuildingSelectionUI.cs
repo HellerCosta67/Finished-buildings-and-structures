@@ -1,11 +1,10 @@
-﻿
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class BuildingSelectionUI : MonoBehaviour
 {
-    [Header("Canvas действий")]
+    [Header("Action Canvas")]
     public TextMeshProUGUI selectedBuildingName;
     public Image selectedBuildingImage;
 
@@ -13,54 +12,60 @@ public class BuildingSelectionUI : MonoBehaviour
     {
         if (button == null)
         {
-            Debug.LogWarning("[BuildingSelectionUI] Кнопка не назначена!");
+            Debug.LogWarning("[BuildingSelectionUI] Button is not assigned.");
             return;
         }
 
-        // Получаем название здания с кнопки
-        TextMeshProUGUI buttonText =
-            button.GetComponentInChildren<TextMeshProUGUI>();
-
-        string buildingName = button.name;
-
-        if (buttonText != null)
-            buildingName = buttonText.text;
-
-        // Передаём название во второй Canvas
+        string buildingName = ResolveBuildingName(button);
         if (selectedBuildingName != null)
+        {
             selectedBuildingName.text = buildingName;
+        }
 
-        // Получаем изображение из дочернего Image кнопки
+        ApplyBuildingSprite(FindChildImage(button));
+    }
+
+    private string ResolveBuildingName(GameObject button)
+    {
+        TextMeshProUGUI buttonText = button.GetComponentInChildren<TextMeshProUGUI>();
+        if (buttonText != null && !string.IsNullOrEmpty(buttonText.text))
+        {
+            return buttonText.text;
+        }
+
+        return button.name;
+    }
+
+    private Image FindChildImage(GameObject button)
+    {
         Image[] images = button.GetComponentsInChildren<Image>(true);
-
-        Image buttonImage = null;
-
         foreach (Image img in images)
         {
-            if (img.gameObject != button)
+            if (img != null && img.gameObject != button)
             {
-                buttonImage = img;
-                break;
+                return img;
             }
         }
 
-        // Передаём изображение во второй Canvas
-        if (selectedBuildingImage != null)
+        return null;
+    }
+
+    private void ApplyBuildingSprite(Image buttonImage)
+    {
+        if (selectedBuildingImage == null)
         {
-            if (buttonImage != null && buttonImage.sprite != null)
-            {
-                selectedBuildingImage.sprite = buttonImage.sprite;
-                selectedBuildingImage.enabled = true;
-            }
-            else
-            {
-                selectedBuildingImage.sprite = null;
-                selectedBuildingImage.enabled = false;
-
-                Debug.LogWarning(
-                    "[BuildingSelectionUI] У кнопки нет спрайта!"
-                );
-            }
+            return;
         }
+
+        if (buttonImage != null && buttonImage.sprite != null)
+        {
+            selectedBuildingImage.sprite = buttonImage.sprite;
+            selectedBuildingImage.enabled = true;
+            return;
+        }
+
+        selectedBuildingImage.sprite = null;
+        selectedBuildingImage.enabled = false;
+        Debug.LogWarning("[BuildingSelectionUI] Button does not have a sprite.");
     }
 }

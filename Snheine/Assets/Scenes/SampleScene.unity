@@ -708,6 +708,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 20946771}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &20946776
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1828,6 +1840,18 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1769438897}
         m_TargetAssemblyTypeName: BuildingSelectionUI, Assembly-CSharp
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 81632663}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
         m_MethodName: SelectBuilding
         m_Mode: 2
         m_Arguments:
@@ -2968,6 +2992,18 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1769438897}
         m_TargetAssemblyTypeName: BuildingSelectionUI, Assembly-CSharp
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 158761089}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
         m_MethodName: SelectBuilding
         m_Mode: 2
         m_Arguments:
@@ -4311,6 +4347,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 239208769}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &239208774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4770,6 +4818,18 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1769438897}
         m_TargetAssemblyTypeName: BuildingSelectionUI, Assembly-CSharp
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 245139053}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
         m_MethodName: SelectBuilding
         m_Mode: 2
         m_Arguments:
@@ -5746,6 +5806,18 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1769438897}
         m_TargetAssemblyTypeName: BuildingSelectionUI, Assembly-CSharp
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 285551622}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
         m_MethodName: SelectBuilding
         m_Mode: 2
         m_Arguments:
@@ -6988,6 +7060,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 405662497}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &405662502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7481,6 +7565,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 421484560}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &421484565
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7799,6 +7895,18 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1769438897}
         m_TargetAssemblyTypeName: BuildingSelectionUI, Assembly-CSharp
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 426464610}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
         m_MethodName: SelectBuilding
         m_Mode: 2
         m_Arguments:
@@ -9870,6 +9978,18 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1769438897}
         m_TargetAssemblyTypeName: BuildingSelectionUI, Assembly-CSharp
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 637664133}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
         m_MethodName: SelectBuilding
         m_Mode: 2
         m_Arguments:
@@ -12721,7 +12841,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 99
@@ -13443,6 +13563,18 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1769438897}
         m_TargetAssemblyTypeName: BuildingSelectionUI, Assembly-CSharp
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 941094405}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
         m_MethodName: SelectBuilding
         m_Mode: 2
         m_Arguments:
@@ -14346,6 +14478,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 955326576}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &955326581
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15060,6 +15204,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1014376962}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1014376967
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15438,6 +15594,18 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1769438897}
         m_TargetAssemblyTypeName: BuildingSelectionUI, Assembly-CSharp
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1057837591}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
         m_MethodName: SelectBuilding
         m_Mode: 2
         m_Arguments:
@@ -16087,6 +16255,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1070685877}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1070685882
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16464,6 +16644,18 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1769438897}
         m_TargetAssemblyTypeName: BuildingSelectionUI, Assembly-CSharp
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1095692415}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
         m_MethodName: SelectBuilding
         m_Mode: 2
         m_Arguments:
@@ -19787,6 +19979,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1769438897}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1353912938}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1353912938}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1353912943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20683,6 +20899,18 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1769438897}
         m_TargetAssemblyTypeName: BuildingSelectionUI, Assembly-CSharp
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1424065745}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
         m_MethodName: SelectBuilding
         m_Mode: 2
         m_Arguments:
@@ -22010,6 +22238,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1527129648}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1527129653
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22805,6 +23045,18 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1769438897}
         m_TargetAssemblyTypeName: BuildingSelectionUI, Assembly-CSharp
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1540681795}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
         m_MethodName: SelectBuilding
         m_Mode: 2
         m_Arguments:
@@ -24288,6 +24540,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1678199050}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1678199055
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24810,6 +25074,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1691288002}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1691288006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25300,6 +25576,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1705172125}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1705172130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25543,6 +25831,18 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1769438897}
         m_TargetAssemblyTypeName: BuildingSelectionUI, Assembly-CSharp
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1713049904}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
         m_MethodName: SelectBuilding
         m_Mode: 2
         m_Arguments:
@@ -25878,6 +26178,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1720100628}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1720100633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26153,6 +26465,18 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1769438897}
         m_TargetAssemblyTypeName: BuildingSelectionUI, Assembly-CSharp
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1759904619}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
         m_MethodName: SelectBuilding
         m_Mode: 2
         m_Arguments:
@@ -26911,6 +27235,18 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1769438897}
         m_TargetAssemblyTypeName: BuildingSelectionUI, Assembly-CSharp
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1824321628}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
         m_MethodName: SelectBuilding
         m_Mode: 2
         m_Arguments:
@@ -28501,7 +28837,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0411\u043E\u043B\u044C\u043D\u0438\u0446\u0430"
+  m_text: "\u0416\u0438\u043B\u043E\u0439 \u043A\u043E\u043C\u043F\u043B\u0435\u043A\u0441"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a787001376d751f409e37cc7a5ef4323, type: 2}
   m_sharedMaterial: {fileID: 8258970665526525799, guid: a787001376d751f409e37cc7a5ef4323, type: 2}
@@ -29600,6 +29936,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 2060934640}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &2060934645
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30597,6 +30945,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 727679695}
+        m_TargetAssemblyTypeName: BuildingSelectionUI, MyProject
+        m_MethodName: SelectBuilding
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 2089732257}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &2089732262
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31080,7 +31440,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122246761220, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 44.7
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122246761220, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -31104,7 +31464,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122508800755, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122508800755, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -31144,7 +31504,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122894124685, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122894124685, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -31580,7 +31940,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7434851320941268098, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 7434851320941268098, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -31632,7 +31992,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7434851321834335947, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 7434851321834335947, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -31668,7 +32028,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7434851322346956810, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 44.7
       objectReference: {fileID: 0}
     - target: {fileID: 7434851322346956810, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -31700,7 +32060,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7434851322872225859, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 7434851322872225859, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.y

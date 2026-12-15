@@ -3,29 +3,37 @@ using UnityEngine;
 
 public class ModelRegistry : MonoBehaviour
 {
-    // Сами префабы (для спавна)
+    [Header("Building Assets")]
     public List<GameObject> buildingPrefabs = new List<GameObject>();
-
-    // Красивые имена (для текста на кнопках)
     public List<string> buildingNames = new List<string>();
 
     public GameObject GetPrefab(int index)
     {
-        if (index >= 0 && index < buildingPrefabs.Count)
+        if (IsValidPrefabIndex(index))
+        {
             return buildingPrefabs[index];
+        }
+
         return null;
     }
 
     public string GetName(int index)
     {
-        // Если для этого индекса есть красивое имя — возвращаем его
-        if (index >= 0 && index < buildingNames.Count)
+        if (index >= 0 && index < buildingNames.Count && !string.IsNullOrEmpty(buildingNames[index]))
+        {
             return buildingNames[index];
+        }
 
-        // Если красивого имени нет — возвращаем имя самого префаба
-        if (index >= 0 && index < buildingPrefabs.Count && buildingPrefabs[index] != null)
+        if (IsValidPrefabIndex(index) && buildingPrefabs[index] != null)
+        {
             return buildingPrefabs[index].name;
+        }
 
         return "Unknown";
+    }
+
+    private bool IsValidPrefabIndex(int index)
+    {
+        return index >= 0 && index < buildingPrefabs.Count;
     }
 }

@@ -63,10 +63,10 @@ MonoBehaviour:
   initialFloorCount: 1
   availableFinishes: []
   finishRenderers: []
-  finishMaterialSlot: -1
+  finishMaterialSlot: 0
   initialFinishIndex: 0
-  roofOneFloorPosition: {x: 0, y: 0, z: 0}
-  roofPositionCaptured: 0
+  _roofOneFloorPosition: {x: 0, y: 0, z: 0}
+  _isRoofPositionCaptured: 0
 --- !u!64 &5042277663149711521
 MeshCollider:
   m_ObjectHideFlags: 0

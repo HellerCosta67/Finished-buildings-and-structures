@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR;
+using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 #if ENABLE_INPUT_SYSTEM
@@ -8,6 +10,7 @@ using UnityEngine.InputSystem;
 
 /// <summary>
 /// Контроллер клонирования удерживаемого здания по нажатию кнопки на VR-контроллере или клавиатуре.
+/// Клон появляется перед камерой игрока, оригинал остаётся в руке (после force-release).
 /// </summary>
 public class SimpleButtonBuildingClonerVR : MonoBehaviour
 {
@@ -42,8 +45,29 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
     public InputActionProperty buttonBAction;
 #endif
 
-    [Tooltip("Задержка между спавнами (сек), чтобы не вызвать SpawnModelAtFixedPoint несколько раз за одно нажатие")]
+    [Tooltip("Задержка между спавнами (сек)")]
     public float cloneCooldown = 0.25f;
+
+    [Header("Позиция спавна (перед глазами)")]
+    [Tooltip("Перемещать только что созданную модель перед камерой игрока")]
+    public bool repositionInFrontOfCamera = true;
+
+    [Tooltip("Расстояние от камеры по горизонтали (м). По умолчанию 2 м.")]
+    [Min(0.5f)]
+    public float spawnDistanceFromCamera = 2f;
+
+    [Tooltip("Смещение по высоте относительно позиции камеры (м). 0 = на уровне глаз.")]
+    public float spawnHeightOffset = 0f;
+
+    [Header("Блокировка ввода после копирования")]
+    [Tooltip("Сколько секунд после спавна игнорировать ввод (кнопки/триггер/грип не перехватят новый объект)")]
+    public float inputLockDuration = 0.5f;
+
+    [Tooltip("Принудительно отпустить все объекты из рук после спавна")]
+    public bool forceReleaseAfterSpawn = true;
+
+    [Tooltip("Временно отключать интеракторы (триггер/грип) на время карантина — самый надёжный способ")]
+    public bool temporarilyDisableInteractors = true;
 
     private GameObject _activeHeldBuilding;
     private bool _isMultiPlaceActive;
@@ -51,6 +75,8 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
 
     private bool _wasClonePressed;
     private bool _wasCancelPressed;
+
+    private float _inputLockedUntil = 0f;
 
     private void Awake()
     {
@@ -76,9 +102,17 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
     private void Update()
     {
         EnsurePlacementController();
+
+        bool inputLocked = Time.time < _inputLockedUntil;
+
         UpdateHeldBuildingState();
 
         ReadButtonEdges(out bool isCloneDown, out bool isCancelDown);
+
+        if (inputLocked)
+        {
+            return;
+        }
 
         if (isCancelDown)
         {
@@ -179,6 +213,10 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
         return null;
     }
 
+    /// <summary>
+    /// Находит индекс здания в ModelRegistry и вызывает штатный FixedPlacementController.SpawnModelAtFixedPoint,
+    /// после чего принудительно отпускает объект и переносит его перед камерой (сохраняя rotation).
+    /// </summary>
     private void SpawnViaCanvasFlow(GameObject heldBuilding)
     {
         if (placementController == null)
@@ -201,56 +239,201 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
             return;
         }
 
+        GameObject prefab = registry.GetPrefab(prefabIndex);
+        string prefabCleanName = prefab != null ? NormalizeBuildingName(prefab.name) : null;
+        HashSet<int> beforeIds = prefabCleanName != null
+            ? CollectInstanceIdsByName(prefabCleanName)
+            : new HashSet<int>();
+
+        // Спавним штатным методом — он сам задаёт правильный поворот (90°)
         placementController.SpawnModelAtFixedPoint(prefabIndex);
+
+        _inputLockedUntil = Time.time + inputLockDuration;
+
+        if (forceReleaseAfterSpawn)
+        {
+            StartCoroutine(ReleaseAndRepositionRoutine(beforeIds, prefabCleanName));
+        }
+    }
+
+    private System.Collections.IEnumerator ReleaseAndRepositionRoutine(HashSet<int> beforeIds, string prefabCleanName)
+    {
+        if (temporarilyDisableInteractors)
+        {
+            SetInteractorsEnabled(false);
+        }
+
+        yield return null;
+
+        ForceReleaseAllInteractors();
+        yield return null;
+
+        if (prefabCleanName != null && repositionInFrontOfCamera)
+        {
+            GameObject newObj = FindNewObjectByName(prefabCleanName, beforeIds);
+            if (newObj != null)
+            {
+                ForceReleaseFromAllInteractors(newObj);
+                // ВАЖНО: меняем ТОЛЬКО позицию. Rotation не трогаем —
+                // поворот остаётся таким, каким его задал SpawnModelAtFixedPoint (90°).
+                MoveInFrontOfCamera_KeepRotation(newObj);
+            }
+            else
+            {
+                Debug.LogWarning("[SimpleButtonBuildingClonerVR] Не удалось найти только что созданный объект для перестановки.");
+            }
+        }
+
+        yield return null;
+        ForceReleaseAllInteractors();
+
+        if (temporarilyDisableInteractors)
+        {
+            SetInteractorsEnabled(true);
+        }
+    }
+
+    private void SetInteractorsEnabled(bool value)
+    {
+        XRBaseInteractor[] interactors = FindObjectsByType<XRBaseInteractor>(FindObjectsSortMode.None);
+        foreach (XRBaseInteractor i in interactors)
+        {
+            if (i != null) i.enabled = value;
+        }
+    }
+
+    private void ForceReleaseAllInteractors()
+    {
+        XRInteractionManager manager = FindInteractionManager();
+        if (manager == null) return;
+
+        XRBaseInteractor[] interactors = FindObjectsByType<XRBaseInteractor>(FindObjectsSortMode.None);
+        foreach (XRBaseInteractor interactor in interactors)
+        {
+            if (interactor == null || interactor.interactablesSelected == null) continue;
+
+            List<IXRSelectInteractable> copy = new List<IXRSelectInteractable>(interactor.interactablesSelected);
+            foreach (IXRSelectInteractable interactable in copy)
+            {
+                if (interactable == null) continue;
+                manager.SelectExit(interactor, interactable);
+            }
+        }
+    }
+
+    private void ForceReleaseFromAllInteractors(GameObject obj)
+    {
+        if (obj == null) return;
+        XRInteractionManager manager = FindInteractionManager();
+        if (manager == null) return;
+
+        XRBaseInteractor[] interactors = FindObjectsByType<XRBaseInteractor>(FindObjectsSortMode.None);
+        foreach (XRBaseInteractor interactor in interactors)
+        {
+            if (interactor == null || interactor.interactablesSelected == null) continue;
+
+            List<IXRSelectInteractable> copy = new List<IXRSelectInteractable>(interactor.interactablesSelected);
+            foreach (IXRSelectInteractable interactable in copy)
+            {
+                if (interactable is Component comp && comp != null && comp.gameObject == obj)
+                {
+                    manager.SelectExit(interactor, interactable);
+                }
+            }
+        }
+    }
+
+    private XRInteractionManager FindInteractionManager()
+    {
+        if (placementController != null)
+        {
+            XRInteractionManager m = placementController.GetComponentInParent<XRInteractionManager>();
+            if (m != null) return m;
+        }
+        return FindFirstObjectByType<XRInteractionManager>();
+    }
+
+    private HashSet<int> CollectInstanceIdsByName(string cleanName)
+    {
+        HashSet<int> ids = new HashSet<int>();
+        Transform[] all = FindObjectsByType<Transform>(FindObjectsSortMode.None);
+        foreach (Transform t in all)
+        {
+            if (t == null) continue;
+            if (NormalizeBuildingName(t.name) == cleanName)
+            {
+                ids.Add(t.gameObject.GetInstanceID());
+            }
+        }
+        return ids;
+    }
+
+    private GameObject FindNewObjectByName(string cleanName, HashSet<int> beforeIds)
+    {
+        Transform[] all = FindObjectsByType<Transform>(FindObjectsSortMode.None);
+        foreach (Transform t in all)
+        {
+            if (t == null) continue;
+            if (NormalizeBuildingName(t.name) != cleanName) continue;
+            if (beforeIds.Contains(t.gameObject.GetInstanceID())) continue;
+            return t.gameObject;
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// Переносит объект перед камерой. Меняет ТОЛЬКО position, rotation не трогает.
+    /// </summary>
+    private void MoveInFrontOfCamera_KeepRotation(GameObject obj)
+    {
+        Camera cam = Camera.main;
+        if (cam == null)
+        {
+            Camera[] cameras = FindObjectsByType<Camera>(FindObjectsSortMode.None);
+            foreach (Camera c in cameras)
+            {
+                if (c != null && c.stereoTargetEye != StereoTargetEyeMask.None)
+                {
+                    cam = c;
+                    break;
+                }
+            }
+            if (cam == null && cameras.Length > 0) cam = cameras[0];
+            if (cam == null) return;
+        }
+
+        Vector3 camPos = cam.transform.position;
+        Vector3 forward = cam.transform.forward;
+        forward.y = 0f;
+        if (forward.sqrMagnitude < 0.0001f) forward = Vector3.forward;
+        forward.Normalize();
+
+        Vector3 targetPos = camPos + forward * spawnDistanceFromCamera + Vector3.up * spawnHeightOffset;
+
+        // Сохраняем rotation — только позицию меняем
+        obj.transform.position = targetPos;
+        // obj.transform.rotation НЕ трогаем!
     }
 
     private int ResolvePrefabIndex(GameObject heldBuilding, ModelRegistry registry)
     {
         string cleanName = NormalizeBuildingName(heldBuilding.name);
 
-        int exactMatchIndex = FindExactMatchIndex(cleanName, registry);
-        if (exactMatchIndex >= 0)
-        {
-            return exactMatchIndex;
-        }
-
-        int partialMatchIndex = FindPartialMatchIndex(cleanName, registry);
-        if (partialMatchIndex >= 0)
-        {
-            return partialMatchIndex;
-        }
-
-        return GetFallbackSavedIndex(registry);
-    }
-
-    private int FindExactMatchIndex(string cleanName, ModelRegistry registry)
-    {
+        // 1. Точное совпадение по имени (с учётом _Template / (Clone) / _Copy)
         for (int i = 0; i < registry.buildingPrefabs.Count; i++)
         {
             GameObject candidate = registry.GetPrefab(i);
-            if (candidate == null)
-            {
-                continue;
-            }
+            if (candidate == null) continue;
 
             if (NormalizeBuildingName(candidate.name) == cleanName)
-            {
                 return i;
-            }
         }
 
-        return -1;
-    }
-
-    private int FindPartialMatchIndex(string cleanName, ModelRegistry registry)
-    {
+        // 2. Частичное совпадение, если имя модели содержит имя префаба или наоборот
         for (int i = 0; i < registry.buildingPrefabs.Count; i++)
         {
             GameObject candidate = registry.GetPrefab(i);
-            if (candidate == null)
-            {
-                continue;
-            }
+            if (candidate == null) continue;
 
             string candidateCleanName = NormalizeBuildingName(candidate.name);
             if (!string.IsNullOrEmpty(candidateCleanName) &&
@@ -260,11 +443,7 @@ public class SimpleButtonBuildingClonerVR : MonoBehaviour
             }
         }
 
-        return -1;
-    }
-
-    private int GetFallbackSavedIndex(ModelRegistry registry)
-    {
+        // 3. Запасной вариант: если недавно сохранялось здание в редакторе
         if (placementController.buildingEditor != null &&
             placementController.buildingEditor.LastSavedIndex >= 0 &&
             placementController.buildingEditor.LastSavedIndex < registry.buildingPrefabs.Count)

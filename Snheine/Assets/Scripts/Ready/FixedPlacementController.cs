@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
 
 public class FixedPlacementController : MonoBehaviour
 {
@@ -64,6 +65,13 @@ public class FixedPlacementController : MonoBehaviour
     public XRInteractionManager interactionManager;
     public NearFarInteractor handInteractor;
 
+    [Header("Запрет телепортации при взятом здании")]
+    [Tooltip("Провайдеры телепортации, которые отключаются, пока здание в руке")]
+    public TeleportationProvider[] teleportationProviders;
+
+    [Tooltip("Лучи телепортации (XRRayInteractor), которые отключаются, пока здание в руке")]
+    public XRRayInteractor[] teleportRayInteractors;
+
     private readonly List<GameObject> _spawnedModels = new List<GameObject>();
 
     private GameObject _currentGrabbedModel;
@@ -78,6 +86,10 @@ public class FixedPlacementController : MonoBehaviour
     private GameObject _gridRoot;
     private LineRenderer[] _gridLines;
     private Material _gridMaterial;
+
+    private bool _teleportLocked;
+    private bool[] _providerState;
+    private bool[] _rayState;
 
     private void Start()
     {
@@ -114,6 +126,50 @@ public class FixedPlacementController : MonoBehaviour
         }
 
         RotateGrabbedModel();
+    }
+
+    // ---------------- Блокировка телепортации ----------------
+
+    private void SetTeleportationEnabled(bool enabled)
+    {
+        if (enabled && !_teleportLocked) return;
+        if (!enabled && _teleportLocked) return;
+
+        _teleportLocked = !enabled;
+
+        if (teleportationProviders != null)
+        {
+            if (_providerState == null || _providerState.Length != teleportationProviders.Length)
+            {
+                _providerState = new bool[teleportationProviders.Length];
+            }
+
+            for (int i = 0; i < teleportationProviders.Length; i++)
+            {
+                TeleportationProvider p = teleportationProviders[i];
+                if (p == null) continue;
+
+                if (!enabled) { _providerState[i] = p.enabled; p.enabled = false; }
+                else p.enabled = _providerState[i];
+            }
+        }
+
+        if (teleportRayInteractors != null)
+        {
+            if (_rayState == null || _rayState.Length != teleportRayInteractors.Length)
+            {
+                _rayState = new bool[teleportRayInteractors.Length];
+            }
+
+            for (int i = 0; i < teleportRayInteractors.Length; i++)
+            {
+                XRRayInteractor ray = teleportRayInteractors[i];
+                if (ray == null) continue;
+
+                if (!enabled) { _rayState[i] = ray.enabled; ray.enabled = false; }
+                else ray.enabled = _rayState[i];
+            }
+        }
     }
 
     // ---------------- Initialization ----------------
@@ -571,6 +627,7 @@ public class FixedPlacementController : MonoBehaviour
         Destroy(_currentGrabbedModel);
         _currentGrabbedModel = null;
         _currentGrabbedRigidbody = null;
+        SetTeleportationEnabled(true);
     }
 
     // ---------------- Spawning ----------------
@@ -689,6 +746,8 @@ public class FixedPlacementController : MonoBehaviour
         _currentGrabbedModel = model;
         _currentGrabbedRigidbody = rb;
 
+        SetTeleportationEnabled(false);
+
         rb.velocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         rb.isKinematic = false;
@@ -713,6 +772,8 @@ public class FixedPlacementController : MonoBehaviour
 
         _currentGrabbedModel = null;
         _currentGrabbedRigidbody = null;
+
+        SetTeleportationEnabled(true);
 
         FoundationGenerator foundation = model.GetComponent<FoundationGenerator>();
         if (foundation != null)
@@ -847,6 +908,7 @@ public class FixedPlacementController : MonoBehaviour
         _spawnedModels.Clear();
         _currentGrabbedModel = null;
         _currentGrabbedRigidbody = null;
+        SetTeleportationEnabled(true);
     }
 
     // ---------------- Helpers ----------------

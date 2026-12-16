@@ -5061,7 +5061,7 @@ MonoBehaviour:
   rotationStepCooldown: 0.2
   rotationDeadZone: 0.15
   snapToNeighborGrid: 1
-  snapRadius: 10
+  snapRadius: 6
   snapRadiusScalesWithBuilding: 1
   gridStep: 1
   alsoSnapToFoundationEdge: 1
@@ -5075,6 +5075,8 @@ MonoBehaviour:
   buildingEditor: {fileID: 1184979070}
   interactionManager: {fileID: 40015525}
   handInteractor: {fileID: 2017981707}
+  teleportationProviders: []
+  teleportRayInteractors: []
 --- !u!4 &264709566
 Transform:
   m_ObjectHideFlags: 0
@@ -5133,6 +5135,12 @@ MonoBehaviour:
       m_Flags: 0
     m_Reference: {fileID: 0}
   cloneCooldown: 0.2
+  repositionInFrontOfCamera: 1
+  spawnDistanceFromCamera: 10
+  spawnHeightOffset: 0
+  inputLockDuration: 0.5
+  forceReleaseAfterSpawn: 1
+  temporarilyDisableInteractors: 1
 --- !u!1 &265512894
 GameObject:
   m_ObjectHideFlags: 0
@@ -29714,7 +29722,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6598815579406187037, guid: 18ddb545287c546e19cc77dc9fbb2189, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
